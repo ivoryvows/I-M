@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#f8e9e4">
-<title>Royal Wedding Invitation</title>
+<meta name="theme-color" content="#f7e8e2">
+
+<title>Royal Wedding Scroll</title>
 
 <style>
 * {
@@ -19,7 +20,7 @@ html, body {
   height: 100%;
   overflow: hidden !important;
   overscroll-behavior: none;
-  background: #f8e9e4;
+  background: #f7e8e2;
 }
 
 .stage {
@@ -31,88 +32,64 @@ html, body {
   overflow: hidden;
   touch-action: none;
 
-  background-image: url("back.PNG");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: url("back.PNG") center / 100% 100% no-repeat;
 }
 
 /* TOP ROLLER */
-.top-roller {
+.top {
   position: absolute;
-  z-index: 5;
-  top: 8%;
   left: 2%;
   width: 96%;
   height: auto;
-  display: block;
+  z-index: 5;
 }
 
-/* MIDDLE PAPER WINDOW */
+/* MIDDLE PAPER */
 .paper-window {
   position: absolute;
-  z-index: 2;
   left: 4%;
   width: 92%;
   overflow: hidden;
-  height: 0;
-  will-change: height;
+  z-index: 2;
+  pointer-events: none;
 }
 
-/* MIDDLE PAPER IMAGE */
-.middle-paper {
-  display: block;
+.paper {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  display: block;
 }
 
 /* BOTTOM ROLLER */
-.bottom-roller {
+.bottom {
   position: absolute;
-  z-index: 6;
   left: 2%;
   width: 96%;
   height: auto;
-  display: block;
-  will-change: top;
+  z-index: 6;
 }
 
 /* INSTRUCTION */
 .hint {
   position: absolute;
-  z-index: 10;
   left: 0;
   right: 0;
-  top: 68%;
+  top: 75%;
   text-align: center;
-  color: #781c30;
+  color: #791e32;
   font-family: Georgia, serif;
   font-size: 13px;
   letter-spacing: 4px;
-  transition: opacity .35s;
+  z-index: 10;
   pointer-events: none;
+  transition: opacity .3s;
 }
 
 .hint.hide {
   opacity: 0;
-}
-
-/* LOADING */
-.loading {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #f8e9e4;
-  color: #781c30;
-  font-family: Georgia, serif;
-  letter-spacing: 2px;
-}
-
-.loading.hide {
-  display: none;
 }
 
 </style>
@@ -122,20 +99,13 @@ html, body {
 
 <main class="stage" id="stage">
 
-  <div class="loading" id="loading">
-    PREPARING YOUR INVITATION...
-  </div>
+  <canvas id="top" class="top"></canvas>
 
-  <!-- TOP ROLLER CROPPED FROM FULL.PNG -->
-  <canvas class="top-roller" id="topRoll"></canvas>
-
-  <!-- MIDDLE PAPER CROPPED FROM FULL.PNG -->
   <div class="paper-window" id="paperWindow">
-    <canvas class="middle-paper" id="middlePaper"></canvas>
+    <canvas id="paper" class="paper"></canvas>
   </div>
 
-  <!-- BOTTOM ROLLER CROPPED FROM FULL.PNG -->
-  <canvas class="bottom-roller" id="bottomRoll"></canvas>
+  <canvas id="bottom" class="bottom"></canvas>
 
   <div class="hint" id="hint">
     SCROLL TO OPEN
@@ -146,126 +116,147 @@ html, body {
 <script>
 
 const stage = document.getElementById("stage");
-const topRoll = document.getElementById("topRoll");
-const bottomRoll = document.getElementById("bottomRoll");
-const middlePaper = document.getElementById("middlePaper");
+
+const topCanvas = document.getElementById("top");
+const paperCanvas = document.getElementById("paper");
+const bottomCanvas = document.getElementById("bottom");
+
 const paperWindow = document.getElementById("paperWindow");
 const hint = document.getElementById("hint");
-const loading = document.getElementById("loading");
 
-const image = new Image();
-image.src = "full.PNG";
+const img = new Image();
+img.src = "full.PNG";
 
 let progress = 0;
 let ready = false;
 
+let topHeight = 0;
+let paperHeight = 0;
+let bottomHeight = 0;
+
 /*
-  IMAGE CROPPING SETTINGS
-
-  These percentages automatically divide full.PNG
-  into top, middle and bottom sections.
-
-  Adjust only if the crop boundaries need refinement.
+  CROP SETTINGS
+  One original image divided into 3 parts.
+  No overlapping sections.
 */
 
-const TOP_END = 0.18;
+const TOP_END = 0.22;
+const PAPER_START = 0.22;
+const PAPER_END = 0.82;
+const BOTTOM_START = 0.82;
 
-const MIDDLE_START = 0.12;
-const MIDDLE_END = 0.89;
 
-const BOTTOM_START = 0.83;
-
-function cropImage(canvas, startY, endY) {
+function crop(canvas, start, end) {
 
   const ctx = canvas.getContext("2d");
 
-  const sourceWidth = image.naturalWidth;
-  const sourceHeight = image.naturalHeight;
+  const W = img.naturalWidth;
+  const H = img.naturalHeight;
 
-  const y = Math.round(sourceHeight * startY);
-  const height = Math.round(
-    sourceHeight * (endY - startY)
-  );
+  const y = Math.round(H * start);
+  const h = Math.round(H * end) - y;
 
-  canvas.width = sourceWidth;
-  canvas.height = height;
+  canvas.width = W;
+  canvas.height = h;
 
   ctx.drawImage(
-    image,
-    0, y,
-    sourceWidth, height,
-    0, 0,
-    sourceWidth, height
+    img,
+    0, y, W, h,
+    0, 0, W, h
   );
 }
 
-/* PREPARE ALL THREE LAYERS */
-image.onload = function() {
 
-  cropImage(topRoll, 0, TOP_END);
+img.onload = function() {
 
-  cropImage(
-    middlePaper,
-    MIDDLE_START,
-    MIDDLE_END
+  crop(topCanvas, 0, TOP_END);
+
+  crop(
+    paperCanvas,
+    PAPER_START,
+    PAPER_END
   );
 
-  cropImage(
-    bottomRoll,
+  crop(
+    bottomCanvas,
     BOTTOM_START,
     1
   );
 
   ready = true;
 
-  loading.classList.add("hide");
+  resizeLayout();
+
+};
+
+
+function resizeLayout() {
+
+  if (!ready) return;
+
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+
+  // Natural proportions are maintained
+  topHeight =
+    topCanvas.height * (W * 0.96 / topCanvas.width);
+
+  bottomHeight =
+    bottomCanvas.height * (W * 0.96 / bottomCanvas.width);
+
+  paperHeight =
+    paperCanvas.height * (W * 0.92 / paperCanvas.width);
 
   updateAnimation();
-};
-
-image.onerror = function() {
-  loading.textContent =
-    "IMAGE NOT FOUND - CHECK full.PNG";
-};
+}
 
 
-/* ANIMATION */
 function updateAnimation() {
 
   if (!ready) return;
 
-  const screenHeight = stage.clientHeight;
+  const H = stage.clientHeight;
 
-  // Actual top roller height after responsive sizing
-  const topHeight =
-    topRoll.getBoundingClientRect().height;
+  // Closed position: rollers stay together
+  const closedHeight =
+    topHeight + bottomHeight - 5;
 
-  const bottomHeight =
-    bottomRoll.getBoundingClientRect().height;
+  const closedTop =
+    (H - closedHeight) / 2;
 
-  const topPosition = screenHeight * 0.08;
+  // Open position: complete scroll stays centred
+  const fullHeight =
+    topHeight + paperHeight + bottomHeight - 10;
 
-  // Paper opens downward
-  const maxPaperHeight = screenHeight * 0.65;
+  const openTop =
+    Math.max(8, (H - fullHeight) / 2);
 
-  const openingHeight =
-    maxPaperHeight * progress;
+  // Top roller travels upward
+  const currentTop =
+    closedTop + (openTop - closedTop) * progress;
 
-  // Position paper just underneath the top roller
-  const paperStart =
-    topPosition + topHeight - 5;
+  topCanvas.style.top =
+    currentTop + "px";
 
-  // Reveal paper progressively from top to bottom
-  paperWindow.style.top = paperStart + "px";
+  // Paper begins below top roller
+  const paperTop =
+    currentTop + topHeight - 4;
+
+  paperWindow.style.top =
+    paperTop + "px";
+
+  // Reveal paper without stretching it
+  const visibleHeight =
+    paperHeight * progress;
 
   paperWindow.style.height =
-    openingHeight + "px";
+    visibleHeight + "px";
 
-  // Bottom roller moves down with the paper
-  bottomRoll.style.top =
-    (paperStart + openingHeight - 5) + "px";
+  // Bottom roller travels downward
+  bottomCanvas.style.top =
+    (paperTop + visibleHeight - 4) + "px";
 
-  // Hide instruction once opening begins
+  // Hide instruction
   if (progress > 0.015) {
     hint.classList.add("hide");
   } else {
@@ -274,14 +265,12 @@ function updateAnimation() {
 }
 
 
-/* DESKTOP MOUSE WHEEL */
+/* MOUSE WHEEL */
 stage.addEventListener("wheel", function(e) {
 
   e.preventDefault();
 
-  if (!ready) return;
-
-  progress += e.deltaY / 850;
+  progress += e.deltaY / 650;
 
   progress = Math.max(0, Math.min(1, progress));
 
@@ -290,16 +279,14 @@ stage.addEventListener("wheel", function(e) {
 }, { passive: false });
 
 
-/* MOBILE FINGER SWIPE */
-let startY = 0;
+/* FINGER SWIPE */
+let lastY = 0;
 let dragging = false;
 
 stage.addEventListener("pointerdown", function(e) {
 
-  if (!ready) return;
-
   dragging = true;
-  startY = e.clientY;
+  lastY = e.clientY;
 
   stage.setPointerCapture(e.pointerId);
 
@@ -307,18 +294,17 @@ stage.addEventListener("pointerdown", function(e) {
 
 stage.addEventListener("pointermove", function(e) {
 
-  if (!dragging || !ready) return;
+  if (!dragging) return;
 
   e.preventDefault();
 
-  const currentY = e.clientY;
-  const movement = startY - currentY;
+  const movement = lastY - e.clientY;
 
-  progress += movement / 850;
+  progress += movement / 650;
 
   progress = Math.max(0, Math.min(1, progress));
 
-  startY = currentY;
+  lastY = e.clientY;
 
   updateAnimation();
 
@@ -332,9 +318,7 @@ stage.addEventListener("pointercancel", function() {
   dragging = false;
 });
 
-
-/* RESIZE */
-window.addEventListener("resize", updateAnimation);
+window.addEventListener("resize", resizeLayout);
 
 </script>
 
