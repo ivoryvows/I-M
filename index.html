@@ -504,11 +504,8 @@ const writings = [
 const writingData = writings.map(el => {
 
   const original = el.dataset.text !== undefined
-    ? el.dataset.text
-    : el.innerHTML
-        .replace(/<br\s*\/?>/gi, "\n")
-        .replace(/<[^>]*>/g, "")
-        .trim();
+  ? el.dataset.text
+  : el.textContent.trim();
 
   el.innerHTML = "";
 
