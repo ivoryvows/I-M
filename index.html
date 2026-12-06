@@ -102,7 +102,7 @@ html, body {
   pointer-events: none;
 }
 
-/* LOGO - SAFE SPACE */
+/* LOGO */
 
 .logo-mark {
   display: block;
@@ -225,29 +225,53 @@ html, body {
   color: #90273d;
 }
 
-.bride-parents,
-.groom-parents {
+.bride-parents {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(9px, 2.55vw, 12px);
   line-height: 1.3;
   color: #79564e;
 }
 
+/* GROOM PARENTS - SLIGHTLY SMALLER */
+
+.groom-parents {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(8.5px, 2.35vw, 11px);
+  line-height: 1.3;
+  color: #79564e;
+}
+
+/* AMPERSAND BETWEEN NAMES ONLY */
+
 .ampersand {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(20px, 5.5vw, 26px);
   line-height: 1;
   color: #b18a58;
+  text-align: center;
+}
+
+/* HORIZONTAL LINE */
+
+.closing-divider {
+  width: 30%;
+  height: 1px;
+  min-height: 1px;
+  background: #b99a70;
+  flex: 0 0 auto;
+  margin: 2px auto;
 }
 
 /* CLOSING */
 
 .closing {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(10px, 2.8vw, 13px);
-  line-height: 1.5;
+  font-size: clamp(9px, 2.5vw, 11.5px);
+  line-height: 1.25;
   font-style: italic;
   color: #76534e;
+  white-space: pre-line;
+  max-width: 95%;
 }
 
 /* SCROLL HINT */
@@ -282,9 +306,17 @@ html, body {
     font-size: 25px;
   }
 
-  .bride-parents,
-  .groom-parents {
+  .bride-parents {
     font-size: 9px;
+  }
+
+  .groom-parents {
+    font-size: 8.5px;
+  }
+
+  .closing {
+    font-size: 9px;
+    line-height: 1.2;
   }
 }
 </style>
@@ -358,14 +390,14 @@ html, body {
       <div class="writing bride-parents"
            data-from="0.51"
            data-to="0.56">
-        (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
+        (D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)
       </div>
 
-      <!-- AMPERSAND -->
+      <!-- AMPERSAND BETWEEN NAMES -->
       <div class="writing ampersand"
            data-from="0.57"
            data-to="0.61">
-        &
+        &amp;
       </div>
 
       <!-- GROOM -->
@@ -379,10 +411,13 @@ html, body {
       <div class="writing groom-parents"
            data-from="0.70"
            data-to="0.75">
-        (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
+        (S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)
       </div>
 
-      <!-- CLOSING - TWO LINES -->
+      <!-- HORIZONTAL LINE -->
+      <div class="closing-divider"></div>
+
+      <!-- CLOSING -->
       <div class="writing closing"
            data-from="0.81"
            data-to="0.89"
