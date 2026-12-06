@@ -1,1 +1,230 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Invitation</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  background: #f9eee9;
+  overflow-x: hidden;
+}
+
+/* SCROLL DISTANCE */
+.scroll-track {
+  height: 230vh;
+  position: relative;
+}
+
+/* FIXED INVITATION SCREEN */
+.scroll-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-image: url("background.PNG");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* PAPER AREA */
+.paper-window {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  top: 17%;
+  bottom: 17%;
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0);
+  z-index: 2;
+}
+
+.paper-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* TOP ROLLER */
+.top-roll {
+  position: absolute;
+  z-index: 5;
+  width: 90%;
+  height: 11%;
+  left: 5%;
+  top: 9%;
+  object-fit: fill;
+}
+
+/* BOTTOM ROLLER */
+.bottom-roll {
+  position: absolute;
+  z-index: 6;
+  width: 90%;
+  height: 11%;
+  left: 5%;
+  top: 9%;
+  object-fit: fill;
+  will-change: top;
+}
+
+/* SCROLL INSTRUCTION */
+.scroll-hint {
+  position: absolute;
+  z-index: 8;
+  top: 67%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  color: #fff4e8;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 8px #52101d;
+  transition: opacity .3s ease;
+}
+
+.scroll-hint.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* NEXT SECTION AFTER OPENING */
+.after-scroll {
+  min-height: 100vh;
+  background: #fffaf5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  color: #681b2b;
+  font-family: Georgia, serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCROLL ANIMATION -->
+<section class="scroll-track" id="scrollTrack">
+
+  <div class="scroll-stage" id="scrollStage">
+
+    <!-- FULL OPEN PAPER -->
+    <div class="paper-window" id="paperWindow">
+      <img src="full.PNG" alt="Wedding invitation">
+    </div>
+
+    <!-- TOP ROLLER -->
+    <img
+      src="top.PNG"
+      class="top-roll"
+      id="topRoll"
+      alt=""
+    >
+
+    <!-- BOTTOM ROLLER -->
+    <img
+      src="bottom.PNG"
+      class="bottom-roll"
+      id="bottomRoll"
+      alt=""
+    >
+
+    <!-- SCROLL MESSAGE -->
+    <div class="scroll-hint" id="scrollHint">
+      SCROLL TO OPEN
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTENT AFTER SCROLL IS COMPLETELY OPEN -->
+<section class="after-scroll">
+  <div>
+    <h2>Welcome</h2>
+    <p>Continue your invitation journey...</p>
+  </div>
+</section>
+
+<script>
+
+const track = document.getElementById("scrollTrack");
+const stage = document.getElementById("scrollStage");
+const paper = document.getElementById("paperWindow");
+const topRoll = document.getElementById("topRoll");
+const bottomRoll = document.getElementById("bottomRoll");
+const hint = document.getElementById("scrollHint");
+
+let ticking = false;
+
+function updateScroll() {
+
+  const rect = track.getBoundingClientRect();
+
+  const availableScroll =
+    track.offsetHeight - window.innerHeight;
+
+  let progress = -rect.top / availableScroll;
+
+  progress = Math.max(0, Math.min(1, progress));
+
+  const stageHeight = stage.clientHeight;
+
+  // Paper reveals from top to bottom
+  paper.style.clipPath =
+    `inset(0 0 ${(1 - progress) * 100}% 0)`;
+
+  // Top roller moves slightly upward
+  topRoll.style.transform =
+    `translateY(${-progress * stageHeight * 0.025}px)`;
+
+  // Bottom roller travels downward
+  const startPosition = stageHeight * 0.09;
+  const movement = stageHeight * 0.73;
+
+  bottomRoll.style.top =
+    `${startPosition + progress * movement}px`;
+
+  // Hide instruction as soon as scrolling begins
+  if (progress > 0.015) {
+    hint.classList.add("hide");
+  } else {
+    hint.classList.remove("hide");
+  }
+
+  ticking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateScroll);
+    ticking = true;
+  }
+}, { passive: true });
+
+window.addEventListener("resize", updateScroll);
+
+updateScroll();
+
+</script>
+
+</body>
+</html>
+
