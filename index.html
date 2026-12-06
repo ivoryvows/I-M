@@ -81,7 +81,7 @@ html, body {
   display: block;
 }
 
-/* CONTENT - FULL PAPER HEIGHT */
+/* CONTENT */
 
 .invitation-content {
   position: absolute;
@@ -95,8 +95,8 @@ html, body {
   justify-content: space-evenly;
 
   padding: 1% 7% 2%;
-
   gap: 2px;
+
   text-align: center;
   z-index: 4;
   pointer-events: none;
@@ -108,9 +108,9 @@ html, body {
   display: block;
   flex: 0 0 auto;
 
-  width: 11%;
-  max-width: 43px;
-  max-height: 34px;
+  width: 14%;
+  max-width: 54px;
+  max-height: 40px;
   height: auto;
 
   object-fit: contain;
@@ -124,6 +124,7 @@ html, body {
     filter 1.1s ease,
     visibility 1.1s ease;
 
+  margin-top: -3px;
   margin-bottom: 1px;
 }
 
@@ -151,7 +152,7 @@ html, body {
   color: #76534e;
 }
 
-/* TYPEWRITER LAYERS */
+/* FIXED HEIGHT TYPEWRITER */
 
 .ghost {
   display: block;
@@ -210,7 +211,7 @@ html, body {
   color: #76534e;
 }
 
-/* BRIDE AND GROOM NAMES */
+/* BRIDE AND GROOM */
 
 .name {
   font-family: "Great Vibes", cursive;
@@ -246,7 +247,7 @@ html, body {
 .closing {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(10px, 2.8vw, 13px);
-  line-height: 1.3;
+  line-height: 1.5;
   font-style: italic;
   color: #76534e;
 }
@@ -272,8 +273,6 @@ html, body {
   opacity: 0;
 }
 
-/* SMALL SCREEN */
-
 @media (max-width: 380px) {
   .invitation-content {
     padding-left: 6%;
@@ -290,7 +289,6 @@ html, body {
     font-size: 9px;
   }
 }
-
 </style>
 </head>
 
@@ -301,12 +299,11 @@ html, body {
   <!-- TOP ROLLER -->
   <canvas id="top" class="top"></canvas>
 
-  <!-- PAPER WINDOW -->
+  <!-- MIDDLE PAPER -->
   <div class="paper-window" id="paperWindow">
 
     <canvas id="paper" class="paper"></canvas>
 
-    <!-- FULL HEIGHT CONTENT -->
     <div class="invitation-content" id="invitationContent">
 
       <!-- LOGO -->
@@ -317,98 +314,98 @@ html, body {
         alt="Logo"
       >
 
-      <!-- 1. ARABIC AYAT -->
+      <!-- ARABIC AYAT -->
       <div class="writing arabic"
            data-from="0.10"
            data-to="0.17">
         وَخَلَقْنَاكُمْ أَزْوَاجًا
       </div>
 
-      <!-- 2. TRANSLATION -->
+      <!-- TRANSLATION -->
       <div class="writing translation"
            data-from="0.18"
            data-to="0.23">
         And We created you in pairs.
       </div>
 
-      <!-- 3. BLESSING -->
+      <!-- BLESSING -->
       <div class="writing blessing"
            data-from="0.24"
            data-to="0.29">
         With the blessings of Masoomeen
       </div>
 
-      <!-- 4. INVITATION -->
+      <!-- INVITATION -->
       <div class="writing invite"
            data-from="0.30"
            data-to="0.37">
         We graciously invite you to grace the Nikah ceremony
       </div>
 
-      <!-- 5. UNITING -->
+      <!-- UNITING -->
       <div class="writing uniting"
            data-from="0.38"
            data-to="0.42">
         uniting
       </div>
 
-      <!-- 6. BRIDE -->
+      <!-- BRIDE -->
       <div class="writing name"
            data-from="0.43"
            data-to="0.50">
         Mukadasa Daudani
       </div>
 
-      <!-- 7. BRIDE PARENTS -->
+      <!-- BRIDE PARENTS -->
       <div class="writing bride-parents"
            data-from="0.51"
            data-to="0.56">
         (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
       </div>
 
-      <!-- 8. AMPERSAND -->
+      <!-- AMPERSAND -->
       <div class="writing ampersand"
            data-from="0.57"
            data-to="0.61">
         &
       </div>
 
-      <!-- 9. GROOM -->
+      <!-- GROOM -->
       <div class="writing name"
            data-from="0.62"
            data-to="0.69">
         Ishan Bhurani
       </div>
 
-      <!-- 10. GROOM PARENTS -->
+      <!-- GROOM PARENTS -->
       <div class="writing groom-parents"
            data-from="0.70"
            data-to="0.75">
         (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
       </div>
 
-      <!-- 11. END -->
+      <!-- END -->
       <div class="writing end"
            data-from="0.76"
            data-to="0.80">
         — End —
       </div>
 
-      <!-- 12. CLOSING -->
+      <!-- CLOSING - TWO LINES -->
       <div class="writing closing"
            data-from="0.81"
            data-to="0.89">
-        As they begin their journey with the blessings of love, faith, and barakah.
+        As they begin their journey with the blessings of<br>
+        love, faith, and barakah.
       </div>
 
     </div>
-
   </div>
 
   <!-- BOTTOM ROLLER -->
   <canvas id="bottom" class="bottom"></canvas>
 
-  <!-- HINT -->
+  <!-- SCROLL HINT -->
   <div class="hint" id="hint">
     SCROLL TO OPEN
   </div>
@@ -443,9 +440,7 @@ let paperHeight = 0;
 let bottomHeight = 0;
 
 
-/* ORIGINAL IMAGE CROP SETTINGS
-   KEEP THESE SAME AS YOUR WORKING VERSION
-*/
+/* ORIGINAL CROP SETTINGS */
 
 const TOP_END = 0.22;
 const PAPER_START = 0.22;
@@ -453,7 +448,7 @@ const PAPER_END = 0.82;
 const BOTTOM_START = 0.82;
 
 
-/* CROP FULL.PNG AUTOMATICALLY */
+/* CROP FULL.PNG */
 
 function crop(canvas, start, end) {
 
@@ -476,7 +471,7 @@ function crop(canvas, start, end) {
 }
 
 
-/* CREATE FIXED HEIGHT TYPEWRITER LINES */
+/* FIXED HEIGHT TYPEWRITER LINES */
 
 const writings = [
   ...document.querySelectorAll(".writing")
@@ -484,13 +479,16 @@ const writings = [
 
 const writingData = writings.map(el => {
 
-  const original = el.textContent.trim();
+  const original = el.innerHTML
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]*>/g, "")
+    .trim();
 
-  el.textContent = "";
+  el.innerHTML = "";
 
   const ghost = document.createElement("span");
   ghost.className = "ghost";
-  ghost.textContent = original;
+  ghost.textContent = original.replace(/\n/g, " ");
 
   const typed = document.createElement("span");
   typed.className = "typed";
@@ -579,12 +577,7 @@ function resizeLayout() {
     paperCanvas.height *
     (W * 0.92 / paperCanvas.width);
 
-  /*
-    IMPORTANT FIX:
-    CONTENT HEIGHT ALWAYS EQUALS
-    THE COMPLETE PAPER HEIGHT.
-    IT DOES NOT CHANGE WITH THE VISIBLE WINDOW.
-  */
+  /* CONTENT ALWAYS USES FULL PAPER HEIGHT */
 
   invitationContent.style.height =
     paperHeight + "px";
@@ -595,9 +588,7 @@ function resizeLayout() {
 }
 
 
-/* SCROLL OPENING ANIMATION
-   ORIGINAL ROLLER MOVEMENT PRESERVED
-*/
+/* SCROLL ANIMATION */
 
 function updateAnimation() {
 
@@ -657,7 +648,7 @@ function updateAnimation() {
   }
 
 
-  /* SEQUENTIAL TYPEWRITER */
+  /* TYPEWRITER */
 
   updateTyping();
 
@@ -738,7 +729,7 @@ stage.addEventListener("pointercancel", function() {
 window.addEventListener("resize", resizeLayout);
 
 
-/* IMAGE ERROR */
+/* IMAGE ERRORS */
 
 img.onerror = function() {
   console.error("full.PNG could not be loaded. Check filename.");
