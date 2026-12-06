@@ -6,7 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#f7e8e2">
 
-<title>Royal Wedding Scroll</title>
+<title>Mukadasa & Ishan | Nikah Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -36,6 +40,7 @@ html, body {
 }
 
 /* TOP ROLLER */
+
 .top {
   position: absolute;
   left: 2%;
@@ -45,6 +50,7 @@ html, body {
 }
 
 /* MIDDLE PAPER */
+
 .paper-window {
   position: absolute;
   left: 4%;
@@ -63,16 +69,149 @@ html, body {
   display: block;
 }
 
-/* BOTTOM ROLLER */
-.bottom {
+/* INVITATION TEXT LAYER */
+
+.invitation-content {
   position: absolute;
-  left: 2%;
-  width: 96%;
-  height: auto;
-  z-index: 6;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  text-align: center;
+  color: #76534e;
 }
 
-/* INSTRUCTION */
+/* COMMON TYPEWRITER */
+
+.writing {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  opacity: 1;
+  text-align: center;
+  overflow-wrap: break-word;
+  white-space: normal;
+  line-height: 1.18;
+  visibility: visible;
+}
+
+/* SMALL I & M LOGO */
+
+.monogram {
+  top: 2%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(17px, 5vw, 23px);
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #9b3044;
+}
+
+/* ARABIC AYAT */
+
+.arabic {
+  top: 10%;
+  font-family: "Amiri", serif;
+  font-size: clamp(17px, 4.7vw, 23px);
+  line-height: 1.4;
+  color: #87263b;
+  direction: rtl;
+}
+
+/* ENGLISH TRANSLATION */
+
+.translation {
+  top: 18%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(10px, 3vw, 14px);
+  font-style: italic;
+  color: #77564e;
+}
+
+/* BLESSING */
+
+.blessing {
+  top: 25%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(11px, 3.1vw, 15px);
+  font-weight: 600;
+  letter-spacing: .4px;
+  color: #9a3044;
+}
+
+/* INVITATION WORDING */
+
+.invite {
+  top: 32%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(10px, 2.9vw, 14px);
+  line-height: 1.35;
+  color: #76534e;
+}
+
+.uniting {
+  top: 39%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(10px, 2.9vw, 14px);
+  color: #76534e;
+}
+
+/* BRIDE AND GROOM */
+
+.name {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(23px, 7vw, 33px);
+  line-height: 1.2;
+  color: #90273d;
+}
+
+.bride {
+  top: 44%;
+}
+
+.bride-parents {
+  top: 51%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(8px, 2.45vw, 12px);
+  color: #79564e;
+}
+
+.ampersand {
+  top: 57%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(20px, 6vw, 27px);
+  color: #b18a58;
+}
+
+.groom {
+  top: 63%;
+}
+
+.groom-parents {
+  top: 70%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(8px, 2.45vw, 12px);
+  color: #79564e;
+}
+
+.end {
+  top: 77%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(10px, 3vw, 14px);
+  letter-spacing: 2px;
+  color: #9b3044;
+}
+
+.closing {
+  top: 83%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(9px, 2.7vw, 13px);
+  line-height: 1.35;
+  font-style: italic;
+  color: #76534e;
+}
+
+/* SCROLL INSTRUCTION */
+
 .hint {
   position: absolute;
   left: 0;
@@ -99,12 +238,73 @@ html, body {
 
 <main class="stage" id="stage">
 
+  <!-- TOP ROLLER -->
   <canvas id="top" class="top"></canvas>
 
+  <!-- MIDDLE PAPER -->
   <div class="paper-window" id="paperWindow">
+
     <canvas id="paper" class="paper"></canvas>
+
+    <!-- INVITATION WRITING -->
+    <div class="invitation-content" id="invitationContent">
+
+      <div class="writing monogram" data-from="0.02" data-to="0.09">
+        I & M
+      </div>
+
+      <div class="writing arabic" dir="rtl" data-from="0.10" data-to="0.18">
+        وَخَلَقْنَاكُمْ أَزْوَاجًا
+      </div>
+
+      <div class="writing translation" data-from="0.19" data-to="0.25">
+        And We created you in pairs.
+      </div>
+
+      <div class="writing blessing" data-from="0.26" data-to="0.32">
+        With the blessings of Masoomeen
+      </div>
+
+      <div class="writing invite" data-from="0.33" data-to="0.42">
+        We graciously invite you to grace the Nikah ceremony
+      </div>
+
+      <div class="writing uniting" data-from="0.43" data-to="0.47">
+        uniting
+      </div>
+
+      <div class="writing name bride" data-from="0.48" data-to="0.56">
+        Mukadasa Daudani
+      </div>
+
+      <div class="writing bride-parents" data-from="0.57" data-to="0.63">
+        (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
+      </div>
+
+      <div class="writing ampersand" data-from="0.64" data-to="0.68">
+        &
+      </div>
+
+      <div class="writing name groom" data-from="0.69" data-to="0.76">
+        Ishan Bhurani
+      </div>
+
+      <div class="writing groom-parents" data-from="0.77" data-to="0.83">
+        (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
+      </div>
+
+      <div class="writing end" data-from="0.84" data-to="0.88">
+        — End —
+      </div>
+
+      <div class="writing closing" data-from="0.89" data-to="0.99">
+        As they begin their journey with the blessings of love, faith, and barakah.
+      </div>
+
+    </div>
   </div>
 
+  <!-- BOTTOM ROLLER -->
   <canvas id="bottom" class="bottom"></canvas>
 
   <div class="hint" id="hint">
@@ -112,6 +312,7 @@ html, body {
   </div>
 
 </main>
+
 
 <script>
 
@@ -122,6 +323,7 @@ const paperCanvas = document.getElementById("paper");
 const bottomCanvas = document.getElementById("bottom");
 
 const paperWindow = document.getElementById("paperWindow");
+const content = document.getElementById("invitationContent");
 const hint = document.getElementById("hint");
 
 const img = new Image();
@@ -134,17 +336,13 @@ let topHeight = 0;
 let paperHeight = 0;
 let bottomHeight = 0;
 
-/*
-  CROP SETTINGS
-  One original image divided into 3 parts.
-  No overlapping sections.
-*/
-
 const TOP_END = 0.22;
 const PAPER_START = 0.22;
 const PAPER_END = 0.82;
 const BOTTOM_START = 0.82;
 
+
+/* CROP ORIGINAL IMAGE */
 
 function crop(canvas, start, end) {
 
@@ -167,6 +365,50 @@ function crop(canvas, start, end) {
 }
 
 
+/* TYPEWRITER EFFECT */
+
+const writings = [...document.querySelectorAll(".writing")];
+
+const writingData = writings.map(el => {
+
+  const original = el.textContent.trim();
+
+  return {
+    el,
+    original,
+    chars: Array.from(original),
+    from: Number(el.dataset.from),
+    to: Number(el.dataset.to)
+  };
+
+});
+
+
+function updateTyping() {
+
+  writingData.forEach(item => {
+
+    const duration = item.to - item.from;
+
+    let amount =
+      (progress - item.from) / duration;
+
+    amount = Math.max(0, Math.min(1, amount));
+
+    const visibleChars = Math.floor(
+      amount * item.chars.length
+    );
+
+    item.el.textContent =
+      item.chars.slice(0, visibleChars).join("");
+
+  });
+
+}
+
+
+/* IMAGE LOADING */
+
 img.onload = function() {
 
   crop(topCanvas, 0, TOP_END);
@@ -177,11 +419,7 @@ img.onload = function() {
     PAPER_END
   );
 
-  crop(
-    bottomCanvas,
-    BOTTOM_START,
-    1
-  );
+  crop(bottomCanvas, BOTTOM_START, 1);
 
   ready = true;
 
@@ -190,26 +428,35 @@ img.onload = function() {
 };
 
 
+/* RESPONSIVE LAYOUT */
+
 function resizeLayout() {
 
   if (!ready) return;
 
   const W = stage.clientWidth;
-  const H = stage.clientHeight;
 
-  // Natural proportions are maintained
   topHeight =
-    topCanvas.height * (W * 0.96 / topCanvas.width);
+    topCanvas.height *
+    (W * 0.96 / topCanvas.width);
 
   bottomHeight =
-    bottomCanvas.height * (W * 0.96 / bottomCanvas.width);
+    bottomCanvas.height *
+    (W * 0.96 / bottomCanvas.width);
 
   paperHeight =
-    paperCanvas.height * (W * 0.92 / paperCanvas.width);
+    paperCanvas.height *
+    (W * 0.92 / paperCanvas.width);
+
+  paperCanvas.style.height = paperHeight + "px";
+
+  content.style.height = paperHeight + "px";
 
   updateAnimation();
 }
 
+
+/* SCROLL ANIMATION */
 
 function updateAnimation() {
 
@@ -217,58 +464,59 @@ function updateAnimation() {
 
   const H = stage.clientHeight;
 
-  // Closed position: rollers stay together
   const closedHeight =
     topHeight + bottomHeight - 5;
 
   const closedTop =
     (H - closedHeight) / 2;
 
-  // Open position: complete scroll stays centred
   const fullHeight =
     topHeight + paperHeight + bottomHeight - 10;
 
   const openTop =
     Math.max(8, (H - fullHeight) / 2);
 
-  // Top roller travels upward
   const currentTop =
     closedTop + (openTop - closedTop) * progress;
 
-  topCanvas.style.top =
-    currentTop + "px";
+  // Top roller moves upward
+  topCanvas.style.top = currentTop + "px";
 
-  // Paper begins below top roller
   const paperTop =
     currentTop + topHeight - 4;
 
-  paperWindow.style.top =
-    paperTop + "px";
+  paperWindow.style.top = paperTop + "px";
 
-  // Reveal paper without stretching it
+  // Reveal paper progressively
   const visibleHeight =
     paperHeight * progress;
 
   paperWindow.style.height =
     visibleHeight + "px";
 
-  // Bottom roller travels downward
+  // Bottom roller moves down
   bottomCanvas.style.top =
     (paperTop + visibleHeight - 4) + "px";
 
-  // Hide instruction
+  // Typewriter follows finger progress
+  updateTyping();
+
   if (progress > 0.015) {
     hint.classList.add("hide");
   } else {
     hint.classList.remove("hide");
   }
+
 }
 
 
-/* MOUSE WHEEL */
+/* DESKTOP WHEEL */
+
 stage.addEventListener("wheel", function(e) {
 
   e.preventDefault();
+
+  if (!ready) return;
 
   progress += e.deltaY / 650;
 
@@ -279,11 +527,14 @@ stage.addEventListener("wheel", function(e) {
 }, { passive: false });
 
 
-/* FINGER SWIPE */
+/* MOBILE SWIPE */
+
 let lastY = 0;
 let dragging = false;
 
 stage.addEventListener("pointerdown", function(e) {
+
+  if (!ready) return;
 
   dragging = true;
   lastY = e.clientY;
@@ -294,7 +545,7 @@ stage.addEventListener("pointerdown", function(e) {
 
 stage.addEventListener("pointermove", function(e) {
 
-  if (!dragging) return;
+  if (!dragging || !ready) return;
 
   e.preventDefault();
 
@@ -317,6 +568,7 @@ stage.addEventListener("pointerup", function() {
 stage.addEventListener("pointercancel", function() {
   dragging = false;
 });
+
 
 window.addEventListener("resize", resizeLayout);
 
