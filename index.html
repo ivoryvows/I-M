@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
 <title>Royal Wedding Invitation</title>
 
 <style>
@@ -15,105 +16,86 @@
 
 html, body {
   width: 100%;
-  background: #f9eee9;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  background: #f8e9e4;
 }
 
-/* SCROLL DISTANCE */
-.scroll-track {
-  height: 230vh;
-  position: relative;
-}
-
-/* FIXED INVITATION SCREEN */
-.scroll-stage {
-  position: sticky;
-  top: 0;
+/* FIXED SCREEN */
+.stage {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background-image: url("background.PNG");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
+  touch-action: none;
 }
 
-/* PAPER AREA */
-.paper-window {
+/* FULL COMPRESSED SCROLL IMAGE */
+.invitation {
   position: absolute;
-  left: 6%;
-  width: 88%;
-  top: 17%;
-  bottom: 17%;
-  overflow: hidden;
-  clip-path: inset(0 0 100% 0);
-  z-index: 2;
-}
-
-.paper-window img {
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
-  display: block;
-}
-
-/* TOP ROLLER */
-.top-roll {
-  position: absolute;
-  z-index: 5;
-  width: 90%;
-  height: 11%;
-  left: 5%;
-  top: 9%;
-  object-fit: fill;
-}
-
-/* BOTTOM ROLLER */
-.bottom-roll {
-  position: absolute;
-  z-index: 6;
-  width: 90%;
-  height: 11%;
-  left: 5%;
-  top: 9%;
-  object-fit: fill;
-  will-change: top;
-}
-
-/* SCROLL INSTRUCTION */
-.scroll-hint {
-  position: absolute;
-  z-index: 8;
-  top: 67%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  text-align: center;
-  color: #fff4e8;
-  font-family: Georgia, serif;
-  font-size: 14px;
-  letter-spacing: 5px;
-  text-shadow: 0 2px 8px #52101d;
-  transition: opacity .3s ease;
-}
-
-.scroll-hint.hide {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* NEXT SECTION AFTER OPENING */
-.after-scroll {
-  min-height: 100vh;
-  background: #fffaf5;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 30px;
+  pointer-events: none;
+}
+
+.invitation img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transform: scaleY(0.01);
+  transform-origin: center center;
+
+  will-change: transform;
+}
+
+/* INSTRUCTION */
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 65%;
   text-align: center;
-  color: #681b2b;
+  color: #761d30;
   font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  opacity: 1;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.hint.hide {
+  opacity: 0;
+}
+
+/* OPENING PROGRESS */
+.progress {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 2px;
+  background: rgba(120,30,45,.18);
+  pointer-events: none;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #871d35;
 }
 
 </style>
@@ -121,110 +103,124 @@ html, body {
 
 <body>
 
-<!-- SCROLL ANIMATION -->
-<section class="scroll-track" id="scrollTrack">
+<main class="stage" id="stage">
 
-  <div class="scroll-stage" id="scrollStage">
-
-    <!-- FULL OPEN PAPER -->
-    <div class="paper-window" id="paperWindow">
-      <img src="full.PNG" alt="Wedding invitation">
-    </div>
-
-    <!-- TOP ROLLER -->
+  <!-- FULL SCROLL IMAGE -->
+  <div class="invitation">
     <img
-      src="top.PNG"
-      class="top-roll"
-      id="topRoll"
-      alt=""
+      src="full.PNG"
+      id="invitationImage"
+      alt="Wedding Invitation"
     >
-
-    <!-- BOTTOM ROLLER -->
-    <img
-      src="bottom.PNG"
-      class="bottom-roll"
-      id="bottomRoll"
-      alt=""
-    >
-
-    <!-- SCROLL MESSAGE -->
-    <div class="scroll-hint" id="scrollHint">
-      SCROLL TO OPEN
-    </div>
-
   </div>
-</section>
 
-<!-- CONTENT AFTER SCROLL IS COMPLETELY OPEN -->
-<section class="after-scroll">
-  <div>
-    <h2>Welcome</h2>
-    <p>Continue your invitation journey...</p>
+  <!-- SCROLL INSTRUCTION -->
+  <div class="hint" id="hint">
+    SCROLL TO OPEN
   </div>
-</section>
+
+  <!-- PROGRESS -->
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+</main>
 
 <script>
 
-const track = document.getElementById("scrollTrack");
-const stage = document.getElementById("scrollStage");
-const paper = document.getElementById("paperWindow");
-const topRoll = document.getElementById("topRoll");
-const bottomRoll = document.getElementById("bottomRoll");
-const hint = document.getElementById("scrollHint");
+const stage = document.getElementById("stage");
+const invitation = document.getElementById("invitationImage");
+const hint = document.getElementById("hint");
+const progressFill = document.getElementById("progressFill");
 
-let ticking = false;
+let progress = 0;
 
-function updateScroll() {
+// CHANGE THIS TO ADJUST OPENING SPEED
+const sensitivity = 700;
 
-  const rect = track.getBoundingClientRect();
-
-  const availableScroll =
-    track.offsetHeight - window.innerHeight;
-
-  let progress = -rect.top / availableScroll;
+function updateOpening() {
 
   progress = Math.max(0, Math.min(1, progress));
 
-  const stageHeight = stage.clientHeight;
+  // Image expands from the centre
+  const scale = 0.01 + (progress * 0.99);
 
-  // Paper reveals from top to bottom
-  paper.style.clipPath =
-    `inset(0 0 ${(1 - progress) * 100}% 0)`;
+  invitation.style.transform =
+    `scaleY(${scale})`;
 
-  // Top roller moves slightly upward
-  topRoll.style.transform =
-    `translateY(${-progress * stageHeight * 0.025}px)`;
-
-  // Bottom roller travels downward
-  const startPosition = stageHeight * 0.09;
-  const movement = stageHeight * 0.73;
-
-  bottomRoll.style.top =
-    `${startPosition + progress * movement}px`;
-
-  // Hide instruction as soon as scrolling begins
-  if (progress > 0.015) {
+  // Hide instruction after opening starts
+  if (progress > 0.02) {
     hint.classList.add("hide");
   } else {
     hint.classList.remove("hide");
   }
 
-  ticking = false;
+  // Progress indicator
+  progressFill.style.width =
+    (progress * 100) + "%";
 }
 
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    window.requestAnimationFrame(updateScroll);
-    ticking = true;
+
+// MOUSE WHEEL / DESKTOP SCROLL
+window.addEventListener("wheel", function(e) {
+
+  e.preventDefault();
+
+  progress += e.deltaY / sensitivity;
+
+  updateOpening();
+
+}, { passive: false });
+
+
+// MOBILE FINGER SWIPE
+let lastY = 0;
+
+stage.addEventListener("touchstart", function(e) {
+
+  lastY = e.touches[0].clientY;
+
+}, { passive: false });
+
+
+stage.addEventListener("touchmove", function(e) {
+
+  e.preventDefault();
+
+  const currentY = e.touches[0].clientY;
+
+  // Swipe up opens, swipe down closes
+  const movement = lastY - currentY;
+
+  progress += movement / sensitivity;
+
+  lastY = currentY;
+
+  updateOpening();
+
+}, { passive: false });
+
+
+// KEYBOARD SUPPORT
+window.addEventListener("keydown", function(e) {
+
+  if (e.key === "ArrowDown" || e.key === "PageDown") {
+    e.preventDefault();
+    progress += 0.08;
+    updateOpening();
   }
-}, { passive: true });
 
-window.addEventListener("resize", updateScroll);
+  if (e.key === "ArrowUp" || e.key === "PageUp") {
+    e.preventDefault();
+    progress -= 0.08;
+    updateOpening();
+  }
 
-updateScroll();
+});
+
+updateOpening();
 
 </script>
 
 </body>
 </html>
-
