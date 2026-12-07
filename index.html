@@ -107,7 +107,7 @@ body.locked {
   background:#000;
 }
 
-/* PNG OVERLAY AT START AND END */
+/* PNG ONLY AT THE END OF FRONT VIDEO */
 
 #frontTransition {
   position:absolute;
@@ -164,10 +164,10 @@ body.locked {
   object-fit:contain;
 }
 
-/* CELEBRATION TOP SEAM POSITION */
+/* WSHORT SEAM - MOVE UP */
 
 .union .seam {
-  bottom:12px;
+  bottom:28px;
 }
 
 /* CONTENT */
@@ -232,7 +232,7 @@ body.locked {
 
 .invite-copy {
   position:absolute;
-  inset:7.5% 11%;
+  inset:7.5% 10%;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -241,6 +241,7 @@ body.locked {
   overflow:hidden;
   color:var(--red);
   padding:5px 3px;
+  gap:2px;
 }
 
 .invite-copy p,
@@ -250,18 +251,18 @@ body.locked {
 }
 
 .invite-copy .small-text {
-  font-size:clamp(15px,3.8vw,21px);
-  line-height:1.35;
+  font-size:clamp(17px,4vw,23px);
+  line-height:1.4;
 }
 
 .invite-copy .arabic {
-  font-size:clamp(21px,5vw,29px);
+  font-size:clamp(23px,5.3vw,31px);
   line-height:1.7;
 }
 
 .name {
   font-family:'Great Vibes',cursive;
-  font-size:clamp(36px,7.5vw,55px);
+  font-size:clamp(40px,8vw,60px);
   line-height:1.15;
   overflow-wrap:break-word;
   color:var(--red);
@@ -269,7 +270,7 @@ body.locked {
 
 .amp {
   font-family:'Great Vibes',cursive;
-  font-size:34px;
+  font-size:38px;
   color:var(--red);
   margin:4px;
 }
@@ -344,8 +345,8 @@ body.locked {
 
 .union .flower {
   left:-25px;
-  top:5px;
-  width:clamp(210px,42vw,320px);
+  top:-55px;
+  width:clamp(220px,43vw,330px);
 }
 
 /* CELEBRATION */
@@ -423,9 +424,9 @@ body.locked {
 }
 
 .mehfil .mb {
-  right:12px;
-  bottom:12px;
-  width:clamp(175px,36vw,250px);
+  right:8px;
+  bottom:8px;
+  width:clamp(155px,30vw,205px);
   animation:softFloat 7s ease-in-out infinite;
 }
 
@@ -435,9 +436,9 @@ body.locked {
 }
 
 .mehfil .flower {
-  left:35%;
-  top:-45px;
-  width:clamp(210px,40vw,310px);
+  left:-35px;
+  top:-35px;
+  width:clamp(220px,42vw,320px);
 }
 
 /* HALDI */
@@ -461,18 +462,16 @@ body.locked {
 
 .haldi .board {
   right:0;
-  bottom:0;
+  bottom:-45px;
   width:clamp(190px,37vw,275px);
   animation:none;
 }
 
 .haldi .flower {
   left:0;
-  top:-45px;
+  top:-65px;
   right:auto;
-  width:clamp(210px,40vw,310px);
-  transform:rotate(-18deg);
-  transform-origin:center;
+  width:clamp(230px,43vw,320px);
 }
 
 /* NIKKAH */
@@ -484,7 +483,7 @@ body.locked {
 
 .nikkah .curtain {
   position:absolute;
-  top:0;
+  top:-45px;
   left:0;
   width:100%;
   height:auto;
@@ -517,9 +516,9 @@ body.locked {
 }
 
 .gifts .flower {
-  top:-75px;
-  right:5%;
-  left:auto;
+  top:-65px;
+  left:5%;
+  right:auto;
   width:clamp(175px,34vw,260px);
 }
 
@@ -607,20 +606,21 @@ body.locked {
   }
 
   .invite-copy {
-    inset:7% 10%;
+    inset:7% 9%;
+    gap:1px;
   }
 
   .invite-copy .small-text {
-    font-size:clamp(13px,3.4vw,17px);
+    font-size:clamp(14px,3.8vw,19px);
     line-height:1.3;
   }
 
   .invite-copy .arabic {
-    font-size:clamp(19px,4.8vw,24px);
+    font-size:clamp(20px,5vw,26px);
   }
 
   .name {
-    font-size:clamp(31px,7vw,43px);
+    font-size:clamp(34px,7.5vw,48px);
   }
 
   .seam {
@@ -630,24 +630,24 @@ body.locked {
 
   .union .flower {
     left:-15px;
-    top:0;
-    width:235px;
+    top:-45px;
+    width:245px;
   }
 
   .union .seam {
-    bottom:12px;
+    bottom:28px;
   }
 
   .mehfil .mb {
-    width:185px;
-    right:12px;
-    bottom:12px;
+    width:160px;
+    right:8px;
+    bottom:8px;
   }
 
   .mehfil .flower {
-    left:28%;
-    top:-40px;
-    width:230px;
+    left:-25px;
+    top:-30px;
+    width:245px;
   }
 
   .haldi {
@@ -664,16 +664,17 @@ body.locked {
   .haldi .board {
     width:190px;
     right:0;
-    bottom:0;
+    bottom:-35px;
   }
 
   .haldi .flower {
     left:0;
-    top:-40px;
-    width:230px;
+    top:-55px;
+    width:245px;
   }
 
   .nikkah .curtain {
+    top:-35px;
     max-height:300px;
   }
 
@@ -688,9 +689,9 @@ body.locked {
   }
 
   .gifts .flower {
-    top:-65px;
-    right:3%;
-    left:auto;
+    top:-60px;
+    left:3%;
+    right:auto;
   }
 }
 
@@ -1000,16 +1001,11 @@ async function startFrontVideo() {
 
   frontVideo.currentTime = 0;
 
-  /* PNG appears over front video at the start */
-  frontTransition.classList.add("show");
+  /* IMPORTANT: PNG is hidden while front.MOV starts */
+  frontTransition.classList.remove("show");
 
   try {
     await frontVideo.play();
-
-    /* Reveal the video after the starting PNG transition */
-    setTimeout(() => {
-      frontTransition.classList.remove("show");
-    }, 1300);
 
   } catch (error) {
     console.error("front.MOV playback error:", error);
@@ -1040,7 +1036,7 @@ envelope.addEventListener("error", () => {
   if (started) startFrontVideo();
 });
 
-/* PNG stays over the final frame when front.MOV ends */
+/* PNG appears ONLY when front.MOV reaches its end */
 frontVideo.addEventListener("ended", () => {
   frontTransition.classList.add("show");
   frontVideo.pause();
