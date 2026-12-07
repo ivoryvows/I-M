@@ -107,22 +107,23 @@ body.locked {
   background:#000;
 }
 
-/* PNG OVERLAY AT BOTTOM OF FRONT VIDEO */
+/* PNG OVERLAY - VIDEO KE UPAR, THODA NICHE */
 
 #frontTransition {
   position:absolute;
-  z-index:20;
+  z-index:30;
   left:0;
-  bottom:0;
+  bottom:-3%;
   top:auto;
   width:100%;
   height:auto;
-  max-height:42%;
+  max-height:45%;
   object-fit:contain;
   object-position:center bottom;
   background:transparent;
   opacity:0;
   pointer-events:none;
+  transform:translateY(3%);
   transition:opacity 1.2s ease;
 }
 
@@ -454,12 +455,13 @@ body.locked {
 .haldi .content {
   z-index:9;
   padding:0 12px;
+  transform:translateY(-25px);
 }
 
 .haldi .hb {
   left:0;
-  bottom:22px;
-  width:clamp(175px,34vw,255px);
+  bottom:35px;
+  width:clamp(205px,40vw,300px);
 }
 
 .haldi .board {
@@ -485,7 +487,7 @@ body.locked {
 
 .nikkah .curtain {
   position:absolute;
-  top:-65px;
+  top:-85px;
   left:-5%;
   width:110%;
   height:auto;
@@ -515,13 +517,6 @@ body.locked {
 .gifts {
   padding-top:115px;
   padding-bottom:90px;
-}
-
-.gifts .flower {
-  top:-65px;
-  left:3%;
-  right:auto;
-  width:clamp(230px,46vw,340px);
 }
 
 .gifts .content {
@@ -657,10 +652,14 @@ body.locked {
     min-height:590px;
   }
 
+  .haldi .content {
+    transform:translateY(-22px);
+  }
+
   .haldi .hb {
-    width:180px;
+    width:210px;
     left:0;
-    bottom:18px;
+    bottom:28px;
   }
 
   .haldi .board {
@@ -676,7 +675,7 @@ body.locked {
   }
 
   .nikkah .curtain {
-    top:-50px;
+    top:-70px;
     left:-5%;
     width:110%;
     max-height:360px;
@@ -692,15 +691,10 @@ body.locked {
     bottom:0;
   }
 
-  .gifts .flower {
-    top:-60px;
-    left:3%;
-    right:auto;
-    width:250px;
-  }
-
   #frontTransition {
-    max-height:38%;
+    max-height:41%;
+    bottom:-3%;
+    transform:translateY(3%);
   }
 }
 
@@ -934,8 +928,6 @@ body.locked {
   <!-- GIFTS -->
 
   <section class="section red-satin gifts">
-
-    <img class="flower" src="flower.PNG" alt="">
 
     <div class="content">
       <h2 class="script white gifts-title fade">Gifts</h2>
