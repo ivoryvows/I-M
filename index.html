@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#59001b">
 <title>Mukadasa & Ishan | Wedding Invitation</title>
 
-<!-- FIRST IMAGE PRELOAD: blank screen avoid karne ke liye -->
 <link rel="preload" as="image" href="first.PNG">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +43,7 @@ body.locked {
   touch-action:none;
 }
 
-/* WEBSITE - ALREADY VISIBLE BEHIND DOORS */
+/* WEBSITE */
 
 #site {
   display:block;
@@ -71,9 +70,9 @@ body.locked {
 .door {
   position:absolute;
   top:0;
-  width:50%;
+  width:50vw;
   height:100%;
-  object-fit:contain;
+  object-fit:fill;
   object-position:center;
   background:#160008;
   transition:transform 3s cubic-bezier(.72,0,.18,1);
@@ -118,8 +117,6 @@ body.locked {
   justify-content:center;
   align-items:center;
   overflow:visible;
-
-  /* first.PNG directly as background */
   background:#fffaf2 url("first.PNG") center center/cover no-repeat;
 }
 
@@ -169,7 +166,7 @@ body.locked {
   white-space:pre-wrap;
 }
 
-/* RLONG OVERLAY: FIRST SCREEN KE BOTTOM PAR */
+/* RLONG OVERLAY */
 
 .first-seam {
   position:absolute;
@@ -676,9 +673,9 @@ body.locked {
   }
 
   .door {
-    width:50%;
+    width:50vw;
     height:100%;
-    object-fit:contain;
+    object-fit:fill;
   }
 
   .first-screen {
@@ -882,7 +879,6 @@ body.locked {
 
     </div>
 
-    <!-- RLONG OVERLAY -->
     <img class="first-seam" src="rlong.WEBP" alt="">
 
   </section>
@@ -1120,32 +1116,50 @@ body.locked {
 
 <script>
 
-/* DOORS OPEN */
+/* DOORS OPEN - WAIT FOR FIRST IMAGE BEFORE OPENING */
 
 const doorScreen = document.getElementById("doorScreen");
+const firstSection = document.querySelector(".first-screen");
 
 let doorOpened = false;
 
-doorScreen.addEventListener("click", () => {
+doorScreen.addEventListener("click", async () => {
   if (doorOpened) return;
 
   doorOpened = true;
+
+  const firstImage = new Image();
+  firstImage.src = "first.PNG";
+
+  try {
+    await firstImage.decode();
+  } catch (error) {
+    console.log("First image loading:", error);
+  }
+
+  /* FIRST SCREEN READY BEFORE DOORS OPEN */
+  firstSection.classList.add("seen");
+
+  /* OPEN DOORS */
   doorScreen.classList.add("open");
 
   setTimeout(() => {
+
+    /* REMOVE DOORS */
     doorScreen.classList.add("closed");
 
+    /* ENABLE SCROLL */
     document.body.classList.remove("locked");
     document.body.style.overflowY = "auto";
     document.body.style.overflowX = "hidden";
     document.body.style.height = "auto";
+
     document.documentElement.style.overflowY = "auto";
     document.documentElement.style.height = "auto";
 
     window.scrollTo(0, 0);
 
-    const firstSection = document.querySelector(".first-screen");
-    firstSection.classList.add("seen");
+    /* START FIRST SCREEN TEXT */
     startTyping(firstSection);
 
   }, 3000);
