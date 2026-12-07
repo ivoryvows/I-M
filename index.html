@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -106,7 +107,7 @@ body.locked {
   background:#000;
 }
 
-/* PNG TRANSITION AT FRONT VIDEO START AND END */
+/* PNG OVERLAY AT START AND END */
 
 #frontTransition {
   position:absolute;
@@ -163,6 +164,12 @@ body.locked {
   object-fit:contain;
 }
 
+/* CELEBRATION TOP SEAM POSITION */
+
+.union .seam {
+  bottom:12px;
+}
+
 /* CONTENT */
 
 .content {
@@ -208,7 +215,7 @@ body.locked {
   font-size:clamp(21px,5vw,28px);
 }
 
-/* INVITATION FRAME - ORIGINAL PROPORTION */
+/* INVITATION FRAME */
 
 .invite-frame {
   position:relative;
@@ -336,8 +343,9 @@ body.locked {
 }
 
 .union .flower {
-  left:-20px;
-  top:65px;
+  left:-25px;
+  top:5px;
+  width:clamp(210px,42vw,320px);
 }
 
 /* CELEBRATION */
@@ -415,8 +423,8 @@ body.locked {
 }
 
 .mehfil .mb {
-  right:0;
-  bottom:0;
+  right:12px;
+  bottom:12px;
   width:clamp(175px,36vw,250px);
   animation:softFloat 7s ease-in-out infinite;
 }
@@ -427,8 +435,9 @@ body.locked {
 }
 
 .mehfil .flower {
-  left:0;
-  top:-75px;
+  left:35%;
+  top:-45px;
+  width:clamp(210px,40vw,310px);
 }
 
 /* HALDI */
@@ -445,8 +454,8 @@ body.locked {
 }
 
 .haldi .hb {
-  left:0;
-  bottom:0;
+  left:12px;
+  bottom:12px;
   width:clamp(175px,34vw,255px);
 }
 
@@ -459,8 +468,11 @@ body.locked {
 
 .haldi .flower {
   left:0;
-  top:-75px;
+  top:-45px;
   right:auto;
+  width:clamp(210px,40vw,310px);
+  transform:rotate(-18deg);
+  transform-origin:center;
 }
 
 /* NIKKAH */
@@ -476,7 +488,7 @@ body.locked {
   left:0;
   width:100%;
   height:auto;
-  max-height:300px;
+  max-height:380px;
   object-fit:contain;
   z-index:5;
   pointer-events:none;
@@ -506,9 +518,9 @@ body.locked {
 
 .gifts .flower {
   top:-75px;
-  left:50%;
+  right:5%;
+  left:auto;
   width:clamp(175px,34vw,260px);
-  transform:translateX(-50%);
 }
 
 .gifts .content {
@@ -616,15 +628,26 @@ body.locked {
     width:116%;
   }
 
+  .union .flower {
+    left:-15px;
+    top:0;
+    width:235px;
+  }
+
+  .union .seam {
+    bottom:12px;
+  }
+
   .mehfil .mb {
     width:185px;
-    right:0;
-    bottom:0;
+    right:12px;
+    bottom:12px;
   }
 
   .mehfil .flower {
-    left:0;
-    top:-70px;
+    left:28%;
+    top:-40px;
+    width:230px;
   }
 
   .haldi {
@@ -634,8 +657,8 @@ body.locked {
 
   .haldi .hb {
     width:180px;
-    left:0;
-    bottom:0;
+    left:12px;
+    bottom:12px;
   }
 
   .haldi .board {
@@ -646,11 +669,12 @@ body.locked {
 
   .haldi .flower {
     left:0;
-    top:-70px;
+    top:-40px;
+    width:230px;
   }
 
   .nikkah .curtain {
-    max-height:240px;
+    max-height:300px;
   }
 
   .nikkah .content {
@@ -663,12 +687,10 @@ body.locked {
     bottom:0;
   }
 
-  .union .flower {
-    top:30px;
-  }
-
   .gifts .flower {
     top:-65px;
+    right:3%;
+    left:auto;
   }
 }
 
@@ -706,7 +728,6 @@ body.locked {
       <source src="front.MOV" type="video/quicktime">
     </video>
 
-    <!-- PNG ON FRONT VIDEO START AND END -->
     <img id="frontTransition" src="png.PNG" alt="">
   </section>
 
@@ -871,8 +892,6 @@ body.locked {
       </p>
     </div>
 
-    <!-- HALDI BOTTOM WLONG REMOVED -->
-
   </section>
 
   <!-- NIKKAH -->
@@ -1021,17 +1040,14 @@ envelope.addEventListener("error", () => {
   if (started) startFrontVideo();
 });
 
-/* PNG appears again at the end of front.MOV */
+/* PNG stays over the final frame when front.MOV ends */
 frontVideo.addEventListener("ended", () => {
   frontTransition.classList.add("show");
   frontVideo.pause();
 });
 
-/*
-  Front video last frame remains visible.
-  PNG stays over it after the video ends.
-  Visitor can scroll down to see the invitation.
-*/
+/* Front video last frame remains visible underneath PNG.
+   Visitor can scroll down to see the invitation. */
 
 frontVideo.addEventListener("error", () => {
   console.error("front.MOV could not be loaded.");
