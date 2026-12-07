@@ -2,592 +2,680 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ivory Vows | Mukadasa & Ishan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#59001b">
+<title>Mukadasa & Ishan | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --red:#68001f;
+  --gold:#d6b16c;
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  background:#fffaf2;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
 }
 
 body {
-  background: #650b17;
-  overflow-x: hidden;
-  font-family: Georgia, serif;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  font-family:'Cormorant Garamond',serif;
+  -webkit-overflow-scrolling:touch;
 }
 
 body.locked {
-  overflow: hidden;
+  overflow:hidden;
+  height:100%;
+  touch-action:none;
 }
 
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #650b17;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* OPENING IMAGE */
+
+#opening {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
 }
 
-#introPic {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  cursor: pointer;
+#opening img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
 }
 
-#envVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: none;
+/* ENVELOPE VIDEO */
+
+#envelope {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+  display:none;
+  z-index:1001;
 }
+
+/* WEBSITE */
 
 #site {
-  display: none;
+  display:none;
+  width:100%;
 }
 
+#site.revealed {
+  display:block;
+}
+
+/* FRONT VIDEO SECTION */
+
 .front-stage {
-  position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 550px;
-  background: #650b17;
-  overflow: hidden;
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:100vh;
+  background:#000;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 #frontVideo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  background: #650b17;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
 }
 
-/* png.PNG transition overlay */
+/* PNG TRANSITION AT FRONT VIDEO START AND END */
+
 #frontTransition {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1.2s ease;
+  position:absolute;
+  inset:0;
+  z-index:20;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
 }
 
 #frontTransition.show {
-  opacity: 1;
+  opacity:1;
 }
 
-section {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  text-align: center;
+/* SECTIONS */
+
+.section {
+  position:relative;
+  width:100%;
+  min-height:0;
+  padding:85px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:visible;
 }
 
-.red {
-  background: #650b17 url("rsatin.JPG") center center / cover no-repeat;
-  color: #fff7ed;
+.red-satin {
+  color:#fffaf3;
+  background:#59001b url("rsatin.JPG") center/cover no-repeat;
+}
+
+.white-satin {
+  color:var(--red);
+  background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
+}
+
+/* SEAM OVERLAYS */
+
+.seam {
+  position:absolute;
+  z-index:100;
+  left:-5%;
+  bottom:0;
+  width:110%;
+  height:auto;
+  max-width:none;
+  transform:translateY(50%);
+  pointer-events:none;
+  object-fit:contain;
+}
+
+/* CONTENT */
+
+.content {
+  position:relative;
+  z-index:8;
+  width:min(100%,650px);
+  text-align:center;
+  margin:auto;
+}
+
+.script {
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  line-height:1.2;
+}
+
+.heading {
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+}
+
+.small-text {
+  font-size:clamp(17px,4vw,21px);
+  line-height:1.5;
 }
 
 .white {
-  background: #fff url("wsatin.JPG") center center / cover no-repeat;
-  color: #9c1726;
+  color:#fffaf3;
 }
 
-.section-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 100px 22px;
+.red {
+  color:var(--red);
 }
 
-h1, h2, h3 {
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-weight: normal;
-  line-height: 1.25;
-}
-
-h1 {
-  font-size: clamp(42px, 8vw, 72px);
-}
-
-h2 {
-  font-size: clamp(36px, 7vw, 58px);
-}
-
-p {
-  line-height: 1.8;
-  font-size: clamp(16px, 3.8vw, 20px);
+.gold {
+  color:var(--gold);
 }
 
 .arabic {
-  font-size: clamp(22px, 5vw, 32px);
-  line-height: 2;
-  direction: rtl;
-  margin: 20px auto;
+  font-family:serif;
+  direction:rtl;
+  line-height:1.9;
+  font-size:clamp(21px,5vw,28px);
 }
 
-.small-note {
-  font-size: 15px;
-  letter-spacing: 1px;
-}
+/* INVITATION FRAME - ORIGINAL PROPORTION */
 
-/* Section boundary decorations */
-.seam {
-  position: absolute;
-  z-index: 100;
-  left: 0;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  display: block;
-}
-
-.seam-top {
-  top: -1px;
-}
-
-.seam-bottom {
-  bottom: -1px;
-}
-
-/* Invitation frame */
-.invitation {
-  padding: 65px 15px 85px;
-}
-
-.frame-wrap {
-  position: relative;
-  width: min(92vw, 540px);
-  margin: 0 auto;
+.invite-frame {
+  position:relative;
+  width:min(100%,570px);
+  margin:auto;
 }
 
 .frame-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
 }
 
 .invite-copy {
-  position: absolute;
-  inset: 8.5% 13%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  color: #a20d20;
-  text-align: center;
-  padding: 8px 4px;
+  position:absolute;
+  inset:7.5% 11%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  color:var(--red);
+  padding:5px 3px;
+}
+
+.invite-copy p,
+.invite-copy h1,
+.invite-copy div {
+  color:var(--red);
+}
+
+.invite-copy .small-text {
+  font-size:clamp(15px,3.8vw,21px);
+  line-height:1.35;
 }
 
 .invite-copy .arabic {
-  font-size: clamp(22px, 5.3vw, 32px);
-  margin: 5px 0 7px;
-  line-height: 1.7;
+  font-size:clamp(21px,5vw,29px);
+  line-height:1.7;
 }
 
-.invite-copy .translation {
-  font-size: clamp(14px, 3.5vw, 18px);
-  margin-bottom: 13px;
+.name {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(36px,7.5vw,55px);
+  line-height:1.15;
+  overflow-wrap:break-word;
+  color:var(--red);
 }
 
-.invite-copy .blessing {
-  font-size: clamp(13px, 3.3vw, 17px);
-  line-height: 1.5;
-  margin: 5px 0;
+.amp {
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
+  color:var(--red);
+  margin:4px;
 }
 
-.invite-copy .couple {
-  font-size: clamp(17px, 4.2vw, 23px);
-  font-weight: bold;
-  line-height: 1.4;
-  margin: 5px 0 2px;
+.divider {
+  width:85px;
+  height:1px;
+  background:var(--red);
+  margin:10px auto;
+  flex-shrink:0;
 }
 
-.invite-copy .parents {
-  font-size: clamp(11px, 2.8vw, 15px);
-  line-height: 1.4;
+/* REVEAL */
+
+.fade {
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity 1s ease,transform 1s ease;
 }
 
-.invite-copy .amp {
-  font-size: 22px;
-  margin: 3px 0;
+.seen .fade {
+  opacity:1;
+  transform:translateY(0);
 }
 
-.invite-copy .closing {
-  font-size: clamp(12px, 3vw, 15px);
-  line-height: 1.45;
-  margin-top: 8px;
+/* TYPEWRITER */
+
+.typewriter {
+  display:block;
+  line-height:1.55;
+  white-space:pre-wrap;
+  min-height:1em;
 }
 
-/* Flowers placed ABOVE the seam */
-.flower-seam {
-  position: absolute;
-  z-index: 120;
-  width: clamp(115px, 29vw, 205px);
-  height: auto;
-  pointer-events: none;
+/* FLOWERS */
+
+.flower {
+  position:absolute;
+  z-index:120;
+  width:clamp(170px,32vw,260px);
+  max-width:none;
+  pointer-events:none;
+  animation:float 4s ease-in-out infinite;
 }
 
-.flower-left {
-  left: 0;
-  top: -65px;
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50% { transform:translateY(-12px) rotate(2deg); }
 }
 
-.flower-center {
-  left: 50%;
-  transform: translateX(-50%);
-  top: -75px;
+/* CHARACTERS */
+
+.character {
+  position:absolute;
+  z-index:4;
+  max-width:none;
+  pointer-events:none;
+  animation:float 3.5s ease-in-out infinite;
 }
 
-.flower-right {
-  right: 0;
-  top: -65px;
+/* BLESSED UNION */
+
+.union {
+  padding-top:90px;
+  padding-bottom:90px;
 }
 
-/* Blessed Union */
-.blessed {
-  min-height: 620px;
-  padding-bottom: 100px;
+.union-title {
+  font-size:clamp(48px,11vw,72px);
+  margin-bottom:18px;
 }
 
-.blessed .section-inner {
-  padding-top: 115px;
+.union .flower {
+  left:-20px;
+  top:65px;
 }
 
-.blessed h2 {
-  margin-bottom: 20px;
-}
+/* CELEBRATION */
 
-.blessed .arabic {
-  max-width: 700px;
-}
-
-.blessed .translation {
-  max-width: 650px;
-  margin: 20px auto;
-}
-
-.blessed .wshort {
-  width: min(75vw, 430px);
-  position: absolute;
-  z-index: 110;
-  left: 50%;
-  top: -48px;
-  transform: translateX(-50%);
-}
-
-/* Celebration */
-.celebration {
-  min-height: 680px;
-  padding-bottom: 120px;
-}
-
-.celebration .section-inner {
-  padding-top: 125px;
-}
-
-.celebration .flower-seam {
-  top: -60px;
+.celebration-title {
+  font-size:clamp(48px,11vw,78px);
+  margin-bottom:20px;
 }
 
 .countdown {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin: 35px auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  width:min(100%,390px);
+  margin:20px auto;
 }
 
-.count-box {
-  min-width: 70px;
-  padding: 14px 10px;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 8px;
-  background: rgba(255,255,255,.08);
+.time-box {
+  border:1px solid rgba(255,255,255,.65);
+  padding:10px 4px;
+  background:rgba(20,0,8,.15);
 }
 
-.count-box strong {
-  display: block;
-  font-size: 30px;
-  font-weight: normal;
+.time-box strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,5vw,32px);
+  font-weight:400;
 }
 
-.count-box span {
-  font-size: 12px;
-  letter-spacing: 1px;
+.time-box span {
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 
-/* Event details */
-.event-section {
-  min-height: 650px;
-}
-
-.event-section .section-inner {
-  padding-top: 120px;
-  padding-bottom: 190px;
-}
+/* EVENT DETAILS */
 
 .event-title {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 1.3s ease, transform 1.3s ease;
+  font-size:clamp(48px,11vw,72px);
+  margin-bottom:17px;
 }
 
-.event-title.visible {
-  opacity: 1;
-  transform: translateY(0);
+.event-date {
+  font-size:clamp(21px,5vw,26px);
+  margin:10px 0;
 }
 
-.event-details {
-  margin-top: 20px;
-}
-
-.event-details p {
-  margin: 7px 0;
+.event-info {
+  font-size:clamp(18px,4.5vw,22px);
+  line-height:1.6;
 }
 
 .map-button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 25px;
-  color: #fff;
-  background: #8f1725;
-  border: 1px solid currentColor;
-  text-decoration: none;
-  border-radius: 30px;
-  font-size: 14px;
-  letter-spacing: 1px;
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:var(--red);
+  border:1px solid var(--gold);
+  border-radius:40px;
+  padding:10px 25px;
+  margin-top:18px;
+  font-size:18px;
 }
 
-.red .map-button {
-  color: #650b17;
-  background: #fff4e8;
+.red-satin .map-button {
+  background:#fffaf3;
+  color:var(--red);
 }
 
-/* Mehfil */
+/* MEHFIL */
+
 .mehfil {
-  min-height: 690px;
-  padding-bottom: 40px;
+  padding-bottom:175px;
 }
 
-.mehfil .mb-image {
-  position: absolute;
-  z-index: 5;
-  width: clamp(175px, 43vw, 290px);
-  height: auto;
-  right: 0;
-  bottom: 0;
-  animation: softFloat 7s ease-in-out infinite;
-  transform-origin: bottom right;
+.mehfil .mb {
+  right:0;
+  bottom:0;
+  width:clamp(175px,36vw,250px);
+  animation:softFloat 7s ease-in-out infinite;
 }
 
 @keyframes softFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-4px); }
 }
 
-/* Haldi */
+.mehfil .flower {
+  left:0;
+  top:-75px;
+}
+
+/* HALDI */
+
 .haldi {
-  min-height: 780px;
-  padding-bottom: 30px;
+  padding-top:100px;
+  padding-bottom:275px;
+  min-height:620px;
 }
 
-.haldi .section-inner {
-  padding-bottom: 280px;
-}
-
-.haldi .haldi-flower {
-  top: -70px;
-  left: 0;
-}
-
-.haldi .haldi-character {
-  position: absolute;
-  z-index: 5;
-  bottom: 0;
-  width: clamp(160px, 39vw, 255px);
-  height: auto;
+.haldi .content {
+  z-index:9;
+  padding:0 12px;
 }
 
 .haldi .hb {
-  left: 0;
+  left:0;
+  bottom:0;
+  width:clamp(175px,34vw,255px);
 }
 
 .haldi .board {
-  right: 0;
-  animation: none;
+  right:0;
+  bottom:0;
+  width:clamp(190px,37vw,275px);
+  animation:none;
 }
 
-/* Curtain between Haldi and Nikkah */
-.curtain-divider {
-  position: relative;
-  z-index: 110;
-  width: 100%;
-  height: clamp(160px, 37vw, 290px);
-  overflow: visible;
-  margin-top: -1px;
-  margin-bottom: -1px;
-  pointer-events: none;
+.haldi .flower {
+  left:0;
+  top:-75px;
+  right:auto;
 }
 
-.curtain-divider img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
+/* NIKKAH */
 
-/* Nikkah */
 .nikkah {
-  min-height: 750px;
-  background: #fff url("wsatin.JPG") center center / cover no-repeat;
-  color: #9c1726;
+  padding-top:120px;
+  padding-bottom:180px;
 }
 
-.nikkah .curtain-top {
-  position: absolute;
-  z-index: 4;
-  width: 100%;
-  height: auto;
-  left: 0;
-  top: 0;
+.nikkah .curtain {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:auto;
+  max-height:300px;
+  object-fit:contain;
+  z-index:5;
+  pointer-events:none;
 }
 
-.nikkah .section-inner {
-  padding-top: 220px;
-  padding-bottom: 230px;
+.nikkah .content {
+  margin-top:100px;
 }
 
-.nikkah .nc-image {
-  position: absolute;
-  z-index: 5;
-  width: clamp(180px, 43vw, 300px);
-  height: auto;
-  right: 0;
-  bottom: 0;
+.qabool {
+  font-size:clamp(37px,8vw,52px);
+  margin:12px 0;
 }
 
-/* Petals only on Nikkah */
-.petal {
-  position: absolute;
-  z-index: 8;
-  top: -30px;
-  width: 13px;
-  height: 18px;
-  background: #a71930;
-  border-radius: 80% 10% 80% 10%;
-  opacity: .75;
-  animation: petalFall linear infinite;
-  pointer-events: none;
+.nikkah .nc {
+  right:0;
+  bottom:0;
+  width:clamp(190px,38vw,280px);
 }
 
-@keyframes petalFall {
-  0% {
-    transform: translateY(-30px) rotate(0deg);
-    opacity: 0;
-  }
-  15% { opacity: .8; }
-  100% {
-    transform: translateY(850px) rotate(520deg);
-    opacity: 0;
-  }
-}
+/* GIFTS */
 
-/* Gifts */
 .gifts {
-  min-height: 760px;
-  padding-bottom: 100px;
+  padding-top:115px;
+  padding-bottom:90px;
 }
 
-.gifts .section-inner {
-  padding-top: 130px;
+.gifts .flower {
+  top:-75px;
+  left:50%;
+  width:clamp(175px,34vw,260px);
+  transform:translateX(-50%);
 }
 
-.gifts .gift-copy {
-  max-width: 650px;
-  margin: 15px auto;
+.gifts .content {
+  padding-top:35px;
 }
 
-.gifts .arabic {
-  font-size: clamp(22px, 5vw, 30px);
+.gifts-title {
+  font-size:clamp(50px,11vw,75px);
+  margin-bottom:15px;
 }
 
-/* Snow overlay on all sections except Nikkah */
-.snow {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
+.gift-message {
+  font-size:clamp(18px,4.4vw,22px);
+  line-height:1.6;
+}
+
+.family {
+  font-size:22px;
+  margin-top:20px;
+}
+
+.final-family {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(38px,8vw,52px);
+  margin-top:10px;
+}
+
+/* SNOW */
+
+.snow-layer {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:3;
+  pointer-events:none;
 }
 
 .snowflake {
-  position: absolute;
-  top: -15px;
-  color: white;
-  opacity: .65;
-  font-size: 10px;
-  animation: snowFall linear infinite;
+  position:absolute;
+  top:-10px;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  opacity:.7;
+  animation:snowFall linear infinite;
 }
 
 @keyframes snowFall {
-  to {
-    transform: translateY(900px);
-  }
+  to { transform:translate(30px,110svh); }
 }
 
-/* Typewriter */
-.typing {
-  visibility: hidden;
+/* RED PETALS */
+
+.petals {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:3;
+  pointer-events:none;
 }
 
-.typing.started {
-  visibility: visible;
+.petal {
+  position:absolute;
+  top:-20px;
+  width:7px;
+  height:11px;
+  background:#9d123d;
+  border-radius:90% 10% 90% 10%;
+  opacity:.7;
+  animation:petalFall linear infinite;
 }
 
-@media (max-width: 600px) {
-  .section-inner {
-    padding-left: 18px;
-    padding-right: 18px;
+@keyframes petalFall {
+  to { transform:translate(45px,110svh) rotate(650deg); }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .section {
+    padding-left:15px;
+    padding-right:15px;
   }
 
   .invite-copy {
-    inset: 8% 12%;
+    inset:7% 10%;
   }
 
-  .invite-copy .closing {
-    margin-top: 4px;
+  .invite-copy .small-text {
+    font-size:clamp(13px,3.4vw,17px);
+    line-height:1.3;
+  }
+
+  .invite-copy .arabic {
+    font-size:clamp(19px,4.8vw,24px);
+  }
+
+  .name {
+    font-size:clamp(31px,7vw,43px);
+  }
+
+  .seam {
+    left:-8%;
+    width:116%;
+  }
+
+  .mehfil .mb {
+    width:185px;
+    right:0;
+    bottom:0;
+  }
+
+  .mehfil .flower {
+    left:0;
+    top:-70px;
   }
 
   .haldi {
-    min-height: 730px;
+    padding-bottom:245px;
+    min-height:590px;
   }
 
-  .haldi .section-inner {
-    padding-bottom: 245px;
+  .haldi .hb {
+    width:180px;
+    left:0;
+    bottom:0;
   }
 
-  .mehfil .mb-image {
-    width: 190px;
+  .haldi .board {
+    width:190px;
+    right:0;
+    bottom:0;
+  }
+
+  .haldi .flower {
+    left:0;
+    top:-70px;
+  }
+
+  .nikkah .curtain {
+    max-height:240px;
+  }
+
+  .nikkah .content {
+    margin-top:80px;
+  }
+
+  .nikkah .nc {
+    width:195px;
+    right:0;
+    bottom:0;
+  }
+
+  .union .flower {
+    top:30px;
+  }
+
+  .gifts .flower {
+    top:-65px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
   }
 }
 </style>
@@ -595,340 +683,484 @@ p {
 
 <body class="locked">
 
-<!-- Opening image and envelope video -->
-<div id="intro">
-  <img id="introPic" src="pic.jpg" alt="Tap to open invitation">
-  <video id="envVideo" src="env.MOV" playsinline preload="auto"></video>
+<!-- OPENING IMAGE -->
+
+<div id="opening">
+  <img src="pic.jpg" alt="Tap to open invitation">
 </div>
 
-<div id="site">
+<!-- ENVELOPE VIDEO -->
 
-  <!-- Front video remains as the first scrollable section -->
-  <div class="front-stage">
-    <video id="frontVideo" src="front.MOV" playsinline preload="auto"></video>
+<video id="envelope" playsinline webkit-playsinline preload="auto">
+  <source src="env.MOV" type="video/quicktime">
+</video>
+
+<!-- WEBSITE -->
+
+<main id="site">
+
+  <!-- FRONT VIDEO -->
+
+  <section class="front-stage" id="frontStage">
+    <video id="frontVideo" playsinline webkit-playsinline preload="auto">
+      <source src="front.MOV" type="video/quicktime">
+    </video>
+
+    <!-- PNG ON FRONT VIDEO START AND END -->
     <img id="frontTransition" src="png.PNG" alt="">
-  </div>
-
-  <!-- Invitation frame -->
-  <section class="red invitation">
-    <div class="snow"></div>
-
-    <div class="frame-wrap">
-      <img class="frame-art" src="frame.PNG" alt="Invitation frame">
-
-      <div class="invite-copy">
-        <div class="arabic">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
-        <p class="translation">And We created you in pairs.</p>
-
-        <p class="blessing">With the blessings of Masoomeen</p>
-        <p class="blessing">
-          We graciously invite you to grace the Nikah ceremony uniting
-        </p>
-
-        <p class="couple">Mukadasa Daudani</p>
-        <p class="parents">(D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)</p>
-
-        <p class="amp">&amp;</p>
-
-        <p class="couple">Ishan Bhurani</p>
-        <p class="parents">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</p>
-
-        <p class="closing">
-          As they begin their journey with the blessings of love, faith, and barakah.
-        </p>
-      </div>
-    </div>
   </section>
 
-  <!-- Blessed Union -->
-  <section class="white blessed">
-    <div class="snow"></div>
-    <img class="wshort seam" src="wshort.PNG" alt="">
+  <!-- INVITATION -->
 
-    <div class="section-inner">
-      <h2 class="typing">A Blessed Union</h2>
+  <section class="section red-satin" id="invitation">
 
-      <p class="arabic typing">
-        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا
-        لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
+    <div class="content">
+      <div class="invite-frame">
+
+        <img class="frame-art" src="frame.PNG" alt="Invitation frame">
+
+        <div class="invite-copy">
+
+          <p class="arabic fade">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+
+          <p class="small-text fade" style="margin:4px 0 8px">
+            And We created you in pairs.
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="small-text fade">
+            With the blessings of Masoomeen
+          </p>
+
+          <p class="small-text fade" style="margin:7px 0">
+            We graciously invite you to grace the Nikah ceremony uniting
+          </p>
+
+          <h1 class="name fade">Mukadasa Daudani</h1>
+
+          <p class="small-text fade">
+            (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
+          </p>
+
+          <div class="amp fade">&</div>
+
+          <h1 class="name fade">Ishan Bhurani</h1>
+
+          <p class="small-text fade">
+            (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="small-text fade">
+            As they begin their journey with the blessings of love, faith, and barakah.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- BLESSED UNION -->
+
+  <section class="section white-satin union">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script union-title fade">A Blessed Union</h2>
+
+      <p class="arabic typewriter">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
       </p>
 
-      <p class="translation typing">
-        And of His signs is that He created for you from yourselves mates
-        that you may find tranquility in them, and He placed between you
-        affection and mercy.
+      <p class="small-text typewriter" style="margin-top:15px">
+        And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.
       </p>
 
-      <p class="small-note typing">[Surah Ar-Rum: 21]</p>
+      <p class="small-text typewriter" style="margin-top:10px">
+        [Surah Ar-Rum: 21]
+      </p>
     </div>
+
+    <img class="seam" src="wshort.PNG" alt="">
   </section>
 
-  <!-- Celebration -->
-  <section class="red celebration">
-    <div class="snow"></div>
+  <!-- CELEBRATION -->
 
-    <img class="flower-seam flower-center" src="flower.PNG" alt="">
-    <img class="seam seam-bottom" src="rlong.WEBP" alt="">
+  <section class="section red-satin celebration">
 
-    <div class="section-inner">
-      <h1 class="typing">The Celebration Begins</h1>
-      <p class="typing">A beautiful journey, a blessed beginning.</p>
+    <div class="content">
+      <h2 class="script white celebration-title fade">
+        The Celebration Begins
+      </h2>
 
-      <div class="countdown" id="countdown">
-        <div class="count-box"><strong id="days">00</strong><span>DAYS</span></div>
-        <div class="count-box"><strong id="hours">00</strong><span>HOURS</span></div>
-        <div class="count-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
-        <div class="count-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      <p class="small-text white fade">
+        Counting down to the beautiful day
+      </p>
+
+      <div class="countdown fade" id="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>Days</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>Hours</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
       </div>
+
+      <p class="small-text white fade">17 December 2026</p>
+    </div>
+
+    <img class="seam" src="rlong.WEBP" alt="">
+  </section>
+
+  <!-- MEHFIL E ZEHRA -->
+
+  <section class="section white-satin mehfil">
+
+    <img class="flower" src="flower.PNG" alt="">
+    <img class="character mb" src="mb.PNG" alt="Bride">
+
+    <div class="content">
+      <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
+
+      <p class="event-date typewriter">Inshallah 16 December 2026</p>
+      <p class="event-info typewriter">At 6:30 PM</p>
+      <p class="event-info typewriter">
+        Location: Khoja Masjid Pkhatrivad Palitana
+      </p>
+
+      <a class="map-button" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
+        View Location ♡
+      </a>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- HALDI -->
+
+  <section class="section red-satin haldi">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <img class="character hb" src="hb.PNG" alt="">
+    <img class="character board" src="board.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
+
+      <p class="event-date typewriter">Inshallah 16 December 2026</p>
+      <p class="event-info typewriter">At 11:00 PM</p>
+      <p class="event-info typewriter">
+        Location: Parimal Society (at Mirha's place)
+      </p>
+    </div>
+
+    <!-- HALDI BOTTOM WLONG REMOVED -->
+
+  </section>
+
+  <!-- NIKKAH -->
+
+  <section class="section white-satin nikkah">
+
+    <img class="curtain" src="curtain.PNG" alt="">
+    <div class="petals" id="petals"></div>
+    <img class="character nc" src="nc.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script red event-title fade">Nikkah Ceremony</h2>
+      <h3 class="script red qabool fade">Qabool Hai</h3>
+
+      <p class="event-date typewriter">Inshallah 17 December 2026</p>
+      <p class="event-info typewriter">At 8:00 PM</p>
+      <p class="event-info typewriter">
+        Location: Top 3 Resort Bhavnagar
+      </p>
+
+      <a class="map-button" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
+        View Location ♡
+      </a>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- GIFTS -->
+
+  <section class="section red-satin gifts">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script white gifts-title fade">Gifts</h2>
+
+      <p class="gift-message typewriter">
+        No gift is better than your blessings.
+      </p>
+
+      <p class="gift-message typewriter" style="margin-top:12px">
+        Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.
+      </p>
+
+      <p class="arabic typewriter" style="margin-top:20px">
+        بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
+      </p>
+
+      <p class="arabic typewriter">
+        وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+      </p>
+
+      <p class="gift-message typewriter" style="margin-top:15px">
+        We can't wait to celebrate with you!
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="small-text gold typewriter">
+        Special invites: Mirha Fatema & Kiyan Ali
+      </p>
+
+      <p class="family white typewriter">With love and duas</p>
+
+      <p class="final-family gold fade">The Daudani Family</p>
     </div>
   </section>
 
-  <!-- Mehfil-e-Zehra -->
-  <section class="white event-section mehfil">
-    <div class="snow"></div>
-
-    <img class="flower-seam flower-left" src="flower.PNG" alt="">
-    <img class="seam seam-bottom" src="wlong.PNG" alt="">
-
-    <div class="section-inner">
-      <h1 class="event-title">Mehfil-e-Zehra</h1>
-
-      <div class="event-details typing">
-        <p>Inshallah 16 December 2026</p>
-        <p>At 6:30 PM</p>
-        <p>Location: Khoja Masjid Pkhatrivad Palitana</p>
-
-        <a class="map-button"
-           href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana"
-           target="_blank" rel="noopener">
-          View Location
-        </a>
-      </div>
-    </div>
-
-    <img class="mb-image" src="mb.PNG" alt="">
-  </section>
-
-  <!-- Haldi -->
-  <section class="red event-section haldi">
-    <div class="snow"></div>
-
-    <img class="flower-seam haldi-flower" src="flower.PNG" alt="">
-    <img class="seam seam-bottom" src="wlong.PNG" alt="">
-
-    <div class="section-inner">
-      <h1 class="event-title">Mukadasa Ki Haldi</h1>
-
-      <div class="event-details typing">
-        <p>Inshallah 16 December 2026</p>
-        <p>At 11:00 PM</p>
-        <p>Location: Parimal Society (at Mirha's place)</p>
-      </div>
-    </div>
-
-    <img class="haldi-character hb" src="hb.PNG" alt="">
-    <img class="haldi-character board" src="board.PNG" alt="">
-  </section>
-
-  <!-- Curtain divider replaces the wlong seam between Haldi and Nikkah -->
-  <div class="curtain-divider">
-    <img src="curtain.PNG" alt="">
-  </div>
-
-  <!-- Nikkah -->
-  <section class="nikkah event-section" id="nikkah">
-    <img class="curtain-top" src="curtain.PNG" alt="">
-
-    <div class="section-inner">
-      <h1 class="event-title">Nikkah Ceremony</h1>
-      <h2 class="typing">Qabool Hai</h2>
-
-      <div class="event-details typing">
-        <p>Inshallah 17 December 2026</p>
-        <p>At 8:00 PM</p>
-        <p>Location: Top 3 Resort Bhavnagar</p>
-
-        <a class="map-button"
-           href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar"
-           target="_blank" rel="noopener">
-          View Location
-        </a>
-      </div>
-    </div>
-
-    <img class="nc-image" src="nc.PNG" alt="">
-  </section>
-
-  <!-- Gifts -->
-  <section class="red gifts">
-    <div class="snow"></div>
-
-    <img class="flower-seam flower-center" src="flower.PNG" alt="">
-    <img class="seam seam-bottom" src="wlong.PNG" alt="">
-
-    <div class="section-inner">
-      <h1 class="typing">Gifts</h1>
-
-      <div class="gift-copy typing">
-        <p>No gift is better than your blessings.</p>
-
-        <p>
-          Your heartfelt duas and loving presence are all we cherish
-          as we begin this new journey under the blessed shade and
-          teachings of the Ahlulbayt.
-        </p>
-
-        <p class="arabic">
-          بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
-          <br>
-          وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-        </p>
-
-        <p>We can't wait to celebrate with you!</p>
-        <p>Special invites: Mirha Fatema &amp; Kiyan Ali</p>
-        <p>With love and duas</p>
-        <h2>The Daudani Family</h2>
-      </div>
-    </div>
-  </section>
-
-</div>
+</main>
 
 <script>
-const intro = document.getElementById("intro");
-const introPic = document.getElementById("introPic");
-const envVideo = document.getElementById("envVideo");
-const site = document.getElementById("site");
+/* VIDEO SEQUENCE */
+
+const opening = document.getElementById("opening");
+const envelope = document.getElementById("envelope");
 const frontVideo = document.getElementById("frontVideo");
 const frontTransition = document.getElementById("frontTransition");
+const site = document.getElementById("site");
 
-let introStarted = false;
+let started = false;
+let frontStarted = false;
 
-introPic.addEventListener("click", async () => {
-  if (introStarted) return;
-  introStarted = true;
-
-  introPic.style.display = "none";
-  envVideo.style.display = "block";
-
-  try {
-    await envVideo.play();
-  } catch (error) {
-    console.log("Envelope video could not play:", error);
-  }
-});
-
-envVideo.addEventListener("ended", async () => {
-  intro.style.display = "none";
-  site.style.display = "block";
+function unlockWebsite() {
   document.body.classList.remove("locked");
+  document.body.style.overflowY = "auto";
+  document.body.style.overflowX = "hidden";
+  document.body.style.height = "auto";
+  document.documentElement.style.overflowY = "auto";
+  document.documentElement.style.height = "auto";
+}
 
-  // Show png.PNG as front video starts
+async function startFrontVideo() {
+  if (frontStarted) return;
+  frontStarted = true;
+
+  envelope.pause();
+  envelope.style.display = "none";
+
+  site.classList.add("revealed");
+  opening.style.display = "none";
+
+  unlockWebsite();
+  window.scrollTo(0, 0);
+
+  frontVideo.currentTime = 0;
+
+  /* PNG appears over front video at the start */
   frontTransition.classList.add("show");
 
   try {
     await frontVideo.play();
-  } catch (error) {
-    console.log("Front video could not autoplay:", error);
-  }
 
-  // Fade out the start transition to reveal front.MOV
-  setTimeout(() => {
-    frontTransition.classList.remove("show");
-  }, 1300);
+    /* Reveal the video after the starting PNG transition */
+    setTimeout(() => {
+      frontTransition.classList.remove("show");
+    }, 1300);
+
+  } catch (error) {
+    console.error("front.MOV playback error:", error);
+  }
+}
+
+/* Tap opening image to begin */
+opening.addEventListener("click", async () => {
+  if (started) return;
+  started = true;
+
+  opening.style.display = "none";
+  envelope.style.display = "block";
+
+  try {
+    await envelope.play();
+  } catch (error) {
+    console.error("env.MOV playback error:", error);
+    startFrontVideo();
+  }
 });
 
-// At the end of front.MOV, show png.PNG again.
-// Keep the final video frame visible behind it.
+/* When envelope finishes, start front video */
+envelope.addEventListener("ended", startFrontVideo);
+
+/* If envelope cannot load, continue to front video */
+envelope.addEventListener("error", () => {
+  if (started) startFrontVideo();
+});
+
+/* PNG appears again at the end of front.MOV */
 frontVideo.addEventListener("ended", () => {
   frontTransition.classList.add("show");
-
-  setTimeout(() => {
-    frontVideo.pause();
-  }, 100);
+  frontVideo.pause();
 });
 
-// Countdown to 17 December 2026, 8:00 PM
-function updateCountdown() {
-  const target = new Date(2026, 11, 17, 20, 0, 0).getTime();
-  const now = new Date().getTime();
-  const distance = target - now;
+/*
+  Front video last frame remains visible.
+  PNG stays over it after the video ends.
+  Visitor can scroll down to see the invitation.
+*/
 
-  if (distance <= 0) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
+frontVideo.addEventListener("error", () => {
+  console.error("front.MOV could not be loaded.");
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const section = entry.target;
+
+    if (section.classList.contains("seen")) return;
+
+    section.classList.add("seen");
+    startTyping(section);
+  });
+}, {
+  threshold:0.12
+});
+
+document.querySelectorAll(".section").forEach(section => {
+  observer.observe(section);
+});
+
+
+/* TYPEWRITER */
+
+function startTyping(section) {
+  const lines = section.querySelectorAll(".typewriter");
+
+  lines.forEach((line,index) => {
+    if (line.dataset.typed === "true") return;
+
+    line.dataset.typed = "true";
+
+    const original = line.textContent.trim();
+    line.textContent = "";
+
+    setTimeout(() => {
+      let i = 0;
+
+      function type() {
+        if (i >= original.length) return;
+
+        line.textContent += original.charAt(i);
+        i++;
+
+        setTimeout(type, 22);
+      }
+
+      type();
+    }, index * 700);
+  });
+}
+
+
+/* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH */
+
+document.querySelectorAll(".section:not(.nikkah)").forEach(section => {
+  const layer = document.createElement("div");
+  layer.className = "snow-layer";
+  section.appendChild(layer);
+
+  for (let i=0; i<28; i++) {
+    const snow = document.createElement("span");
+    snow.className = "snowflake";
+
+    snow.style.left = Math.random()*100 + "%";
+    snow.style.animationDuration = (7+Math.random()*10) + "s";
+    snow.style.animationDelay = (Math.random()*12) + "s";
+    snow.style.opacity = (.3+Math.random()*.6);
+
+    layer.appendChild(snow);
+  }
+});
+
+
+/* RED PETALS ONLY IN NIKKAH */
+
+const petals = document.getElementById("petals");
+
+for (let i=0; i<24; i++) {
+  const petal = document.createElement("span");
+  petal.className = "petal";
+
+  petal.style.left = Math.random()*100 + "%";
+  petal.style.animationDuration = (7+Math.random()*8) + "s";
+  petal.style.animationDelay = (Math.random()*10) + "s";
+
+  petals.appendChild(petal);
+}
+
+
+/* COUNTDOWN */
+
+const targetDate = new Date(2026, 11, 17, 20, 0, 0).getTime();
+
+function updateCountdown() {
+  const diff = targetDate - Date.now();
+
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "The beautiful day is here! ♡";
     return;
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
 
-  document.getElementById("days").textContent = String(days).padStart(2, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  document.getElementById("days").textContent =
+    String(d).padStart(2,"0");
+
+  document.getElementById("hours").textContent =
+    String(h).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(m).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(s).padStart(2,"0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-// Start text animation when sections enter the screen
-const typingObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("started");
-    }
-  });
-}, { threshold: 0.18 });
-
-document.querySelectorAll(".typing").forEach(element => {
-  typingObserver.observe(element);
-});
-
-// Fade-in event headings
-const titleObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-    }
-  });
-}, { threshold: 0.2 });
-
-document.querySelectorAll(".event-title").forEach(element => {
-  titleObserver.observe(element);
-});
-
-// Snow on all sections that have a snow container
-document.querySelectorAll(".snow").forEach(container => {
-  for (let i = 0; i < 28; i++) {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = "❄";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.animationDuration = (7 + Math.random() * 10) + "s";
-    flake.style.animationDelay = (Math.random() * 8) + "s";
-    flake.style.fontSize = (7 + Math.random() * 9) + "px";
-    container.appendChild(flake);
-  }
-});
-
-// Red petals ONLY in the Nikkah section
-const nikkah = document.getElementById("nikkah");
-
-for (let i = 0; i < 22; i++) {
-  const petal = document.createElement("span");
-  petal.className = "petal";
-  petal.style.left = Math.random() * 100 + "%";
-  petal.style.animationDuration = (8 + Math.random() * 9) + "s";
-  petal.style.animationDelay = (Math.random() * 10) + "s";
-  petal.style.width = (8 + Math.random() * 9) + "px";
-  petal.style.height = (11 + Math.random() * 10) + "px";
-  nikkah.appendChild(petal);
-}
 </script>
 
 </body>
