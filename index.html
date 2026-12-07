@@ -7,7 +7,6 @@
 <title>Mukadasa & Ishan | Wedding Invitation</title>
 
 <link rel="preload" as="image" href="first.PNG">
-
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -156,6 +155,33 @@ body.locked {
   font-size:clamp(42px,9vw,65px);
   line-height:1.1;
   margin:3px 0;
+
+  /* Names fade in instead of typewriter */
+  opacity:0;
+  transform:translateY(12px);
+}
+
+.first-content.ready .first-names {
+  animation:nameFadeIn 1.8s ease forwards;
+}
+
+.first-content.ready .first-names:nth-of-type(3) {
+  animation-delay:.5s;
+}
+
+.first-content.ready .first-names:nth-of-type(5) {
+  animation-delay:1s;
+}
+
+@keyframes nameFadeIn {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .first-amp {
@@ -172,8 +198,6 @@ body.locked {
   max-width:480px;
   white-space:pre-wrap;
 }
-
-/* FIRST SEAM */
 
 .first-seam {
   position:absolute;
@@ -210,7 +234,7 @@ body.locked {
   background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
 }
 
-/* SEAM OVERLAYS */
+/* SEAMS */
 
 .seam {
   position:absolute;
@@ -602,7 +626,7 @@ body.locked {
   to { transform:translate(45px,110svh) rotate(650deg); }
 }
 
-/* ROLLER INVITATION - SATIN BACKGROUND PRESERVED */
+/* ROLLER INVITATION */
 
 .roller-section {
   position:relative;
@@ -760,9 +784,11 @@ body.locked {
   font-size:clamp(12px,3.2vw,15px);
 }
 
+/* Smaller roller names */
+
 .roller-section .name {
   font-family:"Great Vibes",cursive;
-  font-size:clamp(25px,7vw,33px);
+  font-size:clamp(24px,5.8vw,33px);
   line-height:1.15;
   color:#90273d;
 }
@@ -821,6 +847,30 @@ body.locked {
 
 .roller-hint.hide {
   opacity:0;
+}
+
+/* Roller bottom and next-section top overlays */
+
+.roller-seam-bottom {
+  position:absolute;
+  left:-5%;
+  bottom:0;
+  width:110%;
+  height:auto;
+  z-index:20;
+  transform:translateY(50%);
+  pointer-events:none;
+}
+
+.roller-next-seam {
+  position:absolute;
+  left:-5%;
+  top:0;
+  width:110%;
+  height:auto;
+  z-index:101;
+  transform:translateY(-50%);
+  pointer-events:none;
 }
 
 /* MOBILE */
@@ -882,11 +932,11 @@ body.locked {
   }
 
   .roller-section .name {
-    font-size:clamp(37px,8vw,51px);
+    font-size:clamp(24px,6.5vw,32px);
   }
 
   .roller-section .arabic {
-    font-size:clamp(21px,5.4vw,27px);
+    font-size:clamp(16px,4.5vw,21px);
   }
 
   .roller-section .closing {
@@ -894,6 +944,12 @@ body.locked {
   }
 
   .seam {
+    left:-8%;
+    width:116%;
+  }
+
+  .roller-seam-bottom,
+  .roller-next-seam {
     left:-8%;
     width:116%;
   }
@@ -995,7 +1051,7 @@ body.locked {
   }
 
   .roller-section .name {
-    font-size:25px;
+    font-size:24px;
   }
 
   .bride-parents {
@@ -1046,11 +1102,11 @@ body.locked {
         With the blessings of the 14 Masoomeen
       </p>
 
-      <h1 class="first-names typewriter">Muqadasa</h1>
+      <h1 class="first-names">Muqadasa</h1>
 
       <p class="first-amp typewriter">&</p>
 
-      <h1 class="first-names typewriter">Ishan</h1>
+      <h1 class="first-names">Ishan</h1>
 
       <p class="first-message typewriter">
         Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
@@ -1115,11 +1171,20 @@ body.locked {
       <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
 
     </div>
+
+    <!-- Roller ke bottom par satin seam -->
+
+    <img class="roller-seam-bottom" src="rlong.WEBP" alt="">
+
   </section>
 
   <!-- BLESSED UNION -->
 
-  <section class="section white-satin union">
+  <section class="section white-satin union" id="union">
+
+    <!-- Roller ke baad next section ke top par matching seam -->
+
+    <img class="roller-next-seam" src="rlong.WEBP" alt="">
 
     <img class="flower" src="flower.PNG" alt="">
 
@@ -1316,7 +1381,6 @@ doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
 
   doorOpened = true;
-
   doorScreen.classList.add("open");
 
   setTimeout(() => {
@@ -1397,7 +1461,7 @@ function startTyping(section) {
 }
 
 
-/* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH */
+/* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH AND ROLLER */
 
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
   const layer = document.createElement("div");
@@ -1632,7 +1696,7 @@ function moveRoller(amount) {
 }
 
 
-/* CHECK IF ROLLER IS ON SCREEN */
+/* CHECK IF ROLLER IS VISIBLE */
 
 function sectionIsActive(section) {
   const rect = section.getBoundingClientRect();
@@ -1642,7 +1706,11 @@ function sectionIsActive(section) {
 }
 
 
-/* WHEEL: OPEN AND CLOSE */
+/* WHEEL SCROLL
+   Roller opens while scrolling down.
+   Once fully open, normal page scrolling continues.
+   Scrolling up closes the roller when it is still open.
+*/
 
 window.addEventListener("wheel", e => {
 
@@ -1665,7 +1733,7 @@ window.addEventListener("wheel", e => {
 }, { passive:false });
 
 
-/* TOUCH: OPEN AND CLOSE ON MOBILE */
+/* TOUCH SCROLL FOR MOBILE */
 
 let rollerTouchLastY = 0;
 
@@ -1684,18 +1752,23 @@ rollerStage.addEventListener("touchmove", e => {
   const currentY = e.touches[0].clientY;
   const movement = rollerTouchLastY - currentY;
 
-  if (
-    (movement > 0 && progress < 1) ||
-    (movement < 0 && progress > 0)
-  ) {
+  const canOpen = movement > 0 && progress < 1;
+  const canClose = movement < 0 && progress > 0;
+
+  if (canOpen || canClose) {
     e.preventDefault();
     moveRoller(movement / 650);
   }
+
+  /* At fully open, do not prevent default:
+     the page can scroll down normally. */
 
   rollerTouchLastY = currentY;
 
 }, { passive:false });
 
+
+/* RESIZE */
 
 window.addEventListener("resize", resizeRoller);
 
