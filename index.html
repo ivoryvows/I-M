@@ -65,8 +65,6 @@ section {
   cursor: pointer;
 }
 
-/* Original image panels: exactly half screen each */
-
 .door {
   position: absolute;
   top: 0;
@@ -104,8 +102,6 @@ section {
   pointer-events: none;
 }
 
-/* No center circle or extra shape */
-
 /* =====================================
    2. FIRST INVITATION
 ===================================== */
@@ -120,7 +116,6 @@ section {
   text-align: center;
   padding: 30px 18px 65px;
   overflow: hidden;
-
   background:
     var(--ivory)
     url("first.PNG")
@@ -137,8 +132,6 @@ section {
   position: relative;
   z-index: 2;
 }
-
-/* Smaller Bismillah */
 
 .first-bismillah {
   direction: rtl;
@@ -267,8 +260,6 @@ section {
   touch-action: none;
 }
 
-/* TOP ROLLER */
-
 .roller-top {
   position: absolute;
   left: 2%;
@@ -277,8 +268,6 @@ section {
   z-index: 5;
   display: block;
 }
-
-/* MIDDLE PAPER */
 
 .paper-window {
   position: absolute;
@@ -298,8 +287,6 @@ section {
   display: block;
 }
 
-/* BOTTOM ROLLER */
-
 .roller-bottom {
   position: absolute;
   left: 2%;
@@ -308,8 +295,6 @@ section {
   z-index: 6;
   display: block;
 }
-
-/* ROLLER CONTENT */
 
 .invitation-content {
   position: absolute;
@@ -326,8 +311,6 @@ section {
   z-index: 4;
   pointer-events: none;
 }
-
-/* LOGO */
 
 .logo-mark {
   display: block;
@@ -351,8 +334,6 @@ section {
   visibility: visible;
   filter: blur(0);
 }
-
-/* WRITINGS */
 
 .writing {
   position: relative;
@@ -492,7 +473,7 @@ section {
 
 /* =====================================
    4. FUNCTIONS
-   Still background, moving videos only
+   CENTERED PORTRAIT VIDEO PANEL
 ===================================== */
 
 .function-section {
@@ -502,7 +483,7 @@ section {
   isolation: isolate;
 }
 
-/* Background image remains still and uncropped */
+/* Sticky full-screen background */
 
 .function-stage {
   position: sticky;
@@ -514,8 +495,11 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
+  isolation: isolate;
   z-index: 2;
 }
+
+/* Background stays still */
 
 .functions-background {
   position: absolute;
@@ -524,24 +508,26 @@ section {
   height: 100%;
   object-fit: contain;
   object-position: center center;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
 
-/* VIDEO PANEL */
+/* Center panel */
 
 .function-card {
   position: relative;
   width: max-content;
-  max-width: 90vw;
+  max-width: 86vw;
+  max-height: 90svh;
   background: rgba(255,250,245,.96);
   border: 1px solid var(--gold);
   border-radius: 4px;
-  padding: 9px;
+  padding: 8px;
   box-shadow: 0 12px 35px rgba(74,14,23,.18);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   z-index: 2;
 }
 
@@ -550,24 +536,25 @@ section {
   text-align: center;
   font-family: "Great Vibes", cursive;
   font-size: 29px;
+  line-height: 1.15;
   color: var(--maroon);
-  padding: 3px 0 8px;
+  padding: 2px 0 7px;
   flex-shrink: 0;
 }
 
-/*
-  Frame size is set from the actual video dimensions.
-  It will not force landscape videos into portrait frames.
-*/
+/* All videos use portrait 9:16 frame */
 
 .video-window {
   position: relative;
-  width: min(80vw, 360px);
-  height: min(65svh, 570px);
+  height: min(52svh, 520px);
+  width: auto;
+  aspect-ratio: 9 / 16;
+  max-width: 72vw;
   overflow: hidden;
   background: #211719;
   border-radius: 3px;
   flex-shrink: 0;
+  isolation: isolate;
 }
 
 .function-video {
@@ -580,7 +567,7 @@ section {
   background: #211719;
 }
 
-/* Video transitions */
+/* Vertical slide transitions */
 
 .function-video.outgoing {
   animation: videoExit .65s cubic-bezier(.6,0,.4,1) forwards;
@@ -614,14 +601,14 @@ section {
   }
 }
 
-/* FOOTER BUTTONS */
+/* Mehfil buttons below video */
 
 .function-footer {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 45px;
   padding: 8px 2px 1px;
   width: 100%;
   flex-shrink: 0;
@@ -648,21 +635,50 @@ section {
   transform: scale(.96);
 }
 
-/* Nikkah direction button */
+/* Nikkah map hidden until video is tapped */
 
 .nikkah-direction {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  z-index: 5;
+  z-index: 8;
   display: none;
+  font-size: 10px;
 }
 
-/* SIDE DOTS */
+.nikkah-direction.show {
+  display: inline-flex;
+}
+
+/* Small tap hint */
+
+.nikkah-tap-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 6;
+  color: white;
+  background: rgba(40,20,20,.55);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  letter-spacing: .5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.nikkah-tap-hint.show {
+  opacity: 1;
+}
+
+/* Side dots */
 
 .function-dots {
   position: absolute;
-  right: 12px;
+  right: 13px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -690,7 +706,7 @@ section {
 
 .function-label {
   position: absolute;
-  right: 28px;
+  right: 29px;
   top: 50%;
   transform: translateY(-50%);
   font-family: "DM Sans", sans-serif;
@@ -702,8 +718,6 @@ section {
   z-index: 5;
 }
 
-/* Scroll triggers */
-
 .function-step {
   height: 100svh;
   position: relative;
@@ -712,20 +726,40 @@ section {
 
 @media(max-width:480px) {
   .function-stage {
+    padding-left: 5px;
     padding-right: 36px;
   }
 
   .function-card {
-    max-width: 86vw;
+    max-width: 84vw;
+    padding: 7px;
+  }
+
+  .video-window {
+    height: min(49svh, 430px);
+    max-width: 70vw;
+  }
+
+  .video-heading {
+    font-size: 27px;
   }
 
   .function-dots {
     right: 9px;
   }
 
+  .function-label {
+    right: 25px;
+    font-size: 7px;
+  }
+
   .gold-button {
     font-size: 9px;
     padding: 8px 9px;
+  }
+
+  .function-footer {
+    gap: 6px;
   }
 }
 
@@ -779,21 +813,15 @@ section {
 
 <body>
 
-<!-- =====================================
-     SECTION 1: GATE
-===================================== -->
+<!-- SECTION 1: GATE -->
 
 <div class="door-screen" id="doorScreen">
-
   <img src="left.jpg" class="door left-door" alt="Left door">
   <img src="right.jpg" class="door right-door" alt="Right door">
-
 </div>
 
 
-<!-- =====================================
-     SECTION 2: FIRST INVITATION
-===================================== -->
+<!-- SECTION 2: FIRST INVITATION -->
 
 <section class="first-section" id="firstInvitation">
 
@@ -827,9 +855,7 @@ section {
 </section>
 
 
-<!-- =====================================
-     SECTION 3: ROLLING INVITATION
-===================================== -->
+<!-- SECTION 3: ROLLING INVITATION -->
 
 <section class="roller-section" id="rollerSection">
 
@@ -838,74 +864,49 @@ section {
     <canvas id="top" class="roller-top"></canvas>
 
     <div class="paper-window" id="paperWindow">
-
       <canvas id="paper" class="paper"></canvas>
 
       <div class="invitation-content" id="invitationContent">
 
-        <img
-          src="logo.PNG"
-          id="logoMark"
-          class="logo-mark"
-          alt="Logo">
+        <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
 
-        <div class="writing arabic"
-             data-from="0.10"
-             data-to="0.17">
+        <div class="writing arabic" data-from="0.10" data-to="0.17">
           وَخَلَقْنَاكُمْ أَزْوَاجًا
         </div>
 
-        <div class="writing translation"
-             data-from="0.18"
-             data-to="0.23">
+        <div class="writing translation" data-from="0.18" data-to="0.23">
           And We created you in pairs.
         </div>
 
-        <div class="writing blessing"
-             data-from="0.24"
-             data-to="0.29">
+        <div class="writing blessing" data-from="0.24" data-to="0.29">
           With the blessings of Masoomeen
         </div>
 
-        <div class="writing invite"
-             data-from="0.30"
-             data-to="0.37">
+        <div class="writing invite" data-from="0.30" data-to="0.37">
           We graciously invite you to grace the Nikah ceremony
         </div>
 
-        <div class="writing uniting"
-             data-from="0.38"
-             data-to="0.42">
+        <div class="writing uniting" data-from="0.38" data-to="0.42">
           uniting
         </div>
 
-        <div class="writing name"
-             data-from="0.43"
-             data-to="0.50">
+        <div class="writing name" data-from="0.43" data-to="0.50">
           Mukadasa Daudani
         </div>
 
-        <div class="writing bride-parents"
-             data-from="0.51"
-             data-to="0.56">
+        <div class="writing bride-parents" data-from="0.51" data-to="0.56">
           (D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)
         </div>
 
-        <div class="writing ampersand"
-             data-from="0.57"
-             data-to="0.61">
+        <div class="writing ampersand" data-from="0.57" data-to="0.61">
           &#38;
         </div>
 
-        <div class="writing name"
-             data-from="0.62"
-             data-to="0.69">
+        <div class="writing name" data-from="0.62" data-to="0.69">
           Ishan Bhurani
         </div>
 
-        <div class="writing groom-parents"
-             data-from="0.70"
-             data-to="0.75">
+        <div class="writing groom-parents" data-from="0.70" data-to="0.75">
           (S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)
         </div>
 
@@ -931,15 +932,11 @@ section {
 </section>
 
 
-<!-- =====================================
-     SECTION 4: FUNCTIONS
-===================================== -->
+<!-- SECTION 4: FUNCTIONS -->
 
 <section class="function-section" id="functions">
 
   <div class="function-stage">
-
-    <!-- Static original background -->
 
     <img
       src="functions.JPG"
@@ -953,8 +950,6 @@ section {
       </div>
 
       <div class="video-window" id="videoWindow">
-
-        <!-- Two transition layers, one visible at a time -->
 
         <video
           id="videoA"
@@ -976,7 +971,7 @@ section {
           style="visibility:hidden;">
         </video>
 
-        <!-- Nikkah map button -->
+        <!-- Nikkah map appears after tapping the video -->
 
         <a
           href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar+Gujarat+India"
@@ -987,9 +982,13 @@ section {
           ↗ Direction
         </a>
 
+        <div class="nikkah-tap-hint" id="nikkahTapHint">
+          Tap for location
+        </div>
+
       </div>
 
-      <!-- Mehfil buttons -->
+      <!-- Mehfil buttons below video -->
 
       <div class="function-footer" id="functionFooter">
 
@@ -1013,8 +1012,6 @@ section {
 
     </div>
 
-    <!-- Three dots -->
-
     <div class="function-dots">
 
       <button class="function-dot active"
@@ -1037,17 +1034,13 @@ section {
 
   </div>
 
-  <!-- Scroll areas: Mehfil is first, then Haldi, then Nikkah -->
-
   <div class="function-step" data-step="1"></div>
   <div class="function-step" data-step="2"></div>
 
 </section>
 
 
-<!-- =====================================
-     SECTION 5: COUNTDOWN
-===================================== -->
+<!-- SECTION 5: COUNTDOWN -->
 
 <section class="count-section" id="countdown">
 
@@ -1080,7 +1073,6 @@ section {
 ===================================== */
 
 const doorScreen = document.getElementById("doorScreen");
-
 let doorOpened = false;
 
 doorScreen.addEventListener("click", () => {
@@ -1088,7 +1080,6 @@ doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
 
   doorOpened = true;
-
   doorScreen.classList.add("open");
 
   setTimeout(() => {
@@ -1098,7 +1089,6 @@ doorScreen.addEventListener("click", () => {
     setTimeout(() => {
 
       doorScreen.style.display = "none";
-
       startFirstInvitation();
 
     },850);
@@ -1132,7 +1122,6 @@ function startFirstInvitation() {
         arabicBismillah.substring(0,index);
 
       index++;
-
       setTimeout(typeArabic,100);
 
     } else {
@@ -1192,7 +1181,6 @@ const rollerHint =
   document.getElementById("rollerHint");
 
 const fullImage = new Image();
-
 fullImage.src = "full.PNG";
 
 let progress = 0;
@@ -1207,8 +1195,6 @@ const PAPER_START = 0.22;
 const PAPER_END = 0.82;
 const BOTTOM_START = 0.82;
 
-
-/* CROP FULL.PNG */
 
 function cropRoller(canvas,start,end) {
 
@@ -1232,7 +1218,7 @@ function cropRoller(canvas,start,end) {
 }
 
 
-/* TYPEWRITER SETUP */
+/* Typewriter setup */
 
 const writings = [
   ...document.querySelectorAll("#invitationContent .writing")
@@ -1266,8 +1252,6 @@ const writingData = writings.map(el => {
 });
 
 
-/* TYPEWRITER */
-
 function updateTyping() {
 
   writingData.forEach(item => {
@@ -1291,26 +1275,15 @@ function updateTyping() {
 }
 
 
-/* LOAD ROLLER IMAGE */
+/* Load roller image */
 
 fullImage.onload = function() {
 
   cropRoller(topCanvas,0,TOP_END);
-
-  cropRoller(
-    paperCanvas,
-    PAPER_START,
-    PAPER_END
-  );
-
-  cropRoller(
-    bottomCanvas,
-    BOTTOM_START,
-    1
-  );
+  cropRoller(paperCanvas,PAPER_START,PAPER_END);
+  cropRoller(bottomCanvas,BOTTOM_START,1);
 
   rollerReady = true;
-
   resizeRoller();
 
 };
@@ -1320,7 +1293,7 @@ fullImage.onerror = function() {
 };
 
 
-/* RESPONSIVE SIZING */
+/* Responsive sizing */
 
 function resizeRoller() {
 
@@ -1348,7 +1321,7 @@ function resizeRoller() {
 }
 
 
-/* ROLLER ANIMATION */
+/* Roller animation */
 
 function updateRoller() {
 
@@ -1389,7 +1362,6 @@ function updateRoller() {
   bottomCanvas.style.top =
     (paperTop + visibleHeight - 4) + "px";
 
-
   if (progress >= .025) {
     logoMark.classList.add("show");
   } else {
@@ -1404,7 +1376,10 @@ function updateRoller() {
     rollerHint.classList.remove("hide");
   }
 
-  /* Once fully open, allow normal page scrolling */
+  /*
+    Lock touch scrolling while roller is opening.
+    Release native page scrolling only when fully open.
+  */
 
   rollerStage.style.touchAction =
     progress >= .999 ? "pan-y" : "none";
@@ -1412,7 +1387,7 @@ function updateRoller() {
 }
 
 
-/* DESKTOP SCROLL */
+/* Desktop scroll */
 
 rollerStage.addEventListener("wheel",e => {
 
@@ -1427,11 +1402,9 @@ rollerStage.addEventListener("wheel",e => {
     e.preventDefault();
 
     progress += e.deltaY / 650;
-
     progress = Math.max(0,Math.min(1,progress));
 
     updateRoller();
-
     return;
   }
 
@@ -1440,7 +1413,6 @@ rollerStage.addEventListener("wheel",e => {
     e.preventDefault();
 
     progress += e.deltaY / 650;
-
     progress = Math.max(0,Math.min(1,progress));
 
     updateRoller();
@@ -1450,7 +1422,7 @@ rollerStage.addEventListener("wheel",e => {
 },{passive:false});
 
 
-/* MOBILE SWIPE */
+/* Mobile swipe */
 
 let lastY = 0;
 let dragging = false;
@@ -1475,7 +1447,6 @@ rollerStage.addEventListener("pointermove",e => {
   const movement = lastY - e.clientY;
 
   progress += movement / 650;
-
   progress = Math.max(0,Math.min(1,progress));
 
   lastY = e.clientY;
@@ -1496,7 +1467,7 @@ window.addEventListener("resize",resizeRoller);
 
 
 /* =====================================
-   4. FUNCTIONS VIDEO TRANSITIONS
+   4. FUNCTIONS VIDEO SYSTEM
 ===================================== */
 
 const slides = [
@@ -1529,119 +1500,144 @@ const functionFooter =
 const nikkahDirection =
   document.getElementById("nikkahDirection");
 
+const nikkahTapHint =
+  document.getElementById("nikkahTapHint");
+
 const dots =
   document.querySelectorAll(".function-dot");
+
+const functionSection =
+  document.getElementById("functions");
 
 let activeSlide = 0;
 let currentVideo = videoA;
 let nextVideo = videoB;
+
 let transitionBusy = false;
+let requestedSlide = 0;
 
 
-/* FIT VIDEO WINDOW TO ACTUAL VIDEO RATIO */
+/* Fit every video inside a 9:16 portrait window */
 
-function fitVideoWindow(video) {
+function fitVideoWindow() {
 
-  if (!video.videoWidth || !video.videoHeight) return;
+  const isMobile = window.innerWidth <= 480;
 
-  const ratio =
-    video.videoWidth / video.videoHeight;
+  const maxHeight = Math.min(
+    window.innerHeight * (isMobile ? .49 : .52),
+    520
+  );
 
-  const maxWidth =
-    Math.min(window.innerWidth * .80,360);
-
-  const maxHeight =
-    Math.min(window.innerHeight * .65,570);
-
-  let width = maxWidth;
-  let height = width / ratio;
-
-  if (height > maxHeight) {
-    height = maxHeight;
-    width = height * ratio;
-  }
-
-  videoWindow.style.width = width + "px";
-  videoWindow.style.height = height + "px";
+  videoWindow.style.height = maxHeight + "px";
+  videoWindow.style.width = "auto";
 
 }
 
-videoA.addEventListener("loadedmetadata",() => {
-  if (activeSlide === 0) fitVideoWindow(videoA);
+
+/* Initial video size */
+
+fitVideoWindow();
+
+window.addEventListener("resize",fitVideoWindow);
+
+
+/* Update buttons and heading */
+
+function updateFunctionControls(index) {
+
+  videoHeading.textContent = slides[index].name;
+
+  dots.forEach((dot,i) => {
+    dot.classList.toggle("active",i === index);
+  });
+
+  if (index === 0) {
+
+    functionFooter.style.display = "flex";
+    nikkahDirection.classList.remove("show");
+    nikkahTapHint.classList.remove("show");
+
+  } else if (index === 1) {
+
+    functionFooter.style.display = "none";
+    nikkahDirection.classList.remove("show");
+    nikkahTapHint.classList.remove("show");
+
+  } else {
+
+    functionFooter.style.display = "none";
+    nikkahDirection.classList.remove("show");
+    nikkahTapHint.classList.add("show");
+
+  }
+
+}
+
+
+/* Tap Nikkah video to reveal direction */
+
+videoWindow.addEventListener("click",e => {
+
+  if (activeSlide !== 2) return;
+
+  if (e.target.closest("#nikkahDirection")) return;
+
+  nikkahDirection.classList.toggle("show");
+
+  nikkahTapHint.classList.remove("show");
+
 });
 
 
-/* CHANGE FUNCTION VIDEO */
+/* Do not toggle the map when the map itself is clicked */
+
+nikkahDirection.addEventListener("click",e => {
+  e.stopPropagation();
+});
+
+
+/* Change slide */
 
 function changeFunction(index) {
 
-  if (index < 0 || index > 2) return;
+  index = Math.max(0,Math.min(2,index));
 
-  if (index === activeSlide || transitionBusy) return;
+  requestedSlide = index;
+
+  if (transitionBusy) return;
+  if (index === activeSlide) return;
 
   transitionBusy = true;
 
   const oldVideo = currentVideo;
   const newVideo = nextVideo;
 
-  activeSlide = index;
-
   const slide = slides[index];
-
-  /* Heading */
-
-  videoHeading.textContent = slide.name;
-
-  /* Active dot */
-
-  dots.forEach((dot,i) => {
-    dot.classList.toggle("active",i === index);
-  });
-
-  /* Buttons */
-
-  if (index === 0) {
-
-    functionFooter.style.display = "flex";
-    nikkahDirection.style.display = "none";
-
-  } else if (index === 1) {
-
-    functionFooter.style.display = "none";
-    nikkahDirection.style.display = "none";
-
-  } else {
-
-    functionFooter.style.display = "none";
-    nikkahDirection.style.display = "inline-flex";
-
-  }
-
-  /* Stop old video */
 
   oldVideo.pause();
 
-  /* Load next video */
-
   newVideo.pause();
   newVideo.removeAttribute("src");
-  newVideo.src = slide.video;
   newVideo.load();
 
+  newVideo.src = slide.video;
+  newVideo.muted = true;
+  newVideo.loop = true;
+  newVideo.playsInline = true;
   newVideo.style.visibility = "visible";
-  newVideo.classList.remove("outgoing","incoming");
 
+  newVideo.classList.remove("outgoing","incoming");
   oldVideo.classList.remove("outgoing","incoming");
 
-  newVideo.onloadedmetadata = function() {
-
-    fitVideoWindow(newVideo);
-
-  };
-
-  /* Wait for the new video to be ready */
+  let started = false;
 
   function startTransition() {
+
+    if (started) return;
+    started = true;
+
+    activeSlide = index;
+    updateFunctionControls(index);
 
     oldVideo.classList.add("outgoing");
     newVideo.classList.add("incoming");
@@ -1662,6 +1658,15 @@ function changeFunction(index) {
       nextVideo = oldVideo;
 
       transitionBusy = false;
+
+      /*
+        If the user scrolls quickly during an animation,
+        continue to the latest requested slide.
+      */
+
+      if (requestedSlide !== activeSlide) {
+        changeFunction(requestedSlide);
+      }
 
     },700);
 
@@ -1685,32 +1690,85 @@ function changeFunction(index) {
 
       transitionBusy = false;
 
+      if (requestedSlide !== activeSlide) {
+        changeFunction(requestedSlide);
+      }
+
     },{once:true});
+
+    newVideo.load();
 
   }
 
 }
 
 
-/* INITIAL VIDEO */
+/* Initial Mehfil controls */
+
+updateFunctionControls(0);
 
 videoA.muted = true;
 videoA.playsInline = true;
+videoA.loop = true;
 
 videoB.style.visibility = "hidden";
 
 
 /* =====================================
-   SCROLL CONTROLS
+   FUNCTIONS SCROLL CONTROL
+   DOWN: 0 -> 1 -> 2
+   UP:   2 -> 1 -> 0
 ===================================== */
 
-const functionSteps =
-  document.querySelectorAll(".function-step");
+/*
+  The function section is 300vh:
+  First 100vh = Mehfil
+  Second 100vh = Haldi
+  Third 100vh = Nikkah
 
-const functionSection =
-  document.getElementById("functions");
+  This calculation works in both scroll directions.
+*/
 
-/* Initial slide is Mehfil */
+let scrollUpdatePending = false;
+
+function updateFunctionFromScroll() {
+
+  scrollUpdatePending = false;
+
+  const rect = functionSection.getBoundingClientRect();
+  const sectionTop = window.scrollY + rect.top;
+
+  const sectionProgress =
+    window.scrollY - sectionTop;
+
+  const screenHeight = window.innerHeight;
+
+  let index = 0;
+
+  if (sectionProgress < screenHeight) {
+    index = 0;
+  } else if (sectionProgress < screenHeight * 2) {
+    index = 1;
+  } else {
+    index = 2;
+  }
+
+  changeFunction(index);
+
+}
+
+window.addEventListener("scroll",() => {
+
+  if (scrollUpdatePending) return;
+
+  scrollUpdatePending = true;
+
+  requestAnimationFrame(updateFunctionFromScroll);
+
+},{passive:true});
+
+
+/* Play only when functions section is visible */
 
 const functionSectionObserver =
   new IntersectionObserver(entries => {
@@ -1719,9 +1777,7 @@ const functionSectionObserver =
 
       if (entry.isIntersecting) {
 
-        if (activeSlide === 0) {
-          currentVideo.play().catch(()=>{});
-        }
+        currentVideo.play().catch(() => {});
 
       } else {
 
@@ -1733,64 +1789,28 @@ const functionSectionObserver =
     });
 
   },{
-    threshold: .05
+    threshold:.05
   });
 
 functionSectionObserver.observe(functionSection);
 
 
-/* Haldi and Nikkah scroll triggers */
-
-const stepObserver =
-  new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        const index =
-          Number(entry.target.dataset.step);
-
-        changeFunction(index);
-
-      }
-
-    });
-
-  },{
-    threshold: .25
-  });
-
-functionSteps.forEach(step => {
-  stepObserver.observe(step);
-});
-
-
-/* DOT NAVIGATION */
+/* Dot navigation */
 
 dots.forEach((dot,index) => {
 
   dot.addEventListener("click",() => {
 
-    if (index === 0) {
-      functionSection.scrollIntoView({
-        behavior:"smooth"
-      });
-    }
+    const sectionTop =
+      functionSection.getBoundingClientRect().top + window.scrollY;
 
-    if (index === 1) {
-      functionSteps[0].scrollIntoView({
-        behavior:"smooth",
-        block:"center"
-      });
-    }
+    const destination =
+      sectionTop + (window.innerHeight * index);
 
-    if (index === 2) {
-      functionSteps[1].scrollIntoView({
-        behavior:"smooth",
-        block:"center"
-      });
-    }
+    window.scrollTo({
+      top: destination,
+      behavior: "smooth"
+    });
 
   });
 
@@ -1862,7 +1882,7 @@ const countObserver =
 
       if (entry.isIntersecting) {
 
-        countVideo.play().catch(()=>{});
+        countVideo.play().catch(() => {});
 
       } else {
 
@@ -1879,7 +1899,7 @@ const countObserver =
 countObserver.observe(countSection);
 
 
-/* INITIAL PAUSE */
+/* Initial pause */
 
 videoB.pause();
 countVideo.pause();
