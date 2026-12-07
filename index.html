@@ -33,7 +33,7 @@ body{
   width:100%;
   overflow-x:hidden;
   background:var(--pink);
-  overscroll-behavior-x:none;
+  overscroll-behavior:none;
   font-family:"Cormorant Garamond",serif;
   color:var(--maroon);
 }
@@ -191,7 +191,7 @@ section{position:relative;width:100%}
   50%{transform:translateY(7px) rotate(45deg)}
 }
 
-/* ROLLING INVITATION */
+/* ROLLER */
 .roller-section{
   position:relative;
   height:100svh;
@@ -208,7 +208,7 @@ section{position:relative;width:100%}
   height:100%;
   overflow:hidden;
   touch-action:none;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
 }
 
 .roller-top{
@@ -438,7 +438,7 @@ section{position:relative;width:100%}
   isolation:isolate;
   z-index:2;
   touch-action:none;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
 }
 
 .functions-background{
@@ -481,7 +481,7 @@ section{position:relative;width:100%}
   flex-shrink:0;
 }
 
-/* VIDEO: original ratio, no square crop */
+/* VIDEO FRAME: EXACT VIDEO RATIO */
 .video-window{
   position:relative;
   width:min(100%, calc(46svh * var(--video-ratio, 1.7778)));
@@ -831,14 +831,23 @@ section{position:relative;width:100%}
 </section>
 
 <script>
-/* GENERAL HELPERS */
+/* HELPERS */
 const $ = id => document.getElementById(id);
 
 function goToSection(section){
-  window.scrollTo({
-    top:section.getBoundingClientRect().top+window.scrollY,
-    behavior:"smooth"
+  if(!section)return;
+
+  section.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
   });
+}
+
+function sectionIsActive(section){
+  const rect=section.getBoundingClientRect();
+
+  return Math.abs(rect.top)<Math.max(60,window.innerHeight*.08) &&
+         rect.height>=window.innerHeight-100;
 }
 
 /* GATE */
@@ -886,7 +895,7 @@ function startFirstInvitation(){
   typeArabic();
 }
 
-/* ROLLER */
+/* ROLLER SETUP */
 const rollerStage=$("rollerStage");
 const rollerSection=$("rollerSection");
 const topCanvas=$("top");
@@ -1019,11 +1028,6 @@ function updateRoller(){
   else rollerHint.classList.remove("hide");
 }
 
-function rollerIsActive(){
-  const rect=rollerSection.getBoundingClientRect();
-  return rect.top<=12 && rect.bottom>=window.innerHeight-12;
-}
-
 function moveRoller(amount){
   progress=Math.max(0,Math.min(1,progress+amount));
   updateRoller();
@@ -1031,88 +1035,93 @@ function moveRoller(amount){
 
 /*
   ROLLER WHEEL:
-  Wheel gestures control the paper.
-  At either end, a fresh gesture moves to the next section.
+  Scroll down opens the roller.
+  Scroll up closes it.
+  At fully open/closed, a separate new gesture
+  moves to the previous or next section.
 */
 let rollerWheelAtEdge=false;
 let rollerWheelTimer=null;
 
-function resetRollerWheelEdge(){
+function holdRollerEdge(){
+  rollerWheelAtEdge=true;
   clearTimeout(rollerWheelTimer);
+
   rollerWheelTimer=setTimeout(()=>{
     rollerWheelAtEdge=false;
-  },220);
+  },280);
 }
 
 window.addEventListener("wheel",e=>{
-  if(!rollerReady || !rollerIsActive())return;
+  if(!rollerReady || !sectionIsActive(rollerSection))return;
 
   const direction=Math.sign(e.deltaY);
   if(!direction)return;
 
+  e.preventDefault();
+
   if(rollerWheelAtEdge){
-    e.preventDefault();
-    resetRollerWheelEdge();
+    clearTimeout(rollerWheelTimer);
+    rollerWheelTimer=setTimeout(()=>{
+      rollerWheelAtEdge=false;
+    },280);
     return;
   }
 
   if(direction>0 && progress>=.999){
-    e.preventDefault();
-    rollerWheelAtEdge=true;
-    resetRollerWheelEdge();
+    holdRollerEdge();
     goToSection($("functions"));
     return;
   }
 
   if(direction<0 && progress<=.001){
-    e.preventDefault();
-    rollerWheelAtEdge=true;
-    resetRollerWheelEdge();
+    holdRollerEdge();
     goToSection($("firstInvitation"));
     return;
   }
 
-  e.preventDefault();
-
-  const amount=e.deltaY/850;
-  moveRoller(amount);
+  moveRoller(e.deltaY/850);
 
   if(progress>=.999 || progress<=.001){
-    rollerWheelAtEdge=true;
-    resetRollerWheelEdge();
+    holdRollerEdge();
   }
 },{passive:false});
 
-/* ROLLER TOUCH: one continuous finger movement opens/closes the paper */
-let rollerTouchStartY=0;
+/* ROLLER TOUCH: finger movement controls the roller */
 let rollerTouchLastY=0;
 let rollerTouchMoved=false;
 let rollerTouchDirection=0;
 
 rollerStage.addEventListener("touchstart",e=>{
-  if(!rollerReady || !rollerIsActive())return;
+  if(!rollerReady || !sectionIsActive(rollerSection))return;
 
-  rollerTouchStartY=e.touches[0].clientY;
-  rollerTouchLastY=rollerTouchStartY;
+  rollerTouchLastY=e.touches[0].clientY;
   rollerTouchMoved=false;
   rollerTouchDirection=0;
 },{passive:true});
 
 rollerStage.addEventListener("touchmove",e=>{
-  if(!rollerReady || !rollerIsActive())return;
+  if(!rollerReady || !sectionIsActive(rollerSection))return;
+
+  /* Stop native page scrolling while the roller is active */
+  e.preventDefault();
 
   const currentY=e.touches[0].clientY;
   const movement=rollerTouchLastY-currentY;
 
-  if(Math.abs(currentY-rollerTouchStartY)<2)return;
+  if(Math.abs(movement)<1)return;
 
   rollerTouchMoved=true;
   rollerTouchDirection=movement>0?1:-1;
 
-  /* Finger moves up = open; finger moves down = close */
-  if((rollerTouchDirection>0 && progress<.999) ||
-     (rollerTouchDirection<0 && progress>.001)){
-    e.preventDefault();
+  /*
+    Finger moves up = open.
+    Finger moves down = close.
+    At the boundaries, keep the page pinned;
+    navigation happens on touchend.
+  */
+  if((movement>0 && progress<.999) ||
+     (movement<0 && progress>.001)){
     moveRoller(movement/650);
   }
 
@@ -1154,7 +1163,6 @@ const functionFooter=$("functionFooter");
 const nikkahHotspot=$("nikkahHotspot");
 const functionStage=$("functionStage");
 const functionSection=$("functions");
-const functionCard=$("functionCard");
 const dots=document.querySelectorAll(".function-dot");
 
 let activeSlide=0;
@@ -1163,7 +1171,7 @@ let nextVideo=videoB;
 let transitionBusy=false;
 let functionsVisible=false;
 
-/* Match the frame to each video's actual dimensions */
+/* Use the actual dimensions of each video */
 function fitVideoFrame(video){
   if(!video.videoWidth || !video.videoHeight)return;
 
@@ -1203,7 +1211,7 @@ function pauseFunctionVideos(){
   videoB.pause();
 }
 
-/* Change one video at a time */
+/* One swipe changes only one video */
 function changeFunction(index){
   index=Math.max(0,Math.min(2,index));
 
@@ -1245,6 +1253,8 @@ function changeFunction(index){
     activeSlide=index;
     updateFunctionControls(index);
 
+    fitVideoFrame(newVideo);
+
     oldVideo.classList.add(
       direction==="next"?"outgoing-next":"outgoing-prev"
     );
@@ -1252,8 +1262,6 @@ function changeFunction(index){
     newVideo.classList.add(
       direction==="next"?"incoming-next":"incoming-prev"
     );
-
-    fitVideoFrame(newVideo);
 
     if(functionsVisible){
       newVideo.play().catch(()=>{});
@@ -1301,18 +1309,10 @@ videoA.playsInline=true;
 videoA.loop=true;
 videoB.style.visibility="hidden";
 
-/* Check that Functions is the visible full-screen section */
-function isFunctionSectionActive(){
-  const rect=functionSection.getBoundingClientRect();
-
-  return rect.top<=12 &&
-         rect.bottom>=window.innerHeight-12;
-}
-
 /*
   FUNCTIONS WHEEL:
-  One wheel gesture = one video.
-  Remaining wheel momentum is blocked until the wheel stops.
+  Every new wheel gesture changes one video.
+  All momentum events are blocked until the wheel stops.
 */
 let functionWheelLocked=false;
 let functionWheelResetTimer=null;
@@ -1326,84 +1326,67 @@ function resetFunctionWheelLock(){
 }
 
 window.addEventListener("wheel",e=>{
-  if(!isFunctionSectionActive())return;
+  if(!sectionIsActive(functionSection))return;
 
-  const direction=e.deltaY>0?1:-1;
+  const direction=Math.sign(e.deltaY);
   if(!direction)return;
 
-  /*
-    While locked, always prevent default.
-    This stops wheel momentum from skipping to Countdown.
-  */
+  /* Always block native page scrolling in Functions */
+  e.preventDefault();
+
   if(functionWheelLocked){
-    e.preventDefault();
     resetFunctionWheelLock();
     return;
   }
 
-  if(transitionBusy){
-    e.preventDefault();
-    functionWheelLocked=true;
-    resetFunctionWheelLock();
-    return;
-  }
+  functionWheelLocked=true;
+  resetFunctionWheelLock();
 
-  /* At the end, a new gesture moves to the adjacent section */
+  if(transitionBusy)return;
+
+  /* Last slide: next separate gesture goes to Countdown */
   if(direction>0 && activeSlide===2){
-    e.preventDefault();
-    functionWheelLocked=true;
-    resetFunctionWheelLock();
     goToSection($("countdown"));
     return;
   }
 
+  /* First slide: previous separate gesture goes to Roller */
   if(direction<0 && activeSlide===0){
-    e.preventDefault();
-    functionWheelLocked=true;
-    resetFunctionWheelLock();
     goToSection(rollerSection);
     return;
   }
-
-  e.preventDefault();
-
-  functionWheelLocked=true;
-  resetFunctionWheelLock();
 
   changeFunction(activeSlide+direction);
 },{passive:false});
 
 /*
   FUNCTIONS TOUCH:
-  One swipe = exactly one video.
-  At first/last slide, a new outward swipe moves to the adjacent section.
+  A swipe up = next video.
+  A swipe down = previous video.
+  At the ends, a new swipe navigates to the next section.
 */
 let functionTouchStartY=0;
-let functionTouchEndY=0;
 let functionTouchDirection=0;
 let functionTouchConsumed=false;
 
 functionStage.addEventListener("touchstart",e=>{
-  if(!isFunctionSectionActive())return;
+  if(!sectionIsActive(functionSection))return;
 
   functionTouchStartY=e.touches[0].clientY;
-  functionTouchEndY=functionTouchStartY;
   functionTouchDirection=0;
   functionTouchConsumed=false;
 },{passive:true});
 
 functionStage.addEventListener("touchmove",e=>{
-  if(!isFunctionSectionActive())return;
+  if(!sectionIsActive(functionSection))return;
+
+  /* Keep Functions background pinned */
+  e.preventDefault();
 
   const currentY=e.touches[0].clientY;
   const distance=functionTouchStartY-currentY;
 
-  functionTouchEndY=currentY;
-
   if(Math.abs(distance)<45)return;
-
-  e.preventDefault();
-
   if(functionTouchConsumed)return;
 
   functionTouchConsumed=true;
@@ -1413,18 +1396,14 @@ functionStage.addEventListener("touchmove",e=>{
 functionStage.addEventListener("touchend",()=>{
   if(!functionTouchConsumed)return;
 
-  if(transitionBusy){
-    functionTouchConsumed=false;
-    functionTouchDirection=0;
-    return;
-  }
-
-  if(functionTouchDirection>0 && activeSlide===2){
-    goToSection($("countdown"));
-  }else if(functionTouchDirection<0 && activeSlide===0){
-    goToSection(rollerSection);
-  }else{
-    changeFunction(activeSlide+functionTouchDirection);
+  if(!transitionBusy){
+    if(functionTouchDirection>0 && activeSlide===2){
+      goToSection($("countdown"));
+    }else if(functionTouchDirection<0 && activeSlide===0){
+      goToSection(rollerSection);
+    }else{
+      changeFunction(activeSlide+functionTouchDirection);
+    }
   }
 
   functionTouchConsumed=false;
@@ -1441,13 +1420,13 @@ dots.forEach((dot,index)=>{
   dot.addEventListener("click",e=>{
     e.stopPropagation();
 
-    if(!isFunctionSectionActive() || transitionBusy)return;
+    if(!sectionIsActive(functionSection) || transitionBusy)return;
 
     changeFunction(index);
   });
 });
 
-/* PLAY VIDEO ONLY WHILE FUNCTIONS ARE VISIBLE */
+/* PLAY ONLY WHEN FUNCTIONS ARE VISIBLE */
 const functionObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     functionsVisible=entry.isIntersecting;
