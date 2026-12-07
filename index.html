@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -247,6 +246,7 @@ section {
   height:100%;
   overflow:hidden;
   touch-action:none;
+  overscroll-behavior:contain;
 }
 
 .roller-top {
@@ -466,15 +466,16 @@ section {
   width:100%;
   height:100svh;
   min-height:540px;
+  overflow:hidden;
   background:#eadbd3;
   isolation:isolate;
 }
 
 .function-stage {
-  position:sticky;
-  top:0;
+  position:absolute;
+  inset:0;
   width:100%;
-  height:100svh;
+  height:100%;
   min-height:540px;
   overflow:hidden;
   display:flex;
@@ -483,22 +484,27 @@ section {
   isolation:isolate;
   z-index:2;
   touch-action:pan-y;
+  overscroll-behavior:contain;
 }
+
+/* Background fills the complete screen */
 
 .functions-background {
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:fill;
   object-position:center center;
   z-index:0;
   pointer-events:none;
 }
 
+/* Video card sits lower, away from top artwork/text */
+
 .function-card {
   position:relative;
-  width:max-content;
+  width:min(88vw,520px);
   max-width:88vw;
   max-height:94svh;
   background:rgba(255,250,245,.96);
@@ -511,25 +517,26 @@ section {
   align-items:center;
   justify-content:center;
   z-index:2;
+  transform:translateY(3.5vh);
 }
 
 .video-heading {
   width:100%;
   text-align:center;
   font-family:"Great Vibes",cursive;
-  font-size:32px;
-  line-height:1.15;
+  font-size:34px;
+  line-height:1.1;
   color:var(--maroon);
   padding:1px 0 7px;
   flex-shrink:0;
 }
 
+/* Wider video frame, filled with video */
+
 .video-window {
   position:relative;
-  height:min(65svh,680px);
-  width:auto;
-  aspect-ratio:9 / 16;
-  max-width:78vw;
+  width:100%;
+  height:min(61svh,590px);
   overflow:hidden;
   background:#211719;
   border-radius:3px;
@@ -623,7 +630,7 @@ section {
   background:#efcfd5;
 }
 
-/* Invisible bottom-left Nikkah map area */
+/* Invisible Nikkah map hotspot */
 
 .nikkah-hotspot {
   position:absolute;
@@ -685,27 +692,29 @@ section {
 
 @media(max-width:480px) {
   .function-stage {
-    padding-left:4px;
-    padding-right:32px;
+    padding-left:3px;
+    padding-right:29px;
   }
 
   .function-card {
-    max-width:86vw;
+    width:88vw;
+    max-width:88vw;
     padding:7px;
+    transform:translateY(3vh);
   }
 
   .video-window {
-    height:min(64svh,570px);
-    max-width:78vw;
+    width:100%;
+    height:min(59svh,530px);
   }
 
   .video-heading {
-    font-size:29px;
+    font-size:30px;
     padding-bottom:5px;
   }
 
-  .function-dots {right:8px;}
-  .function-label {right:24px;font-size:7px;}
+  .function-dots {right:7px;}
+  .function-label {right:22px;font-size:7px;}
 
   .gold-button {
     font-size:9px;
@@ -720,8 +729,21 @@ section {
 }
 
 @media(max-height:700px) {
-  .video-window {height:57svh;}
-  .video-heading {font-size:26px;}
+  .function-card {
+    transform:translateY(2vh);
+  }
+
+  .video-window {
+    height:52svh;
+  }
+
+  .video-heading {
+    font-size:26px;
+  }
+
+  .function-footer {
+    min-height:40px;
+  }
 }
 
 /* =====================================
@@ -1072,10 +1094,11 @@ function startFirstInvitation() {
 
 
 /* =====================================
-   3. ROLLER ANIMATION
+   3. ROLLER ANIMATION + HARD SCROLL LOCK
 ===================================== */
 
 const rollerStage = document.getElementById("rollerStage");
+const rollerSection = document.getElementById("rollerSection");
 const topCanvas = document.getElementById("top");
 const paperCanvas = document.getElementById("paper");
 const bottomCanvas = document.getElementById("bottom");
@@ -1111,14 +1134,8 @@ function cropRoller(canvas,start,end) {
   canvas.width = W;
   canvas.height = h;
 
-  ctx.drawImage(
-    fullImage,
-    0,y,W,h,
-    0,0,W,h
-  );
+  ctx.drawImage(fullImage,y,W,h,0,0,W,h);
 }
-
-/* Typewriter setup */
 
 const writings = [
   ...document.querySelectorAll("#invitationContent .writing")
@@ -1169,8 +1186,6 @@ function updateTyping() {
   });
 }
 
-/* Load roller image */
-
 fullImage.onload = function() {
   cropRoller(topCanvas,0,TOP_END);
   cropRoller(paperCanvas,PAPER_START,PAPER_END);
@@ -1183,8 +1198,6 @@ fullImage.onload = function() {
 fullImage.onerror = function() {
   console.error("full.PNG not found. Check filename.");
 };
-
-/* Responsive sizing */
 
 function resizeRoller() {
   if (!rollerReady) return;
@@ -1205,8 +1218,6 @@ function resizeRoller() {
 
   updateRoller();
 }
-
-/* Roller animation */
 
 function updateRoller() {
   if (!rollerReady) return;
@@ -1249,26 +1260,40 @@ function updateRoller() {
     rollerHint.classList.remove("hide");
   }
 
-  /*
-    Roller page scrolling is locked until progress is complete.
-    Once fully open, normal vertical page scrolling is released.
-  */
+  /* Touch scrolling is enabled only after fully opening */
 
   rollerStage.style.touchAction =
     progress >= .999 ? "pan-y" : "none";
 }
 
-/* Desktop roller wheel */
+/* Check whether roller is the active full-screen section */
+
+function rollerIsActive() {
+  const rect = rollerSection.getBoundingClientRect();
+
+  return rect.top < window.innerHeight * .55 &&
+         rect.bottom > window.innerHeight * .45;
+}
+
+function moveRoller(amount) {
+  progress = Math.max(0,Math.min(1,progress + amount));
+  updateRoller();
+}
+
+/* Desktop wheel: consume all movement until fully open/closed */
 
 let rollerWheelBusy = false;
 
-rollerStage.addEventListener("wheel",e => {
+window.addEventListener("wheel",e => {
 
-  if (!rollerReady) return;
+  if (!rollerReady || !rollerIsActive()) return;
 
-  if (progress >= .999 && e.deltaY > 0) return;
+  const direction = Math.sign(e.deltaY);
 
-  if (progress <= 0 && e.deltaY < 0) return;
+  if (!direction) return;
+
+  if (direction > 0 && progress >= .999) return;
+  if (direction < 0 && progress <= 0) return;
 
   e.preventDefault();
 
@@ -1276,10 +1301,7 @@ rollerStage.addEventListener("wheel",e => {
 
   rollerWheelBusy = true;
 
-  progress += e.deltaY / 650;
-  progress = Math.max(0,Math.min(1,progress));
-
-  updateRoller();
+  moveRoller(e.deltaY / 650);
 
   setTimeout(() => {
     rollerWheelBusy = false;
@@ -1287,47 +1309,56 @@ rollerStage.addEventListener("wheel",e => {
 
 },{passive:false});
 
-/* Mobile roller swipe */
+/* Mobile touch: one continuous gesture controls roller */
 
-let rollerPointerActive = false;
+let rollerTouchActive = false;
 let rollerLastY = 0;
 
-rollerStage.addEventListener("pointerdown",e => {
+rollerStage.addEventListener("touchstart",e => {
 
-  if (!rollerReady || progress >= .999) return;
+  if (!rollerReady || !rollerIsActive()) return;
 
-  rollerPointerActive = true;
-  rollerLastY = e.clientY;
+  rollerTouchActive = true;
+  rollerLastY = e.touches[0].clientY;
 
-  try {
-    rollerStage.setPointerCapture(e.pointerId);
-  } catch(err) {}
+},{passive:true});
 
-});
+rollerStage.addEventListener("touchmove",e => {
 
-rollerStage.addEventListener("pointermove",e => {
+  if (!rollerTouchActive || !rollerReady) return;
 
-  if (!rollerPointerActive || !rollerReady) return;
+  const currentY = e.touches[0].clientY;
+  const movement = rollerLastY - currentY;
+
+  if (Math.abs(movement) < 1) return;
+
+  const goingDownPage = movement > 0;
+
+  if (goingDownPage && progress >= .999) {
+    rollerTouchActive = false;
+    return;
+  }
+
+  if (!goingDownPage && progress <= 0) {
+    rollerTouchActive = false;
+    return;
+  }
 
   e.preventDefault();
 
-  const movement = rollerLastY - e.clientY;
+  moveRoller(movement / 650);
 
-  progress += movement / 650;
-  progress = Math.max(0,Math.min(1,progress));
+  rollerLastY = currentY;
 
-  rollerLastY = e.clientY;
+},{passive:false});
 
-  updateRoller();
+rollerStage.addEventListener("touchend",() => {
+  rollerTouchActive = false;
+},{passive:true});
 
-});
-
-function endRollerPointer() {
-  rollerPointerActive = false;
-}
-
-rollerStage.addEventListener("pointerup",endRollerPointer);
-rollerStage.addEventListener("pointercancel",endRollerPointer);
+rollerStage.addEventListener("touchcancel",() => {
+  rollerTouchActive = false;
+},{passive:true});
 
 window.addEventListener("resize",resizeRoller);
 
@@ -1361,24 +1392,7 @@ let transitionBusy = false;
 let functionsVisible = false;
 let pendingSlide = null;
 
-/* Keep video size responsive */
-
-function fitVideoWindow() {
-
-  const isMobile = window.innerWidth <= 480;
-  const screenHeight = window.innerHeight;
-
-  const availableHeight = isMobile
-    ? Math.min(screenHeight * .64,570)
-    : Math.min(screenHeight * .65,680);
-
-  videoWindow.style.height = availableHeight + "px";
-}
-
-fitVideoWindow();
-window.addEventListener("resize",fitVideoWindow);
-
-/* Update title, buttons and dots */
+/* Update controls */
 
 function updateFunctionControls(index) {
 
@@ -1391,7 +1405,6 @@ function updateFunctionControls(index) {
   if (index === 0) {
     functionFooter.style.display = "flex";
     nikkahHotspot.classList.remove("show");
-
   } else {
     functionFooter.style.display = "none";
 
@@ -1402,8 +1415,6 @@ function updateFunctionControls(index) {
     }
   }
 }
-
-/* Play current video only when Functions is visible */
 
 function playCurrentVideo() {
   if (functionsVisible && currentVideo) {
@@ -1416,7 +1427,7 @@ function pauseFunctionVideos() {
   videoB.pause();
 }
 
-/* Change slide with direction-aware animation */
+/* Direction-aware video transition */
 
 function changeFunction(index) {
 
@@ -1517,7 +1528,6 @@ function changeFunction(index) {
 
   if (newVideo.readyState >= 2) {
     startTransition();
-
   } else {
 
     newVideo.addEventListener("canplay",startTransition,{once:true});
@@ -1540,8 +1550,6 @@ function changeFunction(index) {
   }
 }
 
-/* Initial controls */
-
 updateFunctionControls(0);
 
 videoA.muted = true;
@@ -1551,32 +1559,28 @@ videoB.style.visibility = "hidden";
 
 
 /* =====================================
-   FUNCTIONS: ONE GESTURE = ONE VIDEO
+   FUNCTIONS: SWIPE + WHEEL LOCK
 ===================================== */
 
 /*
-  The function section is exactly one screen tall.
-  Its video slides are controlled by gestures, not page scroll positions.
-
-  Downward page movement:
   Mehfil -> Haldi -> Nikkah -> Countdown
-
-  Upward page movement:
   Countdown -> Nikkah -> Haldi -> Mehfil -> Roller
+
+  One gesture changes exactly one video.
 */
 
 function isFunctionSectionActive() {
 
   const rect = functionSection.getBoundingClientRect();
 
-  return rect.top < window.innerHeight &&
-         rect.bottom > 0;
+  return rect.top <= 5 &&
+         rect.bottom >= window.innerHeight - 5;
 }
 
-/* Desktop wheel controller */
+/* Desktop wheel */
 
 let functionWheelLocked = false;
-let wheelResetTimer = null;
+let functionWheelResetTimer = null;
 
 window.addEventListener("wheel",e => {
 
@@ -1584,16 +1588,15 @@ window.addEventListener("wheel",e => {
 
   const direction = e.deltaY > 0 ? 1 : -1;
 
-  /*
-    At the last slide, allow normal downward scrolling
-    into Countdown.
+  /* Allow page movement only at the correct end slide */
 
-    At the first slide, allow normal upward scrolling
-    back to the Roller.
-  */
+  if (direction > 0 && activeSlide === 2 && !transitionBusy) {
+    return;
+  }
 
-  if (direction > 0 && activeSlide === 2 && !transitionBusy) return;
-  if (direction < 0 && activeSlide === 0 && !transitionBusy) return;
+  if (direction < 0 && activeSlide === 0 && !transitionBusy) {
+    return;
+  }
 
   e.preventDefault();
 
@@ -1607,28 +1610,28 @@ window.addEventListener("wheel",e => {
     changeFunction(nextIndex);
   }
 
-  clearTimeout(wheelResetTimer);
+  clearTimeout(functionWheelResetTimer);
 
-  wheelResetTimer = setTimeout(() => {
+  functionWheelResetTimer = setTimeout(() => {
     functionWheelLocked = false;
-  },850);
+  },800);
 
 },{passive:false});
 
 
-/* Mobile touch controller */
+/* Mobile swipe controller */
 
 let functionTouchStartY = 0;
-let functionTouchConsumed = false;
 let functionTouchDirection = 0;
+let functionTouchConsumed = false;
 
 functionStage.addEventListener("touchstart",e => {
 
   if (!isFunctionSectionActive()) return;
 
   functionTouchStartY = e.touches[0].clientY;
-  functionTouchConsumed = false;
   functionTouchDirection = 0;
+  functionTouchConsumed = false;
 
 },{passive:true});
 
@@ -1643,13 +1646,15 @@ functionStage.addEventListener("touchmove",e => {
 
   const direction = distance > 0 ? 1 : -1;
 
-  /*
-    Consume the gesture only if another video exists.
-    At either end, allow normal page scrolling.
-  */
+  /* At the ends, let the browser scroll to the next section */
 
-  if (direction > 0 && activeSlide === 2 && !transitionBusy) return;
-  if (direction < 0 && activeSlide === 0 && !transitionBusy) return;
+  if (direction > 0 && activeSlide === 2 && !transitionBusy) {
+    return;
+  }
+
+  if (direction < 0 && activeSlide === 0 && !transitionBusy) {
+    return;
+  }
 
   e.preventDefault();
 
@@ -1681,7 +1686,7 @@ functionStage.addEventListener("touchcancel",() => {
 },{passive:true});
 
 
-/* Dot navigation */
+/* Dots still work as manual navigation */
 
 dots.forEach((dot,index) => {
 
@@ -1697,7 +1702,7 @@ dots.forEach((dot,index) => {
 });
 
 
-/* Play/pause when Functions section enters/leaves viewport */
+/* Keep active video playing only while section is visible */
 
 const functionObserver = new IntersectionObserver(entries => {
 
@@ -1786,7 +1791,6 @@ const countObserver = new IntersectionObserver(entries => {
 },{threshold:.2});
 
 countObserver.observe(countSection);
-
 
 /* Initial pause */
 
