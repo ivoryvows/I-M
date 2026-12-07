@@ -35,11 +35,11 @@ html {
 
 body {
   width: 100%;
-  background: var(--pink);
   overflow-x: hidden;
+  background: var(--pink);
   overscroll-behavior-x: none;
-  color: var(--maroon);
   font-family: "Cormorant Garamond", serif;
+  color: var(--maroon);
 }
 
 section {
@@ -48,45 +48,44 @@ section {
 }
 
 /* =====================================
-   1. OPENING DOUBLE DOORS
+   1. OPENING GATE
 ===================================== */
 
 .door-screen {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
   z-index: 10000;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   overflow: hidden;
   background: #eadbd3;
-  cursor: pointer;
   perspective: 1400px;
+  cursor: pointer;
 }
+
+/* Original image panels: exactly half screen each */
 
 .door {
   position: absolute;
   top: 0;
   height: 100%;
   width: 50%;
-  background-repeat: no-repeat;
-  background-size: cover;
+  display: block;
+  object-fit: fill;
   transition: transform 2.8s cubic-bezier(.77,0,.18,1);
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .left-door {
   left: 0;
-  background-image: url("left.jpg");
-  background-position: center;
   transform-origin: left center;
 }
 
 .right-door {
   right: 0;
-  background-image: url("right.jpg");
-  background-position: center;
   transform-origin: right center;
 }
 
@@ -98,54 +97,34 @@ section {
   transform: rotateY(110deg);
 }
 
-.door-screen.open {
-  pointer-events: none;
-}
-
-.door-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 5;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(255,255,255,.85);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%,-50%);
-  background: rgba(100,28,44,.28);
-  color: white;
-  font-size: 23px;
-  animation: pulse 2s infinite;
-  pointer-events: none;
-}
-
-@keyframes pulse {
-  50% { transform: translate(-50%,-50%) scale(1.13); }
-}
-
 .door-screen.hide {
-  visibility: hidden;
   opacity: 0;
+  visibility: hidden;
   transition: opacity .8s ease, visibility .8s;
+  pointer-events: none;
 }
+
+/* No center circle or extra shape */
 
 /* =====================================
    2. FIRST INVITATION
 ===================================== */
 
 .first-section {
-  min-height: 100svh;
   height: 100svh;
+  min-height: 520px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 30px 18px 65px;
-  background: var(--ivory) url("first.PNG") center center / 100% 100% no-repeat;
   overflow: hidden;
+
+  background:
+    var(--ivory)
+    url("first.PNG")
+    center center / 100% 100% no-repeat;
 }
 
 .first-content {
@@ -159,14 +138,16 @@ section {
   z-index: 2;
 }
 
+/* Smaller Bismillah */
+
 .first-bismillah {
   direction: rtl;
   font-family: "Amiri", serif;
-  font-size: clamp(34px, 8vw, 57px);
+  font-size: clamp(25px, 6vw, 37px);
   line-height: 1.5;
   color: var(--maroon);
-  min-height: 70px;
-  margin-bottom: 17px;
+  min-height: 53px;
+  margin-bottom: 15px;
   opacity: 0;
   transition: opacity 1s ease;
 }
@@ -177,11 +158,11 @@ section {
 
 .first-line {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(15px, 3.9vw, 21px);
-  line-height: 1.5;
+  font-size: clamp(15px, 3.8vw, 20px);
+  line-height: 1.55;
   color: var(--maroon);
   max-width: 440px;
-  margin: 5px 0;
+  margin: 5px auto;
   opacity: 0;
   transform: translateY(12px);
   transition: all 1s ease;
@@ -259,7 +240,9 @@ section {
 }
 
 @keyframes arrowMove {
-  50% { transform: translateY(7px) rotate(45deg); }
+  50% {
+    transform: translateY(7px) rotate(45deg);
+  }
 }
 
 /* =====================================
@@ -508,89 +491,140 @@ section {
 }
 
 /* =====================================
-   4. FUNCTIONS VIDEO SECTION
+   4. FUNCTIONS
+   Still background, moving videos only
 ===================================== */
 
 .function-section {
   position: relative;
   height: 300svh;
-  background: #eadbd3 url("functions.JPG") center center / cover no-repeat;
-  scroll-margin-top: 0;
+  background: #eadbd3;
+  isolation: isolate;
 }
 
-.function-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255,247,240,.18);
-  pointer-events: none;
-}
-
-/* ONE STICKY VIDEO PANEL */
+/* Background image remains still and uncropped */
 
 .function-stage {
   position: sticky;
   top: 0;
+  width: 100%;
   height: 100svh;
   min-height: 500px;
+  overflow: hidden;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 25px 43px 20px 18px;
+  align-items: center;
   z-index: 2;
 }
 
+.functions-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* VIDEO PANEL */
+
 .function-card {
   position: relative;
-  width: min(78vw, 350px);
-  height: min(74svh, 570px);
-  min-height: 350px;
-  background: rgba(255,250,245,.94);
+  width: max-content;
+  max-width: 90vw;
+  background: rgba(255,250,245,.96);
   border: 1px solid var(--gold);
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 9px;
   box-shadow: 0 12px 35px rgba(74,14,23,.18);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  align-items: center;
+  z-index: 2;
 }
 
 .video-heading {
-  flex-shrink: 0;
+  width: 100%;
   text-align: center;
   font-family: "Great Vibes", cursive;
   font-size: 29px;
   color: var(--maroon);
   padding: 3px 0 8px;
+  flex-shrink: 0;
 }
 
-.video-wrap {
+/*
+  Frame size is set from the actual video dimensions.
+  It will not force landscape videos into portrait frames.
+*/
+
+.video-window {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  width: min(80vw, 360px);
+  height: min(65svh, 570px);
   overflow: hidden;
   background: #211719;
   border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .function-video {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: contain;
   background: #211719;
 }
 
-/* BUTTONS */
+/* Video transitions */
+
+.function-video.outgoing {
+  animation: videoExit .65s cubic-bezier(.6,0,.4,1) forwards;
+  z-index: 2;
+}
+
+.function-video.incoming {
+  animation: videoEnter .65s cubic-bezier(.2,.7,.2,1) forwards;
+  z-index: 3;
+}
+
+@keyframes videoExit {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes videoEnter {
+  from {
+    transform: translateY(100%);
+    opacity: .4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* FOOTER BUTTONS */
 
 .function-footer {
-  flex-shrink: 0;
-  min-height: 48px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
+  min-height: 46px;
   padding: 8px 2px 1px;
+  width: 100%;
+  flex-shrink: 0;
 }
 
 .gold-button {
@@ -614,14 +648,17 @@ section {
   transform: scale(.96);
 }
 
+/* Nikkah direction button */
+
 .nikkah-direction {
   position: absolute;
-  left: 11px;
-  bottom: 11px;
-  z-index: 4;
+  bottom: 10px;
+  left: 10px;
+  z-index: 5;
+  display: none;
 }
 
-/* DOTS */
+/* SIDE DOTS */
 
 .function-dots {
   position: absolute;
@@ -642,6 +679,7 @@ section {
   background: rgba(255,255,255,.7);
   transition: all .35s ease;
   cursor: pointer;
+  padding: 0;
 }
 
 .function-dot.active {
@@ -664,12 +702,31 @@ section {
   z-index: 5;
 }
 
-/* THREE SCROLL STEPS - NO EXTRA VIDEOS */
+/* Scroll triggers */
 
 .function-step {
-  position: relative;
   height: 100svh;
+  position: relative;
   pointer-events: none;
+}
+
+@media(max-width:480px) {
+  .function-stage {
+    padding-right: 36px;
+  }
+
+  .function-card {
+    max-width: 86vw;
+  }
+
+  .function-dots {
+    right: 9px;
+  }
+
+  .gold-button {
+    font-size: 9px;
+    padding: 8px 9px;
+  }
 }
 
 /* =====================================
@@ -717,34 +774,6 @@ section {
 #minutes { left: 60.2%; }
 #seconds { left: 79.5%; }
 
-/* MOBILE */
-
-@media(max-width:480px) {
-  .function-card {
-    width: min(78vw,330px);
-    height: 72svh;
-  }
-
-  .function-stage {
-    padding-right: 40px;
-  }
-
-  .function-dots {
-    right: 11px;
-  }
-
-  .gold-button {
-    font-size: 9px;
-    padding: 8px 9px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
 </style>
 </head>
 
@@ -755,10 +784,12 @@ section {
 ===================================== -->
 
 <div class="door-screen" id="doorScreen">
-  <div class="door left-door"></div>
-  <div class="door right-door"></div>
-  <div class="door-center">✦</div>
+
+  <img src="left.jpg" class="door left-door" alt="Left door">
+  <img src="right.jpg" class="door right-door" alt="Right door">
+
 </div>
+
 
 <!-- =====================================
      SECTION 2: FIRST INVITATION
@@ -771,7 +802,9 @@ section {
     <div class="first-bismillah" id="firstBismillah"></div>
 
     <p class="first-line" id="firstBlessing">
-      Under the shade of the Masoomeen (a.s.) and by the grace of Almighty Allah
+      Under the shade of the Masoomeen (a.s.)<br>
+      and by the grace of<br>
+      Almighty Allah
     </p>
 
     <div class="first-names" id="firstNames">
@@ -792,6 +825,7 @@ section {
   </div>
 
 </section>
+
 
 <!-- =====================================
      SECTION 3: ROLLING INVITATION
@@ -896,15 +930,21 @@ section {
 
 </section>
 
+
 <!-- =====================================
      SECTION 4: FUNCTIONS
 ===================================== -->
 
 <section class="function-section" id="functions">
 
-  <!-- Only ONE video panel exists -->
-
   <div class="function-stage">
+
+    <!-- Static original background -->
+
+    <img
+      src="functions.JPG"
+      class="functions-background"
+      alt="Functions background">
 
     <div class="function-card">
 
@@ -912,29 +952,44 @@ section {
         Mehfil
       </div>
 
-      <div class="video-wrap">
+      <div class="video-window" id="videoWindow">
+
+        <!-- Two transition layers, one visible at a time -->
 
         <video
-          id="functionVideo"
+          id="videoA"
           class="function-video"
           src="mehfil.MOV"
-          playsinline
           muted
           loop
-          preload="none">
+          playsinline
+          preload="metadata">
         </video>
+
+        <video
+          id="videoB"
+          class="function-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          style="visibility:hidden;">
+        </video>
+
+        <!-- Nikkah map button -->
 
         <a
           href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar+Gujarat+India"
           target="_blank"
           rel="noopener"
           class="gold-button nikkah-direction"
-          id="nikkahDirection"
-          style="display:none;">
+          id="nikkahDirection">
           ↗ Direction
         </a>
 
       </div>
+
+      <!-- Mehfil buttons -->
 
       <div class="function-footer" id="functionFooter">
 
@@ -958,13 +1013,21 @@ section {
 
     </div>
 
+    <!-- Three dots -->
+
     <div class="function-dots">
 
-      <button class="function-dot active" data-slide="0" aria-label="Mehfil"></button>
+      <button class="function-dot active"
+              data-slide="0"
+              aria-label="Mehfil"></button>
 
-      <button class="function-dot" data-slide="1" aria-label="Haldi"></button>
+      <button class="function-dot"
+              data-slide="1"
+              aria-label="Haldi"></button>
 
-      <button class="function-dot" data-slide="2" aria-label="Nikkah"></button>
+      <button class="function-dot"
+              data-slide="2"
+              aria-label="Nikkah"></button>
 
     </div>
 
@@ -974,13 +1037,13 @@ section {
 
   </div>
 
-  <!-- Scroll areas control the single video panel -->
+  <!-- Scroll areas: Mehfil is first, then Haldi, then Nikkah -->
 
-  <div class="function-step" data-step="0"></div>
   <div class="function-step" data-step="1"></div>
   <div class="function-step" data-step="2"></div>
 
 </section>
+
 
 <!-- =====================================
      SECTION 5: COUNTDOWN
@@ -1009,10 +1072,11 @@ section {
 
 </section>
 
+
 <script>
 
 /* =====================================
-   1. OPENING DOORS
+   1. GATE OPENING
 ===================================== */
 
 const doorScreen = document.getElementById("doorScreen");
@@ -1032,11 +1096,14 @@ doorScreen.addEventListener("click", () => {
     doorScreen.classList.add("hide");
 
     setTimeout(() => {
-      doorScreen.style.display = "none";
-      startFirstInvitation();
-    }, 850);
 
-  }, 2700);
+      doorScreen.style.display = "none";
+
+      startFirstInvitation();
+
+    },850);
+
+  },2700);
 
 });
 
@@ -1073,22 +1140,22 @@ function startFirstInvitation() {
       setTimeout(() => {
         document.getElementById("firstBlessing")
           .classList.add("show");
-      },450);
+      },400);
 
       setTimeout(() => {
         document.getElementById("firstNames")
           .classList.add("show");
-      },1550);
+      },1450);
 
       setTimeout(() => {
         document.getElementById("firstTying")
           .classList.add("show");
-      },2800);
+      },2700);
 
       setTimeout(() => {
         document.getElementById("firstScrollCue")
           .classList.add("show");
-      },3900);
+      },3700);
 
     }
 
@@ -1103,16 +1170,26 @@ function startFirstInvitation() {
    3. ROLLER ANIMATION
 ===================================== */
 
-const rollerStage = document.getElementById("rollerStage");
+const rollerStage =
+  document.getElementById("rollerStage");
 
-const topCanvas = document.getElementById("top");
-const paperCanvas = document.getElementById("paper");
-const bottomCanvas = document.getElementById("bottom");
+const topCanvas =
+  document.getElementById("top");
 
-const paperWindow = document.getElementById("paperWindow");
+const paperCanvas =
+  document.getElementById("paper");
 
-const logoMark = document.getElementById("logoMark");
-const rollerHint = document.getElementById("rollerHint");
+const bottomCanvas =
+  document.getElementById("bottom");
+
+const paperWindow =
+  document.getElementById("paperWindow");
+
+const logoMark =
+  document.getElementById("logoMark");
+
+const rollerHint =
+  document.getElementById("rollerHint");
 
 const fullImage = new Image();
 
@@ -1180,7 +1257,6 @@ const writingData = writings.map(el => {
   el.appendChild(typed);
 
   return {
-    el,
     typed,
     chars: Array.from(original),
     from: Number(el.dataset.from),
@@ -1215,7 +1291,7 @@ function updateTyping() {
 }
 
 
-/* IMAGE LOADING */
+/* LOAD ROLLER IMAGE */
 
 fullImage.onload = function() {
 
@@ -1244,7 +1320,7 @@ fullImage.onerror = function() {
 };
 
 
-/* RESPONSIVE ROLLER SIZE */
+/* RESPONSIVE SIZING */
 
 function resizeRoller() {
 
@@ -1295,14 +1371,8 @@ function updateRoller() {
   const currentTop =
     closedTop + (openTop - closedTop) * progress;
 
-
-  /* TOP ROLLER */
-
   topCanvas.style.top =
     currentTop + "px";
-
-
-  /* PAPER WINDOW */
 
   const paperTop =
     currentTop + topHeight - 4;
@@ -1316,14 +1386,9 @@ function updateRoller() {
   paperWindow.style.height =
     visibleHeight + "px";
 
-
-  /* BOTTOM ROLLER */
-
   bottomCanvas.style.top =
     (paperTop + visibleHeight - 4) + "px";
 
-
-  /* LOGO */
 
   if (progress >= .025) {
     logoMark.classList.add("show");
@@ -1331,13 +1396,7 @@ function updateRoller() {
     logoMark.classList.remove("show");
   }
 
-
-  /* TEXT */
-
   updateTyping();
-
-
-  /* SCROLL HINT */
 
   if (progress > .015) {
     rollerHint.classList.add("hide");
@@ -1345,8 +1404,7 @@ function updateRoller() {
     rollerHint.classList.remove("hide");
   }
 
-
-  /* Allow normal page scroll once fully opened */
+  /* Once fully open, allow normal page scrolling */
 
   rollerStage.style.touchAction =
     progress >= .999 ? "pan-y" : "none";
@@ -1354,11 +1412,15 @@ function updateRoller() {
 }
 
 
-/* DESKTOP WHEEL */
+/* DESKTOP SCROLL */
 
 rollerStage.addEventListener("wheel",e => {
 
   if (!rollerReady) return;
+
+  if (progress >= .999 && e.deltaY > 0) {
+    return;
+  }
 
   if (e.deltaY < 0 && progress > 0) {
 
@@ -1430,37 +1492,33 @@ rollerStage.addEventListener("pointercancel",() => {
   dragging = false;
 });
 
-
-/* RESIZE */
-
 window.addEventListener("resize",resizeRoller);
 
 
 /* =====================================
-   4. FUNCTIONS: SINGLE VIDEO PLAYER
+   4. FUNCTIONS VIDEO TRANSITIONS
 ===================================== */
 
 const slides = [
-
   {
     name: "Mehfil",
     video: "mehfil.MOV"
   },
-
   {
     name: "Haldi",
     video: "haldi.MOV"
   },
-
   {
     name: "Nikkah",
     video: "nikkah.MOV"
   }
-
 ];
 
-const functionVideo =
-  document.getElementById("functionVideo");
+const videoA = document.getElementById("videoA");
+const videoB = document.getElementById("videoB");
+
+const videoWindow =
+  document.getElementById("videoWindow");
 
 const videoHeading =
   document.getElementById("videoHeading");
@@ -1474,31 +1532,63 @@ const nikkahDirection =
 const dots =
   document.querySelectorAll(".function-dot");
 
-let activeSlide = -1;
+let activeSlide = 0;
+let currentVideo = videoA;
+let nextVideo = videoB;
+let transitionBusy = false;
+
+
+/* FIT VIDEO WINDOW TO ACTUAL VIDEO RATIO */
+
+function fitVideoWindow(video) {
+
+  if (!video.videoWidth || !video.videoHeight) return;
+
+  const ratio =
+    video.videoWidth / video.videoHeight;
+
+  const maxWidth =
+    Math.min(window.innerWidth * .80,360);
+
+  const maxHeight =
+    Math.min(window.innerHeight * .65,570);
+
+  let width = maxWidth;
+  let height = width / ratio;
+
+  if (height > maxHeight) {
+    height = maxHeight;
+    width = height * ratio;
+  }
+
+  videoWindow.style.width = width + "px";
+  videoWindow.style.height = height + "px";
+
+}
+
+videoA.addEventListener("loadedmetadata",() => {
+  if (activeSlide === 0) fitVideoWindow(videoA);
+});
+
+
+/* CHANGE FUNCTION VIDEO */
 
 function changeFunction(index) {
 
   if (index < 0 || index > 2) return;
 
-  if (index === activeSlide) {
-    if (functionVideo.paused) {
-      functionVideo.play().catch(()=>{});
-    }
-    return;
-  }
+  if (index === activeSlide || transitionBusy) return;
+
+  transitionBusy = true;
+
+  const oldVideo = currentVideo;
+  const newVideo = nextVideo;
 
   activeSlide = index;
 
   const slide = slides[index];
 
-  /* Pause previous video */
-
-  functionVideo.pause();
-
-  /* Replace same video element */
-
-  functionVideo.src = slide.video;
-  functionVideo.load();
+  /* Heading */
 
   videoHeading.textContent = slide.name;
 
@@ -1515,91 +1605,128 @@ function changeFunction(index) {
     functionFooter.style.display = "flex";
     nikkahDirection.style.display = "none";
 
-  }
-
-  else if (index === 1) {
+  } else if (index === 1) {
 
     functionFooter.style.display = "none";
     nikkahDirection.style.display = "none";
 
-  }
-
-  else {
+  } else {
 
     functionFooter.style.display = "none";
     nikkahDirection.style.display = "inline-flex";
 
   }
 
-  /* Play only selected video */
+  /* Stop old video */
 
-  functionVideo.play().catch(()=>{});
+  oldVideo.pause();
+
+  /* Load next video */
+
+  newVideo.pause();
+  newVideo.removeAttribute("src");
+  newVideo.src = slide.video;
+  newVideo.load();
+
+  newVideo.style.visibility = "visible";
+  newVideo.classList.remove("outgoing","incoming");
+
+  oldVideo.classList.remove("outgoing","incoming");
+
+  newVideo.onloadedmetadata = function() {
+
+    fitVideoWindow(newVideo);
+
+  };
+
+  /* Wait for the new video to be ready */
+
+  function startTransition() {
+
+    oldVideo.classList.add("outgoing");
+    newVideo.classList.add("incoming");
+
+    newVideo.play().catch(() => {});
+
+    setTimeout(() => {
+
+      oldVideo.pause();
+
+      oldVideo.classList.remove("outgoing","incoming");
+      oldVideo.style.visibility = "hidden";
+
+      newVideo.classList.remove("incoming","outgoing");
+      newVideo.style.visibility = "visible";
+
+      currentVideo = newVideo;
+      nextVideo = oldVideo;
+
+      transitionBusy = false;
+
+    },700);
+
+  }
+
+  if (newVideo.readyState >= 2) {
+
+    startTransition();
+
+  } else {
+
+    newVideo.addEventListener(
+      "canplay",
+      startTransition,
+      {once:true}
+    );
+
+    newVideo.addEventListener("error",() => {
+
+      console.error("Video could not load:",slide.video);
+
+      transitionBusy = false;
+
+    },{once:true});
+
+  }
 
 }
 
 
-/* SCROLL DETECTION */
+/* INITIAL VIDEO */
+
+videoA.muted = true;
+videoA.playsInline = true;
+
+videoB.style.visibility = "hidden";
+
+
+/* =====================================
+   SCROLL CONTROLS
+===================================== */
 
 const functionSteps =
   document.querySelectorAll(".function-step");
 
-const functionObserver = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-
-      const index =
-        Number(entry.target.dataset.step);
-
-      changeFunction(index);
-
-    }
-
-  });
-
-},{
-  threshold: .25
-});
-
-functionSteps.forEach(step => {
-  functionObserver.observe(step);
-});
-
-
-/* DOT NAVIGATION */
-
-dots.forEach((dot,index) => {
-
-  dot.addEventListener("click",() => {
-
-    functionSteps[index].scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-
-  });
-
-});
-
-
-/* PAUSE FUNCTIONS WHEN SECTION IS OFF SCREEN */
-
-const functionsSection =
+const functionSection =
   document.getElementById("functions");
 
-const functionsVisibilityObserver =
+/* Initial slide is Mehfil */
+
+const functionSectionObserver =
   new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
-      if (!entry.isIntersecting) {
+      if (entry.isIntersecting) {
 
-        functionVideo.pause();
+        if (activeSlide === 0) {
+          currentVideo.play().catch(()=>{});
+        }
 
-      } else if (activeSlide >= 0) {
+      } else {
 
-        functionVideo.play().catch(()=>{});
+        videoA.pause();
+        videoB.pause();
 
       }
 
@@ -1609,14 +1736,70 @@ const functionsVisibilityObserver =
     threshold: .05
   });
 
-functionsVisibilityObserver.observe(functionsSection);
+functionSectionObserver.observe(functionSection);
+
+
+/* Haldi and Nikkah scroll triggers */
+
+const stepObserver =
+  new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        const index =
+          Number(entry.target.dataset.step);
+
+        changeFunction(index);
+
+      }
+
+    });
+
+  },{
+    threshold: .25
+  });
+
+functionSteps.forEach(step => {
+  stepObserver.observe(step);
+});
+
+
+/* DOT NAVIGATION */
+
+dots.forEach((dot,index) => {
+
+  dot.addEventListener("click",() => {
+
+    if (index === 0) {
+      functionSection.scrollIntoView({
+        behavior:"smooth"
+      });
+    }
+
+    if (index === 1) {
+      functionSteps[0].scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+    }
+
+    if (index === 2) {
+      functionSteps[1].scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+    }
+
+  });
+
+});
 
 
 /* =====================================
    5. COUNTDOWN
 ===================================== */
-
-/* 17 DECEMBER 2026 - 8:00 PM INDIA TIME */
 
 const targetDate =
   new Date("2026-12-17T20:00:00+05:30").getTime();
@@ -1628,15 +1811,15 @@ function updateCountdown() {
   if (difference < 0) difference = 0;
 
   const days = Math.floor(
-    difference / (1000 * 60 * 60 * 24)
+    difference / (1000*60*60*24)
   );
 
   const hours = Math.floor(
-    (difference / (1000 * 60 * 60)) % 24
+    (difference / (1000*60*60)) % 24
   );
 
   const minutes = Math.floor(
-    (difference / (1000 * 60)) % 60
+    (difference / (1000*60)) % 60
   );
 
   const seconds = Math.floor(
@@ -1663,7 +1846,7 @@ setInterval(updateCountdown,1000);
 
 
 /* =====================================
-   6. COUNT VIDEO: PLAY ONLY IN VIEW
+   6. COUNT VIDEO PLAY ONLY WHEN VISIBLE
 ===================================== */
 
 const countVideo =
@@ -1690,17 +1873,15 @@ const countObserver =
     });
 
   },{
-    threshold: .2
+    threshold:.2
   });
 
 countObserver.observe(countSection);
 
 
-/* =====================================
-   7. INITIAL VIDEO SAFETY
-===================================== */
+/* INITIAL PAUSE */
 
-functionVideo.pause();
+videoB.pause();
 countVideo.pause();
 
 </script>
