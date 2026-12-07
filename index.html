@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,11 +16,7 @@
   --gold:#d6b16c;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 html {
   background:#fffaf2;
@@ -79,23 +76,11 @@ body.locked {
   will-change:transform;
 }
 
-#leftDoor {
-  left:0;
-  transform-origin:left center;
-}
+#leftDoor { left:0; transform-origin:left center; }
+#rightDoor { right:0; transform-origin:right center; }
 
-#rightDoor {
-  right:0;
-  transform-origin:right center;
-}
-
-#doorScreen.open #leftDoor {
-  transform:rotateY(-110deg);
-}
-
-#doorScreen.open #rightDoor {
-  transform:rotateY(110deg);
-}
+#doorScreen.open #leftDoor { transform:rotateY(-110deg); }
+#doorScreen.open #rightDoor { transform:rotateY(110deg); }
 
 #doorScreen.closed {
   display:none;
@@ -128,7 +113,7 @@ body.locked {
   color:var(--red);
   opacity:0;
   visibility:hidden;
-  transition:opacity 1s ease,visibility 1s ease;
+  transition:opacity .25s ease,visibility .25s ease;
 }
 
 .first-content.ready {
@@ -150,38 +135,31 @@ body.locked {
   margin-bottom:12px;
 }
 
+/* Names reserve their space before appearing */
+
 .first-names {
   font-family:'Great Vibes',cursive;
   font-size:clamp(42px,9vw,65px);
   line-height:1.1;
   margin:3px 0;
-
-  /* Names fade in instead of typewriter */
+  min-height:1.1em;
   opacity:0;
-  transform:translateY(12px);
+  visibility:hidden;
+  transform:translateY(10px);
 }
 
-.first-content.ready .first-names {
-  animation:nameFadeIn 1.8s ease forwards;
+.first-content.names-visible .first-names {
+  visibility:visible;
+  animation:nameFadeIn 1.5s ease forwards;
 }
 
-.first-content.ready .first-names:nth-of-type(3) {
-  animation-delay:.5s;
-}
-
-.first-content.ready .first-names:nth-of-type(5) {
-  animation-delay:1s;
+.first-content.names-visible .name-two {
+  animation-delay:.55s;
 }
 
 @keyframes nameFadeIn {
-  from {
-    opacity:0;
-    transform:translateY(12px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
 .first-amp {
@@ -189,6 +167,7 @@ body.locked {
   font-size:35px;
   line-height:1;
   margin:0;
+  min-height:1em;
 }
 
 .first-message {
@@ -249,11 +228,7 @@ body.locked {
   object-fit:contain;
 }
 
-.union .seam {
-  bottom:28px;
-}
-
-/* CONTENT */
+.union .seam { bottom:28px; }
 
 .content {
   position:relative;
@@ -303,13 +278,29 @@ body.locked {
   transform:translateY(0);
 }
 
-/* TYPEWRITER */
+/* TYPEWRITER WITH RESERVED SPACE */
 
 .typewriter {
   display:block;
+  position:relative;
   line-height:1.55;
   white-space:pre-wrap;
   min-height:1em;
+}
+
+.typewriter-full {
+  display:block;
+  visibility:hidden;
+  white-space:pre-wrap;
+}
+
+.typewriter-live {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  display:block;
+  white-space:pre-wrap;
 }
 
 /* FLOWERS */
@@ -328,8 +319,6 @@ body.locked {
   50% { transform:translateY(-12px) rotate(2deg); }
 }
 
-/* CHARACTERS */
-
 .character {
   position:absolute;
   z-index:4;
@@ -340,10 +329,7 @@ body.locked {
 
 /* BLESSED UNION */
 
-.union {
-  padding-top:90px;
-  padding-bottom:90px;
-}
+.union { padding-top:90px; padding-bottom:90px; }
 
 .union-title {
   font-size:clamp(48px,11vw,72px);
@@ -390,7 +376,7 @@ body.locked {
   text-transform:uppercase;
 }
 
-/* EVENT DETAILS */
+/* EVENTS */
 
 .event-title {
   font-size:clamp(48px,11vw,72px);
@@ -426,9 +412,7 @@ body.locked {
 
 /* MEHFIL */
 
-.mehfil {
-  padding-bottom:175px;
-}
+.mehfil { padding-bottom:175px; }
 
 .mehfil .mb {
   right:8px;
@@ -511,22 +495,15 @@ body.locked {
   z-index:8;
 }
 
-.nikkah .event-title {
-  margin-bottom:8px;
-}
+.nikkah .event-title { margin-bottom:8px; }
 
 .qabool {
   font-size:clamp(37px,8vw,52px);
   margin:8px 0;
 }
 
-.nikkah .event-date {
-  margin:7px 0;
-}
-
-.nikkah .event-info {
-  line-height:1.4;
-}
+.nikkah .event-date { margin:7px 0; }
+.nikkah .event-info { line-height:1.4; }
 
 .nikkah .map-button {
   margin-top:18px;
@@ -551,9 +528,7 @@ body.locked {
   padding-bottom:90px;
 }
 
-.gifts .content {
-  padding-top:35px;
-}
+.gifts .content { padding-top:35px; }
 
 .gifts-title {
   font-size:clamp(50px,11vw,75px);
@@ -565,15 +540,19 @@ body.locked {
   line-height:1.6;
 }
 
-.family {
-  font-size:22px;
-  margin-top:20px;
-}
+.family { font-size:22px; margin-top:20px; }
 
 .final-family {
   font-family:'Great Vibes',cursive;
   font-size:clamp(38px,8vw,52px);
   margin-top:10px;
+}
+
+.divider {
+  width:35%;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
 }
 
 /* SNOW */
@@ -601,7 +580,7 @@ body.locked {
   to { transform:translate(30px,110svh); }
 }
 
-/* RED PETALS */
+/* PETALS */
 
 .petals {
   position:absolute;
@@ -633,7 +612,7 @@ body.locked {
   height:100svh;
   min-height:520px;
   width:100%;
-  overflow:hidden;
+  overflow:visible;
   padding:0;
   display:block;
   background:#59001b url("rsatin.JPG") center/cover no-repeat;
@@ -646,7 +625,6 @@ body.locked {
   height:100%;
   overflow:hidden;
   touch-action:pan-y;
-  overscroll-behavior:contain;
 }
 
 .roller-top {
@@ -784,8 +762,6 @@ body.locked {
   font-size:clamp(12px,3.2vw,15px);
 }
 
-/* Smaller roller names */
-
 .roller-section .name {
   font-family:"Great Vibes",cursive;
   font-size:clamp(24px,5.8vw,33px);
@@ -845,11 +821,9 @@ body.locked {
   transition:opacity .3s;
 }
 
-.roller-hint.hide {
-  opacity:0;
-}
+.roller-hint.hide { opacity:0; }
 
-/* Roller bottom and next-section top overlays */
+/* SATIN SEAMS */
 
 .roller-seam-bottom {
   position:absolute;
@@ -876,11 +850,7 @@ body.locked {
 /* MOBILE */
 
 @media(max-width:600px) {
-
-  .section {
-    padding-left:15px;
-    padding-right:15px;
-  }
+  .section { padding-left:15px; padding-right:15px; }
 
   .door {
     width:50vw;
@@ -908,13 +878,8 @@ body.locked {
     margin-bottom:9px;
   }
 
-  .first-names {
-    font-size:clamp(40px,10vw,55px);
-  }
-
-  .first-amp {
-    font-size:30px;
-  }
+  .first-names { font-size:clamp(40px,10vw,55px); }
+  .first-amp { font-size:30px; }
 
   .first-message {
     font-size:clamp(14px,3.7vw,17px);
@@ -922,31 +887,15 @@ body.locked {
     margin-top:9px;
   }
 
-  .first-seam {
-    left:-8%;
-    width:116%;
-  }
+  .first-seam { left:-8%; width:116%; }
 
-  .roller-section {
-    min-height:520px;
-  }
+  .roller-section { min-height:520px; }
 
-  .roller-section .name {
-    font-size:clamp(24px,6.5vw,32px);
-  }
+  .roller-section .name { font-size:clamp(24px,6.5vw,32px); }
+  .roller-section .arabic { font-size:clamp(16px,4.5vw,21px); }
+  .roller-section .closing { font-size:clamp(9px,2.5vw,11.5px); }
 
-  .roller-section .arabic {
-    font-size:clamp(16px,4.5vw,21px);
-  }
-
-  .roller-section .closing {
-    font-size:clamp(9px,2.5vw,11.5px);
-  }
-
-  .seam {
-    left:-8%;
-    width:116%;
-  }
+  .seam { left:-8%; width:116%; }
 
   .roller-seam-bottom,
   .roller-next-seam {
@@ -960,9 +909,7 @@ body.locked {
     width:245px;
   }
 
-  .union .seam {
-    bottom:28px;
-  }
+  .union .seam { bottom:28px; }
 
   .mehfil .mb {
     width:160px;
@@ -981,9 +928,7 @@ body.locked {
     min-height:590px;
   }
 
-  .haldi .content {
-    transform:translateY(-22px);
-  }
+  .haldi .content { transform:translateY(-22px); }
 
   .haldi .hb {
     width:210px;
@@ -1023,17 +968,9 @@ body.locked {
     padding-bottom:45px;
   }
 
-  .nikkah .event-title {
-    margin-bottom:8px;
-  }
-
-  .nikkah .event-date {
-    margin:8px 0;
-  }
-
-  .nikkah .map-button {
-    margin-top:18px;
-  }
+  .nikkah .event-title { margin-bottom:8px; }
+  .nikkah .event-date { margin:8px 0; }
+  .nikkah .map-button { margin-top:18px; }
 
   .nikkah .nc {
     width:195px;
@@ -1050,17 +987,9 @@ body.locked {
     gap:1px;
   }
 
-  .roller-section .name {
-    font-size:24px;
-  }
-
-  .bride-parents {
-    font-size:9px;
-  }
-
-  .groom-parents {
-    font-size:8.5px;
-  }
+  .roller-section .name { font-size:24px; }
+  .bride-parents { font-size:9px; }
+  .groom-parents { font-size:8.5px; }
 
   .roller-section .closing {
     font-size:9px;
@@ -1102,11 +1031,11 @@ body.locked {
         With the blessings of the 14 Masoomeen
       </p>
 
-      <h1 class="first-names">Muqadasa</h1>
+      <h1 class="first-names name-one">Muqadasa</h1>
 
       <p class="first-amp typewriter">&</p>
 
-      <h1 class="first-names">Ishan</h1>
+      <h1 class="first-names name-two">Ishan</h1>
 
       <p class="first-message typewriter">
         Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
@@ -1117,7 +1046,6 @@ body.locked {
     </div>
 
     <img class="first-seam" src="rlong.WEBP" alt="">
-
   </section>
 
   <!-- ROLLER INVITATION -->
@@ -1129,7 +1057,6 @@ body.locked {
       <canvas id="top" class="roller-top"></canvas>
 
       <div class="paper-window" id="paperWindow">
-
         <canvas id="paper" class="paper"></canvas>
 
         <div class="invitation-content" id="invitationContent">
@@ -1137,25 +1064,15 @@ body.locked {
           <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
 
           <div class="writing arabic" data-from="0.10" data-to="0.17">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
-
           <div class="writing translation" data-from="0.18" data-to="0.23">And We created you in pairs.</div>
-
           <div class="writing blessing" data-from="0.24" data-to="0.29">With the blessings of Masoomeen</div>
-
           <div class="writing invite" data-from="0.30" data-to="0.37">We graciously invite you to grace the Nikah ceremony</div>
-
           <div class="writing uniting" data-from="0.38" data-to="0.42">uniting</div>
-
           <div class="writing name" data-from="0.43" data-to="0.50">Mukadasa Daudani</div>
-
           <div class="writing bride-parents" data-from="0.51" data-to="0.56">(D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)</div>
-
           <div class="writing ampersand" data-from="0.57" data-to="0.61">&amp;</div>
-
           <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
-
           <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
-
           <div class="closing-divider"></div>
 
           <div class="writing closing"
@@ -1167,25 +1084,18 @@ body.locked {
       </div>
 
       <canvas id="bottom" class="roller-bottom"></canvas>
-
       <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
 
     </div>
 
-    <!-- Roller ke bottom par satin seam -->
-
     <img class="roller-seam-bottom" src="rlong.WEBP" alt="">
-
   </section>
 
   <!-- BLESSED UNION -->
 
   <section class="section white-satin union" id="union">
 
-    <!-- Roller ke baad next section ke top par matching seam -->
-
     <img class="roller-next-seam" src="rlong.WEBP" alt="">
-
     <img class="flower" src="flower.PNG" alt="">
 
     <div class="content">
@@ -1212,36 +1122,14 @@ body.locked {
   <section class="section red-satin celebration">
 
     <div class="content">
-      <h2 class="script white celebration-title fade">
-        The Celebration Begins
-      </h2>
-
-      <p class="small-text white fade">
-        Counting down to the beautiful day
-      </p>
+      <h2 class="script white celebration-title fade">The Celebration Begins</h2>
+      <p class="small-text white fade">Counting down to the beautiful day</p>
 
       <div class="countdown fade" id="countdown">
-
-        <div class="time-box">
-          <strong id="days">00</strong>
-          <span>Days</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="hours">00</strong>
-          <span>Hours</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="minutes">00</strong>
-          <span>Minutes</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="seconds">00</strong>
-          <span>Seconds</span>
-        </div>
-
+        <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
       </div>
 
       <p class="small-text white fade">17 December 2026</p>
@@ -1259,13 +1147,9 @@ body.locked {
 
     <div class="content">
       <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
-
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
       <p class="event-info typewriter">At 6:30 PM</p>
-
-      <p class="event-info typewriter">
-        Location: Khoja Masjid Pkhatrivad Palitana
-      </p>
+      <p class="event-info typewriter">Location: Khoja Masjid Pkhatrivad Palitana</p>
 
       <a class="map-button" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
@@ -1281,21 +1165,15 @@ body.locked {
   <section class="section red-satin haldi">
 
     <img class="flower" src="flower.PNG" alt="">
-
     <img class="character hb" src="hb.PNG" alt="">
     <img class="character board" src="board.PNG" alt="">
 
     <div class="content">
       <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
-
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
       <p class="event-info typewriter">At 11:00 PM</p>
-
-      <p class="event-info typewriter">
-        Location: Parimal Society (at Mirha's place)
-      </p>
+      <p class="event-info typewriter">Location: Parimal Society (at Mirha's place)</p>
     </div>
-
   </section>
 
   <!-- NIKKAH -->
@@ -1312,10 +1190,7 @@ body.locked {
 
       <p class="event-date typewriter">Inshallah 17 December 2026</p>
       <p class="event-info typewriter">At 8:00 PM</p>
-
-      <p class="event-info typewriter">
-        Location: Top 3 Resort Bhavnagar
-      </p>
+      <p class="event-info typewriter">Location: Top 3 Resort Bhavnagar</p>
 
       <a class="map-button" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
@@ -1333,9 +1208,7 @@ body.locked {
     <div class="content">
       <h2 class="script white gifts-title fade">Gifts</h2>
 
-      <p class="gift-message typewriter">
-        No gift is better than your blessings.
-      </p>
+      <p class="gift-message typewriter">No gift is better than your blessings.</p>
 
       <p class="gift-message typewriter" style="margin-top:12px">
         Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.
@@ -1356,14 +1229,12 @@ body.locked {
       <div class="divider"></div>
 
       <p class="small-text gold typewriter">
-        Special invites: Mirha Fatema & Kiyan Ali
+        Special invites: Mirha Fatema &amp; Kiyan Ali
       </p>
 
       <p class="family white typewriter">With love and duas</p>
-
       <p class="final-family gold fade">The Daudani Family</p>
     </div>
-
   </section>
 
 </main>
@@ -1402,6 +1273,7 @@ doorScreen.addEventListener("click", () => {
     const firstContent = firstSection.querySelector(".first-content");
     firstContent.classList.add("ready");
 
+    /* Typing begins immediately as first.PNG is revealed */
     startTyping(firstSection);
 
   }, 3000);
@@ -1430,38 +1302,86 @@ document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
 });
 
 
-/* TYPEWRITER */
+/* TYPEWRITER - FIXED SPACE */
 
-function startTyping(section) {
-  const lines = section.querySelectorAll(".typewriter");
+function typeLine(line) {
+  return new Promise(resolve => {
 
-  lines.forEach((line,index) => {
-    if (line.dataset.typed === "true") return;
+    if (line.dataset.typed === "true") {
+      resolve();
+      return;
+    }
 
     line.dataset.typed = "true";
 
-    const original = line.textContent.trim();
+    const original = line.textContent;
+
     line.textContent = "";
 
-    setTimeout(() => {
-      let i = 0;
+    const full = document.createElement("span");
+    full.className = "typewriter-full";
+    full.textContent = original;
 
-      function type() {
-        if (i >= original.length) return;
+    const live = document.createElement("span");
+    live.className = "typewriter-live";
 
-        line.textContent += original.charAt(i);
-        i++;
+    line.appendChild(full);
+    line.appendChild(live);
 
-        setTimeout(type, 35);
+    const characters = Array.from(original);
+    let i = 0;
+
+    function type() {
+      if (i >= characters.length) {
+        resolve();
+        return;
       }
 
-      type();
-    }, index * 900);
+      live.textContent += characters[i];
+      i++;
+
+      setTimeout(type, 35);
+    }
+
+    type();
   });
 }
 
 
-/* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH AND ROLLER */
+async function startTyping(section) {
+
+  const lines = Array.from(section.querySelectorAll(".typewriter"));
+
+  if (section.classList.contains("first-screen")) {
+
+    /* First two lines start immediately, one after another */
+    for (let i = 0; i < Math.min(2, lines.length); i++) {
+      await typeLine(lines[i]);
+    }
+
+    /* Fade in names only after blessing has finished */
+    const firstContent = section.querySelector(".first-content");
+    firstContent.classList.add("names-visible");
+
+    /* Wait for both names to finish fading in */
+    await new Promise(resolve => setTimeout(resolve, 2100));
+
+    /* Then type ampersand and message */
+    for (let i = 2; i < lines.length; i++) {
+      await typeLine(lines[i]);
+    }
+
+    return;
+  }
+
+  /* Other sections type when revealed */
+  for (const line of lines) {
+    await typeLine(line);
+  }
+}
+
+
+/* SNOW */
 
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
   const layer = document.createElement("div");
@@ -1482,7 +1402,7 @@ document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(
 });
 
 
-/* RED PETALS ONLY IN NIKKAH */
+/* RED PETALS */
 
 const petals = document.getElementById("petals");
 
@@ -1516,17 +1436,10 @@ function updateCountdown() {
   const m = Math.floor((diff/(1000*60))%60);
   const s = Math.floor((diff/1000)%60);
 
-  document.getElementById("days").textContent =
-    String(d).padStart(2,"0");
-
-  document.getElementById("hours").textContent =
-    String(h).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-    String(m).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-    String(s).padStart(2,"0");
+  document.getElementById("days").textContent = String(d).padStart(2,"0");
+  document.getElementById("hours").textContent = String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(s).padStart(2,"0");
 }
 
 updateCountdown();
@@ -1547,7 +1460,6 @@ const bottomCanvas = roller$("bottom");
 const paperWindow = roller$("paperWindow");
 const logoMark = roller$("logoMark");
 const rollerHint = roller$("rollerHint");
-const invitationContent = roller$("invitationContent");
 
 const fullImage = new Image();
 fullImage.src = "full.PNG";
@@ -1649,7 +1561,8 @@ function resizeRoller() {
   bottomHeight = bottomCanvas.height*(W*.96/bottomCanvas.width);
   paperHeight = paperCanvas.height*(W*.92/paperCanvas.width);
 
-  invitationContent.style.height = paperHeight+"px";
+  document.getElementById("invitationContent").style.height =
+    paperHeight+"px";
 
   updateRoller();
 }
@@ -1696,52 +1609,45 @@ function moveRoller(amount) {
 }
 
 
-/* CHECK IF ROLLER IS VISIBLE */
+/* CHECK ROLLER POSITION */
 
 function sectionIsActive(section) {
   const rect = section.getBoundingClientRect();
 
-  return rect.top < window.innerHeight &&
-         rect.bottom > 0;
+  return rect.top <= 1 &&
+         rect.bottom >= window.innerHeight - 1;
 }
 
 
-/* WHEEL SCROLL
-   Roller opens while scrolling down.
-   Once fully open, normal page scrolling continues.
-   Scrolling up closes the roller when it is still open.
-*/
+/* WHEEL SCROLL */
 
 window.addEventListener("wheel", e => {
 
   if (!rollerReady || !sectionIsActive(rollerSection)) return;
 
   const direction = Math.sign(e.deltaY);
-
   if (!direction) return;
 
   if (direction > 0 && progress < 1) {
     e.preventDefault();
-    moveRoller(e.deltaY / 850);
+    moveRoller(e.deltaY/850);
   }
 
   else if (direction < 0 && progress > 0) {
     e.preventDefault();
-    moveRoller(e.deltaY / 850);
+    moveRoller(e.deltaY/850);
   }
 
 }, { passive:false });
 
 
-/* TOUCH SCROLL FOR MOBILE */
+/* TOUCH SCROLL */
 
 let rollerTouchLastY = 0;
 
 rollerStage.addEventListener("touchstart", e => {
   if (!rollerReady) return;
-
   rollerTouchLastY = e.touches[0].clientY;
-
 }, { passive:true });
 
 
@@ -1750,18 +1656,15 @@ rollerStage.addEventListener("touchmove", e => {
   if (!rollerReady || !sectionIsActive(rollerSection)) return;
 
   const currentY = e.touches[0].clientY;
-  const movement = rollerTouchLastY - currentY;
+  const movement = rollerTouchLastY-currentY;
 
   const canOpen = movement > 0 && progress < 1;
   const canClose = movement < 0 && progress > 0;
 
   if (canOpen || canClose) {
     e.preventDefault();
-    moveRoller(movement / 650);
+    moveRoller(movement/650);
   }
-
-  /* At fully open, do not prevent default:
-     the page can scroll down normally. */
 
   rollerTouchLastY = currentY;
 
