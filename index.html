@@ -1,1068 +1,342 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#59001b">
-<title>Mukadasa & Ishan | Wedding Invitation</title>
+<title>Muqadasa & Ishan | Wedding Invitation</title>
 
 <link rel="preload" as="image" href="first.PNG">
+<link rel="preload" as="image" href="full.PNG">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --red:#68001f;
-  --gold:#d6b16c;
-}
-
+:root { --red:#68001f; --gold:#d6b16c; }
 * { margin:0; padding:0; box-sizing:border-box; }
-
-html {
-  background:#fffaf2;
-  scroll-behavior:smooth;
-  -webkit-text-size-adjust:100%;
-}
-
+html { background:#fffaf2; scroll-behavior:auto; -webkit-text-size-adjust:100%; }
 body {
-  width:100%;
-  min-height:100%;
-  overflow-x:hidden;
-  overflow-y:auto;
-  font-family:'Cormorant Garamond',serif;
-  -webkit-overflow-scrolling:touch;
+  width:100%; min-height:100%; overflow-x:hidden; overflow-y:auto;
+  font-family:'Cormorant Garamond',serif; -webkit-overflow-scrolling:touch;
 }
-
-body.locked {
-  overflow:hidden;
-  height:100%;
-  touch-action:none;
-}
-
-#site {
-  display:block;
-  width:100%;
-  position:relative;
-  background:#fffaf2;
-}
+body.locked { overflow:hidden; height:100%; touch-action:none; }
+#site { display:block; width:100%; position:relative; background:#fffaf2; }
 
 /* DOUBLE DOORS */
-
 #doorScreen {
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  display:flex;
-  width:100%;
-  height:100vh;
-  height:100svh;
-  overflow:hidden;
-  background:transparent;
-  perspective:1800px;
-  cursor:pointer;
+  position:fixed; inset:0; z-index:2000; display:flex; width:100%;
+  height:100vh; height:100svh; overflow:hidden; background:transparent;
+  perspective:1800px; cursor:pointer;
 }
-
 .door {
-  position:absolute;
-  top:0;
-  width:50vw;
-  height:100%;
-  object-fit:fill;
-  object-position:center;
-  background:#160008;
+  position:absolute; top:0; width:50vw; height:100%; object-fit:fill;
+  object-position:center; background:#160008;
   transition:transform 3s cubic-bezier(.72,0,.18,1);
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-  will-change:transform;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden; will-change:transform;
 }
-
 #leftDoor { left:0; transform-origin:left center; }
 #rightDoor { right:0; transform-origin:right center; }
-
 #doorScreen.open #leftDoor { transform:rotateY(-110deg); }
 #doorScreen.open #rightDoor { transform:rotateY(110deg); }
+#doorScreen.closed { display:none; pointer-events:none; }
 
-#doorScreen.closed {
-  display:none;
-  pointer-events:none;
-}
-
-/* FIRST SCREEN */
-
+/* FIRST SCREEN — FIXED CENTER, NO JUMP WHILE TYPING */
 .first-screen {
-  position:relative;
-  isolation:isolate;
-  z-index:2;
-  width:100%;
-  min-height:100vh;
-  min-height:100svh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:visible;
+  position:relative; isolation:isolate; z-index:2; width:100%;
+  min-height:100vh; min-height:100svh; overflow:visible;
   background:#fffaf2 url("first.PNG") center center/cover no-repeat;
 }
-
 .first-content {
-  position:relative;
-  z-index:5;
-  width:min(78%,560px);
-  padding:20px 10px 85px;
-  margin:auto;
-  text-align:center;
-  color:var(--red);
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .25s ease,visibility .25s ease;
+  position:absolute; z-index:5; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:min(78%,560px); padding:12px 10px 55px;
+  text-align:center; color:var(--red);
+  opacity:0; visibility:hidden;
+  transition:opacity .2s ease,visibility .2s ease;
 }
-
-.first-content.ready {
-  opacity:1;
-  visibility:visible;
-}
-
+.first-content.ready { opacity:1; visibility:visible; }
 .first-bismillah {
-  font-family:serif;
-  font-size:clamp(25px,6vw,40px);
-  direction:rtl;
-  line-height:1.8;
-  margin-bottom:8px;
+  font-family:serif; font-size:clamp(25px,6vw,40px);
+  direction:rtl; line-height:1.8; margin-bottom:8px;
 }
-
 .first-blessing {
-  font-size:clamp(15px,3.8vw,20px);
-  line-height:1.45;
-  margin-bottom:12px;
+  font-size:clamp(15px,3.8vw,20px); line-height:1.45; margin-bottom:12px;
 }
-
-/* Names reserve their space before appearing */
-
 .first-names {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(42px,9vw,65px);
-  line-height:1.1;
-  margin:3px 0;
-  min-height:1.1em;
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(10px);
+  font-family:'Great Vibes',cursive; font-size:clamp(42px,9vw,65px);
+  line-height:1.1; margin:3px 0; min-height:1.1em;
+  opacity:0; visibility:hidden; transform:translateY(8px);
 }
-
 .first-content.names-visible .first-names {
-  visibility:visible;
-  animation:nameFadeIn 1.5s ease forwards;
+  visibility:visible; animation:nameFadeIn 1.1s ease forwards;
 }
-
-.first-content.names-visible .name-two {
-  animation-delay:.55s;
-}
-
+.first-content.names-visible .name-two { animation-delay:.35s; }
 @keyframes nameFadeIn {
-  from { opacity:0; transform:translateY(10px); }
+  from { opacity:0; transform:translateY(8px); }
   to { opacity:1; transform:translateY(0); }
 }
-
 .first-amp {
-  font-family:'Great Vibes',cursive;
-  font-size:35px;
-  line-height:1;
-  margin:0;
-  min-height:1em;
+  font-family:'Great Vibes',cursive; font-size:35px; line-height:1;
+  margin:0; min-height:1em;
 }
-
 .first-message {
-  font-size:clamp(15px,3.7vw,19px);
-  line-height:1.45;
-  margin:12px auto 0;
-  max-width:480px;
-  white-space:pre-wrap;
+  font-size:clamp(15px,3.7vw,19px); line-height:1.45;
+  margin:12px auto 0; max-width:480px; white-space:pre-wrap;
 }
-
 .first-seam {
-  position:absolute;
-  left:-5%;
-  bottom:0;
-  width:110%;
-  height:auto;
-  max-width:none;
-  z-index:100;
-  transform:translateY(50%);
-  pointer-events:none;
+  position:absolute; left:-5%; bottom:0; width:110%; height:auto;
+  max-width:none; z-index:100; transform:translateY(50%); pointer-events:none;
 }
 
-/* SECTIONS */
-
+/* COMMON SECTIONS */
 .section {
-  position:relative;
-  width:100%;
-  min-height:0;
-  padding:85px 20px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:visible;
+  position:relative; width:100%; min-height:0; padding:85px 20px;
+  display:flex; justify-content:center; align-items:center; overflow:visible;
 }
-
-.red-satin {
-  color:#fffaf3;
-  background:#59001b url("rsatin.JPG") center/cover no-repeat;
-}
-
-.white-satin {
-  color:var(--red);
-  background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
-}
-
-/* SEAMS */
-
+.red-satin { color:#fffaf3; background:#59001b url("rsatin.JPG") center/cover no-repeat; }
+.white-satin { color:var(--red); background:#fffaf2 url("wsatin.JPG") center/cover no-repeat; }
 .seam {
-  position:absolute;
-  z-index:100;
-  left:-5%;
-  bottom:0;
-  width:110%;
-  height:auto;
-  max-width:none;
-  transform:translateY(50%);
-  pointer-events:none;
-  object-fit:contain;
+  position:absolute; z-index:100; left:-5%; bottom:0; width:110%;
+  height:auto; max-width:none; transform:translateY(50%);
+  pointer-events:none; object-fit:contain;
 }
-
 .union .seam { bottom:28px; }
+.content { position:relative; z-index:8; width:min(100%,650px); text-align:center; margin:auto; }
+.script { font-family:'Great Vibes',cursive; font-weight:400; line-height:1.2; }
+.heading { font-family:'Playfair Display',serif; font-weight:600; }
+.small-text { font-size:clamp(17px,4vw,21px); line-height:1.5; }
+.white { color:#fffaf3; } .red { color:var(--red); } .gold { color:var(--gold); }
+.arabic { font-family:serif; direction:rtl; line-height:1.9; font-size:clamp(21px,5vw,28px); }
+.fade { opacity:0; transform:translateY(15px); transition:opacity 1s ease,transform 1s ease; }
+.seen .fade { opacity:1; transform:translateY(0); }
 
-.content {
-  position:relative;
-  z-index:8;
-  width:min(100%,650px);
-  text-align:center;
-  margin:auto;
-}
+/* TYPEWRITER — HIDDEN FULL TEXT RESERVES EXACT SPACE */
+.typewriter { display:block; position:relative; line-height:1.55; white-space:pre-wrap; min-height:1em; }
+.typewriter-full { display:block; visibility:hidden; white-space:pre-wrap; }
+.typewriter-live { position:absolute; top:0; left:0; width:100%; display:block; white-space:pre-wrap; }
 
-.script {
-  font-family:'Great Vibes',cursive;
-  font-weight:400;
-  line-height:1.2;
-}
-
-.heading {
-  font-family:'Playfair Display',serif;
-  font-weight:600;
-}
-
-.small-text {
-  font-size:clamp(17px,4vw,21px);
-  line-height:1.5;
-}
-
-.white { color:#fffaf3; }
-.red { color:var(--red); }
-.gold { color:var(--gold); }
-
-.arabic {
-  font-family:serif;
-  direction:rtl;
-  line-height:1.9;
-  font-size:clamp(21px,5vw,28px);
-}
-
-/* REVEAL */
-
-.fade {
-  opacity:0;
-  transform:translateY(15px);
-  transition:opacity 1s ease,transform 1s ease;
-}
-
-.seen .fade {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* TYPEWRITER WITH RESERVED SPACE */
-
-.typewriter {
-  display:block;
-  position:relative;
-  line-height:1.55;
-  white-space:pre-wrap;
-  min-height:1em;
-}
-
-.typewriter-full {
-  display:block;
-  visibility:hidden;
-  white-space:pre-wrap;
-}
-
-.typewriter-live {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  display:block;
-  white-space:pre-wrap;
-}
-
-/* FLOWERS */
-
+/* DECOR */
 .flower {
-  position:absolute;
-  z-index:120;
-  width:clamp(170px,32vw,260px);
-  max-width:none;
-  pointer-events:none;
-  animation:float 4s ease-in-out infinite;
+  position:absolute; z-index:120; width:clamp(170px,32vw,260px);
+  max-width:none; pointer-events:none; animation:float 4s ease-in-out infinite;
 }
-
 @keyframes float {
   0%,100% { transform:translateY(0) rotate(-2deg); }
   50% { transform:translateY(-12px) rotate(2deg); }
 }
-
 .character {
-  position:absolute;
-  z-index:4;
-  max-width:none;
-  pointer-events:none;
+  position:absolute; z-index:4; max-width:none; pointer-events:none;
   animation:float 3.5s ease-in-out infinite;
 }
-
-/* BLESSED UNION */
-
 .union { padding-top:90px; padding-bottom:90px; }
-
-.union-title {
-  font-size:clamp(48px,11vw,72px);
-  margin-bottom:18px;
-}
-
-.union .flower {
-  left:-25px;
-  top:-55px;
-  width:clamp(220px,43vw,330px);
-}
-
-/* CELEBRATION */
-
-.celebration-title {
-  font-size:clamp(48px,11vw,78px);
-  margin-bottom:20px;
-}
-
+.union-title { font-size:clamp(48px,11vw,72px); margin-bottom:18px; }
+.union .flower { left:-25px; top:-55px; width:clamp(220px,43vw,330px); }
+.celebration-title { font-size:clamp(48px,11vw,78px); margin-bottom:20px; }
 .countdown {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  width:min(100%,390px);
-  margin:20px auto;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+  width:min(100%,390px); margin:20px auto;
 }
-
-.time-box {
-  border:1px solid rgba(255,255,255,.65);
-  padding:10px 4px;
-  background:rgba(20,0,8,.15);
-}
-
-.time-box strong {
-  display:block;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(22px,5vw,32px);
-  font-weight:400;
-}
-
-.time-box span {
-  font-size:12px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-/* EVENTS */
-
-.event-title {
-  font-size:clamp(48px,11vw,72px);
-  margin-bottom:17px;
-}
-
-.event-date {
-  font-size:clamp(21px,5vw,26px);
-  margin:10px 0;
-}
-
-.event-info {
-  font-size:clamp(18px,4.5vw,22px);
-  line-height:1.6;
-}
-
+.time-box { border:1px solid rgba(255,255,255,.65); padding:10px 4px; background:rgba(20,0,8,.15); }
+.time-box strong { display:block; font-family:'Playfair Display',serif; font-size:clamp(22px,5vw,32px); font-weight:400; }
+.time-box span { font-size:12px; letter-spacing:1px; text-transform:uppercase; }
+.event-title { font-size:clamp(48px,11vw,72px); margin-bottom:17px; }
+.event-date { font-size:clamp(21px,5vw,26px); margin:10px 0; }
+.event-info { font-size:clamp(18px,4.5vw,22px); line-height:1.6; }
 .map-button {
-  display:inline-block;
-  text-decoration:none;
-  color:white;
-  background:var(--red);
-  border:1px solid var(--gold);
-  border-radius:40px;
-  padding:10px 25px;
-  margin-top:18px;
-  font-size:18px;
+  display:inline-block; text-decoration:none; color:white; background:var(--red);
+  border:1px solid var(--gold); border-radius:40px; padding:10px 25px;
+  margin-top:18px; font-size:18px;
 }
-
-.red-satin .map-button {
-  background:#fffaf3;
-  color:var(--red);
-}
-
-/* MEHFIL */
-
+.red-satin .map-button { background:#fffaf3; color:var(--red); }
 .mehfil { padding-bottom:175px; }
-
 .mehfil .mb {
-  right:8px;
-  bottom:8px;
-  width:clamp(155px,30vw,205px);
+  right:8px; bottom:8px; width:clamp(155px,30vw,205px);
   animation:softFloat 7s ease-in-out infinite;
 }
-
-@keyframes softFloat {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-4px); }
-}
-
-.mehfil .flower {
-  left:-35px;
-  top:-65px;
-  width:clamp(220px,42vw,320px);
-}
-
-/* HALDI */
-
-.haldi {
-  padding-top:100px;
-  padding-bottom:275px;
-  min-height:620px;
-}
-
-.haldi .content {
-  z-index:9;
-  padding:0 12px;
-  transform:translateY(-25px);
-}
-
-.haldi .hb {
-  left:0;
-  bottom:35px;
-  width:clamp(205px,40vw,300px);
-}
-
-.haldi .board {
-  right:0;
-  bottom:5px;
-  width:clamp(190px,37vw,275px);
-  animation:none;
-}
-
-.haldi .flower {
-  left:0;
-  top:-75px;
-  right:auto;
-  width:clamp(240px,45vw,330px);
-}
-
-/* NIKKAH */
-
+@keyframes softFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+.mehfil .flower { left:-35px; top:-65px; width:clamp(220px,42vw,320px); }
+.haldi { padding-top:100px; padding-bottom:275px; min-height:620px; }
+.haldi .content { z-index:9; padding:0 12px; transform:translateY(-25px); }
+.haldi .hb { left:0; bottom:35px; width:clamp(205px,40vw,300px); }
+.haldi .board { right:0; bottom:5px; width:clamp(190px,37vw,275px); animation:none; }
+.haldi .flower { left:0; top:-75px; right:auto; width:clamp(240px,45vw,330px); }
 .nikkah {
-  padding-top:65px;
-  padding-bottom:125px;
-  min-height:0;
-  background-size:115% auto;
-  background-position:center center;
+  padding-top:65px; padding-bottom:125px; min-height:0;
+  background-size:115% auto; background-position:center center;
 }
-
 .nikkah .curtain {
-  position:absolute;
-  top:-115px;
-  left:-5%;
-  width:110%;
-  height:auto;
-  max-height:440px;
-  object-fit:contain;
-  z-index:5;
-  pointer-events:none;
+  position:absolute; top:-115px; left:-5%; width:110%; height:auto;
+  max-height:440px; object-fit:contain; z-index:5; pointer-events:none;
 }
-
-.nikkah .content {
-  margin-top:65px;
-  margin-bottom:20px;
-  padding-bottom:35px;
-  z-index:8;
-}
-
+.nikkah .content { margin-top:65px; margin-bottom:20px; padding-bottom:35px; z-index:8; }
 .nikkah .event-title { margin-bottom:8px; }
-
-.qabool {
-  font-size:clamp(37px,8vw,52px);
-  margin:8px 0;
-}
-
+.qabool { font-size:clamp(37px,8vw,52px); margin:8px 0; }
 .nikkah .event-date { margin:7px 0; }
 .nikkah .event-info { line-height:1.4; }
-
-.nikkah .map-button {
-  margin-top:18px;
-  position:relative;
-  z-index:12;
-}
-
+.nikkah .map-button { margin-top:18px; position:relative; z-index:12; }
 .nikkah .nc {
-  position:absolute;
-  right:0;
-  bottom:0;
-  width:clamp(190px,38vw,280px);
-  z-index:10;
-  pointer-events:none;
-  animation:float 3.5s ease-in-out infinite;
+  position:absolute; right:0; bottom:0; width:clamp(190px,38vw,280px);
+  z-index:10; pointer-events:none; animation:float 3.5s ease-in-out infinite;
 }
-
-/* GIFTS */
-
-.gifts {
-  padding-top:115px;
-  padding-bottom:90px;
-}
-
+.gifts { padding-top:115px; padding-bottom:90px; }
 .gifts .content { padding-top:35px; }
-
-.gifts-title {
-  font-size:clamp(50px,11vw,75px);
-  margin-bottom:15px;
-}
-
-.gift-message {
-  font-size:clamp(18px,4.4vw,22px);
-  line-height:1.6;
-}
-
+.gifts-title { font-size:clamp(50px,11vw,75px); margin-bottom:15px; }
+.gift-message { font-size:clamp(18px,4.4vw,22px); line-height:1.6; }
 .family { font-size:22px; margin-top:20px; }
+.final-family { font-family:'Great Vibes',cursive; font-size:clamp(38px,8vw,52px); margin-top:10px; }
+.divider { width:35%; height:1px; background:var(--gold); margin:22px auto; }
 
-.final-family {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(38px,8vw,52px);
-  margin-top:10px;
-}
-
-.divider {
-  width:35%;
-  height:1px;
-  background:var(--gold);
-  margin:22px auto;
-}
-
-/* SNOW */
-
-.snow-layer {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  z-index:3;
-  pointer-events:none;
-}
-
+/* SNOW + PETALS */
+.snow-layer { position:absolute; inset:0; overflow:hidden; z-index:3; pointer-events:none; }
 .snowflake {
-  position:absolute;
-  top:-10px;
-  width:3px;
-  height:3px;
-  background:white;
-  border-radius:50%;
-  opacity:.7;
-  animation:snowFall linear infinite;
+  position:absolute; top:-10px; width:3px; height:3px; background:white;
+  border-radius:50%; opacity:.7; animation:snowFall linear infinite;
 }
-
-@keyframes snowFall {
-  to { transform:translate(30px,110svh); }
-}
-
-/* PETALS */
-
-.petals {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  z-index:3;
-  pointer-events:none;
-}
-
+@keyframes snowFall { to { transform:translate(30px,110svh); } }
+.petals { position:absolute; inset:0; overflow:hidden; z-index:3; pointer-events:none; }
 .petal {
-  position:absolute;
-  top:-20px;
-  width:7px;
-  height:11px;
-  background:#9d123d;
-  border-radius:90% 10% 90% 10%;
-  opacity:.7;
-  animation:petalFall linear infinite;
+  position:absolute; top:-20px; width:7px; height:11px; background:#9d123d;
+  border-radius:90% 10% 90% 10%; opacity:.7; animation:petalFall linear infinite;
 }
-
-@keyframes petalFall {
-  to { transform:translate(45px,110svh) rotate(650deg); }
-}
+@keyframes petalFall { to { transform:translate(45px,110svh) rotate(650deg); } }
 
 /* ROLLER INVITATION */
-
 .roller-section {
-  position:relative;
-  height:100svh;
-  min-height:520px;
-  width:100%;
-  overflow:visible;
-  padding:0;
-  display:block;
+  position:relative; height:100vh; height:100svh; min-height:520px;
+  width:100%; overflow:visible; padding:0; display:block;
   background:#59001b url("rsatin.JPG") center/cover no-repeat;
-}
-
-.roller-stage {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
   touch-action:pan-y;
 }
-
-.roller-top {
-  position:absolute;
-  left:2%;
-  width:96%;
-  height:auto;
-  z-index:5;
-  display:block;
-}
-
-.paper-window {
-  position:absolute;
-  left:4%;
-  width:92%;
-  overflow:hidden;
-  z-index:2;
-  pointer-events:none;
-}
-
-.paper {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:auto;
-  display:block;
-}
-
-.roller-bottom {
-  position:absolute;
-  left:2%;
-  width:96%;
-  height:auto;
-  z-index:6;
-  display:block;
-}
-
+.roller-stage { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; touch-action:pan-y; }
+.roller-top,.roller-bottom { position:absolute; left:2%; width:96%; height:auto; z-index:5; display:block; }
+.roller-bottom { z-index:6; }
+.paper-window { position:absolute; left:4%; width:92%; overflow:hidden; z-index:2; pointer-events:none; }
+.paper { position:absolute; top:0; left:0; width:100%; height:auto; display:block; }
 .invitation-content {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-evenly;
-  padding:2% 7% 3%;
-  gap:2px;
-  text-align:center;
-  z-index:4;
-  pointer-events:none;
+  position:absolute; top:0; left:0; width:100%; display:flex;
+  flex-direction:column; align-items:center; justify-content:space-evenly;
+  padding:2% 7% 3%; gap:2px; text-align:center; z-index:4; pointer-events:none;
 }
-
 .logo-mark {
-  display:block;
-  flex:0 0 auto;
-  width:17%;
-  max-width:65px;
-  max-height:46px;
-  height:46px;
-  object-fit:contain;
-  object-position:center;
-  opacity:0;
-  visibility:hidden;
-  filter:blur(5px);
+  display:block; flex:0 0 auto; width:17%; max-width:65px; max-height:46px;
+  height:46px; object-fit:contain; object-position:center; opacity:0;
+  visibility:hidden; filter:blur(5px);
   transition:opacity 1.1s ease,filter 1.1s ease,visibility 1.1s ease;
-  margin-top:5px;
-  margin-bottom:3px;
+  margin-top:5px; margin-bottom:3px;
 }
-
-.logo-mark.show {
-  opacity:1;
-  visibility:visible;
-  filter:blur(0);
-}
-
+.logo-mark.show { opacity:1; visibility:visible; filter:blur(0); }
 .writing {
-  position:relative;
-  flex:0 0 auto;
-  width:100%;
-  text-align:center;
-  white-space:normal;
-  overflow-wrap:break-word;
-  line-height:1.2;
-  color:#76534e;
+  position:relative; flex:0 0 auto; width:100%; text-align:center;
+  white-space:normal; overflow-wrap:break-word; line-height:1.2; color:#76534e;
 }
-
-.ghost {
-  display:block;
-  visibility:hidden;
-  width:100%;
-  white-space:pre-line;
-}
-
-.typed {
-  position:absolute;
-  inset:0;
-  width:100%;
-  display:block;
-  text-align:center;
-  white-space:pre-line;
-}
-
+.ghost { display:block; visibility:hidden; width:100%; white-space:pre-line; }
+.typed { position:absolute; inset:0; width:100%; display:block; text-align:center; white-space:pre-line; }
 .roller-section .arabic {
-  font-family:"Amiri",serif;
-  font-size:clamp(16px,4.5vw,21px);
-  line-height:1.35;
-  color:#87263b;
-  direction:rtl;
+  font-family:"Amiri",serif; font-size:clamp(16px,4.5vw,21px);
+  line-height:1.35; color:#87263b; direction:rtl;
 }
-
-.translation {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);
-  font-style:italic;
-  color:#77564e;
-}
-
-.blessing {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-  font-weight:600;
-  color:#9a3044;
-}
-
-.invite {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);
-  line-height:1.3;
-}
-
-.uniting {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-}
-
-.roller-section .name {
-  font-family:"Great Vibes",cursive;
-  font-size:clamp(24px,5.8vw,33px);
-  line-height:1.15;
-  color:#90273d;
-}
-
-.bride-parents {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.55vw,12px);
-  line-height:1.3;
-}
-
-.groom-parents {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(8.5px,2.35vw,11px);
-  line-height:1.3;
-}
-
-.roller-section .ampersand {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(20px,5.5vw,26px);
-  line-height:1;
-  color:#b18a58;
-}
-
-.closing-divider {
-  width:30%;
-  height:1px;
-  min-height:1px;
-  background:#b99a70;
-  flex:0 0 auto;
-  margin:2px auto;
-}
-
+.translation { font-family:"Cormorant Garamond",serif; font-size:clamp(11px,3vw,14px); font-style:italic; color:#77564e; }
+.blessing { font-family:"Cormorant Garamond",serif; font-size:clamp(12px,3.2vw,15px); font-weight:600; color:#9a3044; }
+.invite { font-family:"Cormorant Garamond",serif; font-size:clamp(11px,3vw,14px); line-height:1.3; }
+.uniting { font-family:"Cormorant Garamond",serif; font-size:clamp(12px,3.2vw,15px); }
+.roller-section .name { font-family:"Great Vibes",cursive; font-size:clamp(24px,6vw,34px); line-height:1.15; color:#90273d; }
+.bride-parents { font-family:"Cormorant Garamond",serif; font-size:clamp(9px,2.55vw,12px); line-height:1.3; }
+.groom-parents { font-family:"Cormorant Garamond",serif; font-size:clamp(8.5px,2.35vw,11px); line-height:1.3; }
+.roller-section .ampersand { font-family:"Cormorant Garamond",serif; font-size:clamp(20px,5.5vw,26px); line-height:1; color:#b18a58; }
+.closing-divider { width:30%; height:1px; min-height:1px; background:#b99a70; flex:0 0 auto; margin:2px auto; }
 .roller-section .closing {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.5vw,11.5px);
-  line-height:1.25;
-  font-style:italic;
-  max-width:95%;
-  white-space:pre-line;
+  font-family:"Cormorant Garamond",serif; font-size:clamp(9px,2.5vw,11.5px);
+  line-height:1.25; font-style:italic; max-width:95%; white-space:pre-line;
 }
-
 .roller-hint {
-  position:absolute;
-  left:0;
-  right:0;
-  top:75%;
-  text-align:center;
-  color:#791e32;
-  font-family:Georgia,serif;
-  font-size:13px;
-  letter-spacing:4px;
-  z-index:10;
-  pointer-events:none;
-  transition:opacity .3s;
+  position:absolute; left:0; right:0; top:75%; text-align:center; color:#791e32;
+  font-family:Georgia,serif; font-size:13px; letter-spacing:4px; z-index:10;
+  pointer-events:none; transition:opacity .3s;
 }
-
 .roller-hint.hide { opacity:0; }
-
-/* SATIN SEAMS */
-
-.roller-seam-bottom {
-  position:absolute;
-  left:-5%;
-  bottom:0;
-  width:110%;
-  height:auto;
-  z-index:20;
-  transform:translateY(50%);
-  pointer-events:none;
+.roller-seam-bottom,.roller-next-seam {
+  position:absolute; left:-5%; width:110%; height:auto; pointer-events:none;
 }
-
-.roller-next-seam {
-  position:absolute;
-  left:-5%;
-  top:0;
-  width:110%;
-  height:auto;
-  z-index:101;
-  transform:translateY(-50%);
-  pointer-events:none;
-}
+.roller-seam-bottom { bottom:0; z-index:20; transform:translateY(50%); }
+.roller-next-seam { top:0; z-index:101; transform:translateY(-50%); }
 
 /* MOBILE */
-
 @media(max-width:600px) {
   .section { padding-left:15px; padding-right:15px; }
-
-  .door {
-    width:50vw;
-    height:100%;
-    object-fit:fill;
-  }
-
-  .first-screen {
-    background-position:center center;
-    background-size:cover;
-  }
-
-  .first-content {
-    width:84%;
-    padding:20px 8px 75px;
-  }
-
-  .first-bismillah {
-    font-size:clamp(23px,6vw,32px);
-    margin-bottom:6px;
-  }
-
-  .first-blessing {
-    font-size:clamp(14px,3.8vw,17px);
-    margin-bottom:9px;
-  }
-
+  .door { width:50vw; height:100%; object-fit:fill; }
+  .first-screen { background-position:center center; background-size:cover; }
+  .first-content { width:84%; padding:10px 8px 48px; }
+  .first-bismillah { font-size:clamp(23px,6vw,32px); margin-bottom:6px; }
+  .first-blessing { font-size:clamp(14px,3.8vw,17px); margin-bottom:9px; }
   .first-names { font-size:clamp(40px,10vw,55px); }
   .first-amp { font-size:30px; }
-
-  .first-message {
-    font-size:clamp(14px,3.7vw,17px);
-    line-height:1.4;
-    margin-top:9px;
-  }
-
+  .first-message { font-size:clamp(14px,3.7vw,17px); line-height:1.4; margin-top:9px; }
   .first-seam { left:-8%; width:116%; }
-
   .roller-section { min-height:520px; }
-
-  .roller-section .name { font-size:clamp(24px,6.5vw,32px); }
+  .roller-section .name { font-size:clamp(24px,6vw,32px); }
   .roller-section .arabic { font-size:clamp(16px,4.5vw,21px); }
   .roller-section .closing { font-size:clamp(9px,2.5vw,11.5px); }
-
   .seam { left:-8%; width:116%; }
-
-  .roller-seam-bottom,
-  .roller-next-seam {
-    left:-8%;
-    width:116%;
-  }
-
-  .union .flower {
-    left:-15px;
-    top:-45px;
-    width:245px;
-  }
-
+  .roller-seam-bottom,.roller-next-seam { left:-8%; width:116%; }
+  .union .flower { left:-15px; top:-45px; width:245px; }
   .union .seam { bottom:28px; }
-
-  .mehfil .mb {
-    width:160px;
-    right:8px;
-    bottom:8px;
-  }
-
-  .mehfil .flower {
-    left:-25px;
-    top:-55px;
-    width:245px;
-  }
-
-  .haldi {
-    padding-bottom:245px;
-    min-height:590px;
-  }
-
+  .mehfil .mb { width:160px; right:8px; bottom:8px; }
+  .mehfil .flower { left:-25px; top:-55px; width:245px; }
+  .haldi { padding-bottom:245px; min-height:590px; }
   .haldi .content { transform:translateY(-22px); }
-
-  .haldi .hb {
-    width:210px;
-    left:0;
-    bottom:28px;
-  }
-
-  .haldi .board {
-    width:190px;
-    right:0;
-    bottom:3px;
-  }
-
-  .haldi .flower {
-    left:0;
-    top:-65px;
-    width:255px;
-  }
-
-  .nikkah {
-    padding-top:50px;
-    padding-bottom:110px;
-    background-size:125% auto;
-    background-position:center center;
-  }
-
-  .nikkah .curtain {
-    top:-95px;
-    left:-5%;
-    width:110%;
-    max-height:360px;
-  }
-
-  .nikkah .content {
-    margin-top:55px;
-    margin-bottom:35px;
-    padding-bottom:45px;
-  }
-
+  .haldi .hb { width:210px; left:0; bottom:28px; }
+  .haldi .board { width:190px; right:0; bottom:3px; }
+  .haldi .flower { left:0; top:-65px; width:255px; }
+  .nikkah { padding-top:50px; padding-bottom:110px; background-size:125% auto; background-position:center center; }
+  .nikkah .curtain { top:-95px; left:-5%; width:110%; max-height:360px; }
+  .nikkah .content { margin-top:55px; margin-bottom:35px; padding-bottom:45px; }
   .nikkah .event-title { margin-bottom:8px; }
   .nikkah .event-date { margin:8px 0; }
   .nikkah .map-button { margin-top:18px; }
-
-  .nikkah .nc {
-    width:195px;
-    right:0;
-    bottom:0;
-    z-index:10;
-  }
+  .nikkah .nc { width:195px; right:0; bottom:0; z-index:10; }
 }
-
 @media(max-width:380px) {
-  .invitation-content {
-    padding-left:6%;
-    padding-right:6%;
-    gap:1px;
-  }
-
+  .invitation-content { padding-left:6%; padding-right:6%; gap:1px; }
   .roller-section .name { font-size:24px; }
   .bride-parents { font-size:9px; }
   .groom-parents { font-size:8.5px; }
-
-  .roller-section .closing {
-    font-size:9px;
-    line-height:1.2;
-  }
+  .roller-section .closing { font-size:9px; line-height:1.2; }
 }
-
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-  }
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
 </style>
 </head>
 
 <body class="locked">
-
-<!-- DOUBLE DOORS -->
-
 <div id="doorScreen" aria-label="Tap anywhere to open the doors">
   <img id="leftDoor" class="door" src="left.jpg" alt="">
   <img id="rightDoor" class="door" src="right.jpg" alt="">
 </div>
 
 <main id="site">
-
-  <!-- FIRST SCREEN -->
-
   <section class="first-screen">
-
     <div class="first-content">
-
-      <p class="first-bismillah typewriter">
-        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-      </p>
-
-      <p class="first-blessing typewriter">
-        With the blessings of the 14 Masoomeen
-      </p>
-
+      <p class="first-bismillah typewriter">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="first-blessing typewriter">With the blessings of the 14 Masoomeen</p>
       <h1 class="first-names name-one">Muqadasa</h1>
-
-      <p class="first-amp typewriter">&</p>
-
+      <p class="first-amp typewriter">&amp;</p>
       <h1 class="first-names name-two">Ishan</h1>
-
       <p class="first-message typewriter">
-        Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
+Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
 
-        May Allah bless their union with endless mercy, barakah and happiness, and keep their hearts united in His love.
+May Allah bless their union with endless mercy, barakah and happiness, and keep their hearts united in His love.
       </p>
-
     </div>
-
     <img class="first-seam" src="rlong.WEBP" alt="">
   </section>
 
-  <!-- ROLLER INVITATION -->
-
   <section class="section red-satin roller-section" id="rollerSection">
-
     <div class="roller-stage" id="rollerStage">
-
       <canvas id="top" class="roller-top"></canvas>
-
       <div class="paper-window" id="paperWindow">
         <canvas id="paper" class="paper"></canvas>
-
         <div class="invitation-content" id="invitationContent">
-
           <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
-
           <div class="writing arabic" data-from="0.10" data-to="0.17">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
           <div class="writing translation" data-from="0.18" data-to="0.23">And We created you in pairs.</div>
           <div class="writing blessing" data-from="0.24" data-to="0.29">With the blessings of Masoomeen</div>
@@ -1074,100 +348,60 @@ body.locked {
           <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
           <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
           <div class="closing-divider"></div>
-
-          <div class="writing closing"
-               data-from="0.81"
-               data-to="0.89"
+          <div class="writing closing" data-from="0.81" data-to="0.89"
                data-text="As they begin their journey with the blessings of&#10;love, faith, and barakah."></div>
-
         </div>
       </div>
-
       <canvas id="bottom" class="roller-bottom"></canvas>
       <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
-
     </div>
-
     <img class="roller-seam-bottom" src="rlong.WEBP" alt="">
   </section>
 
-  <!-- BLESSED UNION -->
-
   <section class="section white-satin union" id="union">
-
     <img class="roller-next-seam" src="rlong.WEBP" alt="">
     <img class="flower" src="flower.PNG" alt="">
-
     <div class="content">
       <h2 class="script union-title fade">A Blessed Union</h2>
-
-      <p class="arabic typewriter">
-        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
-      </p>
-
-      <p class="small-text typewriter" style="margin-top:15px">
-        And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.
-      </p>
-
-      <p class="small-text typewriter" style="margin-top:10px">
-        [Surah Ar-Rum: 21]
-      </p>
+      <p class="arabic typewriter">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً</p>
+      <p class="small-text typewriter" style="margin-top:15px">And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.</p>
+      <p class="small-text typewriter" style="margin-top:10px">[Surah Ar-Rum: 21]</p>
     </div>
-
     <img class="seam" src="wshort.PNG" alt="">
   </section>
 
-  <!-- CELEBRATION -->
-
   <section class="section red-satin celebration">
-
     <div class="content">
       <h2 class="script white celebration-title fade">The Celebration Begins</h2>
       <p class="small-text white fade">Counting down to the beautiful day</p>
-
       <div class="countdown fade" id="countdown">
         <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
         <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
         <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
         <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
       </div>
-
       <p class="small-text white fade">17 December 2026</p>
     </div>
-
     <img class="seam" src="rlong.WEBP" alt="">
   </section>
 
-  <!-- MEHFIL E ZEHRA -->
-
   <section class="section white-satin mehfil">
-
     <img class="flower" src="flower.PNG" alt="">
     <img class="character mb" src="mb.PNG" alt="Bride">
-
     <div class="content">
       <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
       <p class="event-info typewriter">At 6:30 PM</p>
       <p class="event-info typewriter">Location: Khoja Masjid Pkhatrivad Palitana</p>
-
-      <a class="map-button" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
-        View Location ♡
-      </a>
+      <a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Khoja+Masjid+Pkhatrivad+Palitana">View Location ♡</a>
     </div>
-
     <img class="seam" src="wlong.PNG" alt="">
   </section>
 
-  <!-- HALDI -->
-
   <section class="section red-satin haldi">
-
     <img class="flower" src="flower.PNG" alt="">
     <img class="character hb" src="hb.PNG" alt="">
     <img class="character board" src="board.PNG" alt="">
-
     <div class="content">
       <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
@@ -1176,146 +410,87 @@ body.locked {
     </div>
   </section>
 
-  <!-- NIKKAH -->
-
   <section class="section white-satin nikkah">
-
     <img class="curtain" src="curtain.PNG" alt="">
     <div class="petals" id="petals"></div>
     <img class="character nc" src="nc.PNG" alt="">
-
     <div class="content">
       <h2 class="script red event-title fade">Nikkah Ceremony</h2>
       <h3 class="script red qabool fade">Qabool Hai</h3>
-
       <p class="event-date typewriter">Inshallah 17 December 2026</p>
       <p class="event-info typewriter">At 8:00 PM</p>
       <p class="event-info typewriter">Location: Top 3 Resort Bhavnagar</p>
-
-      <a class="map-button" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
-        View Location ♡
-      </a>
+      <a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Top+3+Resort+Bhavnagar">View Location ♡</a>
     </div>
-
     <img class="seam" src="wlong.PNG" alt="">
   </section>
 
-  <!-- GIFTS -->
-
   <section class="section red-satin gifts">
-
     <div class="content">
       <h2 class="script white gifts-title fade">Gifts</h2>
-
       <p class="gift-message typewriter">No gift is better than your blessings.</p>
-
-      <p class="gift-message typewriter" style="margin-top:12px">
-        Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.
-      </p>
-
-      <p class="arabic typewriter" style="margin-top:20px">
-        بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
-      </p>
-
-      <p class="arabic typewriter">
-        وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-      </p>
-
-      <p class="gift-message typewriter" style="margin-top:15px">
-        We can't wait to celebrate with you!
-      </p>
-
+      <p class="gift-message typewriter" style="margin-top:12px">Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.</p>
+      <p class="arabic typewriter" style="margin-top:20px">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
+      <p class="arabic typewriter">وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="gift-message typewriter" style="margin-top:15px">We can't wait to celebrate with you!</p>
       <div class="divider"></div>
-
-      <p class="small-text gold typewriter">
-        Special invites: Mirha Fatema &amp; Kiyan Ali
-      </p>
-
+      <p class="small-text gold typewriter">Special invites: Mirha Fatema &amp; Kiyan Ali</p>
       <p class="family white typewriter">With love and duas</p>
       <p class="final-family gold fade">The Daudani Family</p>
     </div>
   </section>
-
 </main>
 
 <script>
-
-/* DOORS OPEN */
-
+/* DOORS */
 const doorScreen = document.getElementById("doorScreen");
 const firstSection = document.querySelector(".first-screen");
-
 let doorOpened = false;
 
 doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
-
   doorOpened = true;
   doorScreen.classList.add("open");
 
   setTimeout(() => {
-
     doorScreen.classList.add("closed");
-
     document.body.classList.remove("locked");
     document.body.style.overflowY = "auto";
     document.body.style.overflowX = "hidden";
     document.body.style.height = "auto";
-
     document.documentElement.style.overflowY = "auto";
     document.documentElement.style.height = "auto";
-
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
 
     firstSection.classList.add("seen");
-
     const firstContent = firstSection.querySelector(".first-content");
     firstContent.classList.add("ready");
 
-    /* Typing begins immediately as first.PNG is revealed */
+    /* Begin typing immediately when first.PNG is revealed */
     startTyping(firstSection);
-
-  }, 3000);
+  },3000);
 });
 
-
-/* SCROLL REVEAL */
-
-const observer = new IntersectionObserver((entries) => {
+/* REVEALS */
+const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-
     const section = entry.target;
-
     if (section.classList.contains("seen")) return;
-
     section.classList.add("seen");
     startTyping(section);
   });
-}, {
-  threshold:0.12
-});
+},{threshold:0.12});
 
-document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
-  observer.observe(section);
-});
+document.querySelectorAll(".section:not(.roller-section)").forEach(section => observer.observe(section));
 
-
-/* TYPEWRITER - FIXED SPACE */
-
+/* TYPEWRITER — SPACE IS RESERVED, SO CENTER POSITION DOES NOT SHIFT */
 function typeLine(line) {
   return new Promise(resolve => {
-
-    if (line.dataset.typed === "true") {
-      resolve();
-      return;
-    }
-
+    if (line.dataset.typed === "true") { resolve(); return; }
     line.dataset.typed = "true";
 
     const original = line.textContent;
-
     line.textContent = "";
 
     const full = document.createElement("span");
@@ -1330,352 +505,217 @@ function typeLine(line) {
 
     const characters = Array.from(original);
     let i = 0;
-
     function type() {
-      if (i >= characters.length) {
-        resolve();
-        return;
-      }
-
-      live.textContent += characters[i];
-      i++;
-
-      setTimeout(type, 35);
+      if (i >= characters.length) { resolve(); return; }
+      live.textContent += characters[i++];
+      setTimeout(type,28);
     }
-
     type();
   });
 }
 
-
+const typingSections = new WeakSet();
 async function startTyping(section) {
+  if (typingSections.has(section)) return;
+  typingSections.add(section);
 
   const lines = Array.from(section.querySelectorAll(".typewriter"));
-
   if (section.classList.contains("first-screen")) {
+    /* Bismillah starts instantly, then the blessing */
+    for (let i=0; i<Math.min(2,lines.length); i++) await typeLine(lines[i]);
 
-    /* First two lines start immediately, one after another */
-    for (let i = 0; i < Math.min(2, lines.length); i++) {
-      await typeLine(lines[i]);
-    }
+    /* Names fade in after the blessing; their reserved space prevents layout shift */
+    section.querySelector(".first-content").classList.add("names-visible");
+    await new Promise(resolve => setTimeout(resolve,1550));
 
-    /* Fade in names only after blessing has finished */
-    const firstContent = section.querySelector(".first-content");
-    firstContent.classList.add("names-visible");
-
-    /* Wait for both names to finish fading in */
-    await new Promise(resolve => setTimeout(resolve, 2100));
-
-    /* Then type ampersand and message */
-    for (let i = 2; i < lines.length; i++) {
-      await typeLine(lines[i]);
-    }
-
+    /* Ampersand and paragraph continue typing below the names */
+    for (let i=2; i<lines.length; i++) await typeLine(lines[i]);
     return;
   }
-
-  /* Other sections type when revealed */
-  for (const line of lines) {
-    await typeLine(line);
-  }
+  for (const line of lines) await typeLine(line);
 }
 
-
 /* SNOW */
-
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
   const layer = document.createElement("div");
   layer.className = "snow-layer";
   section.appendChild(layer);
-
-  for (let i=0; i<28; i++) {
+  for (let i=0;i<28;i++) {
     const snow = document.createElement("span");
     snow.className = "snowflake";
-
-    snow.style.left = Math.random()*100 + "%";
-    snow.style.animationDuration = (7+Math.random()*10) + "s";
-    snow.style.animationDelay = (Math.random()*12) + "s";
+    snow.style.left = Math.random()*100+"%";
+    snow.style.animationDuration = (7+Math.random()*10)+"s";
+    snow.style.animationDelay = (Math.random()*12)+"s";
     snow.style.opacity = (.3+Math.random()*.6);
-
     layer.appendChild(snow);
   }
 });
 
-
-/* RED PETALS */
-
+/* PETALS */
 const petals = document.getElementById("petals");
-
-for (let i=0; i<24; i++) {
+for (let i=0;i<24;i++) {
   const petal = document.createElement("span");
   petal.className = "petal";
-
-  petal.style.left = Math.random()*100 + "%";
-  petal.style.animationDuration = (7+Math.random()*8) + "s";
-  petal.style.animationDelay = (Math.random()*10) + "s";
-
+  petal.style.left = Math.random()*100+"%";
+  petal.style.animationDuration = (7+Math.random()*8)+"s";
+  petal.style.animationDelay = (Math.random()*10)+"s";
   petals.appendChild(petal);
 }
 
-
 /* COUNTDOWN */
-
-const targetDate = new Date(2026, 11, 17, 20, 0, 0).getTime();
-
+const targetDate = new Date(2026,11,17,20,0,0).getTime();
 function updateCountdown() {
-  const diff = targetDate - Date.now();
-
-  if (diff <= 0) {
-    document.getElementById("countdown").innerHTML =
-      "The beautiful day is here! ♡";
+  const diff = targetDate-Date.now();
+  if (diff<=0) {
+    document.getElementById("countdown").innerHTML="The beautiful day is here! ♡";
     return;
   }
-
-  const d = Math.floor(diff/(1000*60*60*24));
-  const h = Math.floor((diff/(1000*60*60))%24);
-  const m = Math.floor((diff/(1000*60))%60);
-  const s = Math.floor((diff/1000)%60);
-
-  document.getElementById("days").textContent = String(d).padStart(2,"0");
-  document.getElementById("hours").textContent = String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent = String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/(1000*60))%60);
+  const s=Math.floor((diff/1000)%60);
+  document.getElementById("days").textContent=String(d).padStart(2,"0");
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
 }
-
 updateCountdown();
-setInterval(updateCountdown, 1000);
-
+setInterval(updateCountdown,1000);
 
 /* ROLLER INVITATION */
-
 const roller$ = id => document.getElementById(id);
+const rollerStage=roller$("rollerStage");
+const rollerSection=roller$("rollerSection");
+const topCanvas=roller$("top");
+const paperCanvas=roller$("paper");
+const bottomCanvas=roller$("bottom");
+const paperWindow=roller$("paperWindow");
+const logoMark=roller$("logoMark");
+const rollerHint=roller$("rollerHint");
 
-const rollerStage = roller$("rollerStage");
-const rollerSection = roller$("rollerSection");
+const fullImage=new Image();
+fullImage.src="full.PNG";
+let progress=0;
+let rollerReady=false;
+let topHeight=0,paperHeight=0,bottomHeight=0;
 
-const topCanvas = roller$("top");
-const paperCanvas = roller$("paper");
-const bottomCanvas = roller$("bottom");
-
-const paperWindow = roller$("paperWindow");
-const logoMark = roller$("logoMark");
-const rollerHint = roller$("rollerHint");
-
-const fullImage = new Image();
-fullImage.src = "full.PNG";
-
-let progress = 0;
-let rollerReady = false;
-
-let topHeight = 0;
-let paperHeight = 0;
-let bottomHeight = 0;
-
-const TOP_END = .22;
-const PAPER_START = .22;
-const PAPER_END = .82;
-const BOTTOM_START = .82;
-
+const TOP_END=.22, PAPER_START=.22, PAPER_END=.82, BOTTOM_START=.82;
 
 function cropRoller(canvas,start,end) {
-  const ctx = canvas.getContext("2d");
-
-  const W = fullImage.naturalWidth;
-  const H = fullImage.naturalHeight;
-
-  const y = Math.round(H*start);
-  const h = Math.round(H*end)-y;
-
-  canvas.width = W;
-  canvas.height = h;
-
+  const ctx=canvas.getContext("2d");
+  const W=fullImage.naturalWidth, H=fullImage.naturalHeight;
+  const y=Math.round(H*start), h=Math.round(H*end)-y;
+  canvas.width=W; canvas.height=h;
   ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
 }
 
-
-const writings = [
-  ...document.querySelectorAll("#invitationContent .writing")
-];
-
-const writingData = writings.map(el => {
-  const original = el.dataset.text !== undefined
-    ? el.dataset.text
-    : el.textContent.trim();
-
-  el.innerHTML = "";
-
-  const ghost = document.createElement("span");
-  ghost.className = "ghost";
-  ghost.textContent = original;
-
-  const typed = document.createElement("span");
-  typed.className = "typed";
-
-  el.appendChild(ghost);
-  el.appendChild(typed);
-
-  return {
-    typed,
-    chars:Array.from(original),
-    from:Number(el.dataset.from),
-    to:Number(el.dataset.to)
-  };
+const writings=[...document.querySelectorAll("#invitationContent .writing")];
+const writingData=writings.map(el=>{
+  const original=el.dataset.text!==undefined ? el.dataset.text : el.textContent.trim();
+  el.innerHTML="";
+  const ghost=document.createElement("span");
+  ghost.className="ghost"; ghost.textContent=original;
+  const typed=document.createElement("span");
+  typed.className="typed";
+  el.append(ghost,typed);
+  return {typed,chars:Array.from(original),from:Number(el.dataset.from),to:Number(el.dataset.to)};
 });
 
-
 function updateTyping() {
-  writingData.forEach(item => {
-    const duration = item.to-item.from;
-
-    let amount = (progress-item.from)/duration;
-    amount = Math.max(0,Math.min(1,amount));
-
-    const visibleChars = Math.floor(amount*item.chars.length);
-
-    item.typed.textContent =
-      item.chars.slice(0,visibleChars).join("");
+  writingData.forEach(item=>{
+    let amount=(progress-item.from)/(item.to-item.from);
+    amount=Math.max(0,Math.min(1,amount));
+    item.typed.textContent=item.chars.slice(0,Math.floor(amount*item.chars.length)).join("");
   });
 }
 
-
-fullImage.onload = () => {
+fullImage.onload=()=>{
   cropRoller(topCanvas,0,TOP_END);
   cropRoller(paperCanvas,PAPER_START,PAPER_END);
   cropRoller(bottomCanvas,BOTTOM_START,1);
-
-  rollerReady = true;
+  rollerReady=true;
   resizeRoller();
 };
-
-fullImage.onerror = () => {
-  console.error("full.PNG not found. Check filename and letter case.");
-};
-
+fullImage.onerror=()=>console.error("full.PNG not found. Check filename and letter case.");
 
 function resizeRoller() {
   if (!rollerReady) return;
-
-  const W = rollerStage.clientWidth;
-
-  topHeight = topCanvas.height*(W*.96/topCanvas.width);
-  bottomHeight = bottomCanvas.height*(W*.96/bottomCanvas.width);
-  paperHeight = paperCanvas.height*(W*.92/paperCanvas.width);
-
-  document.getElementById("invitationContent").style.height =
-    paperHeight+"px";
-
+  const W=rollerStage.clientWidth;
+  topHeight=topCanvas.height*(W*.96/topCanvas.width);
+  bottomHeight=bottomCanvas.height*(W*.96/bottomCanvas.width);
+  paperHeight=paperCanvas.height*(W*.92/paperCanvas.width);
+  document.getElementById("invitationContent").style.height=paperHeight+"px";
   updateRoller();
 }
-
 
 function updateRoller() {
   if (!rollerReady) return;
-
-  const H = rollerStage.clientHeight;
-
-  const closedHeight = topHeight+bottomHeight-5;
-  const closedTop = (H-closedHeight)/2;
-
-  const fullHeight = topHeight+paperHeight+bottomHeight-10;
-  const openTop = Math.max(8,(H-fullHeight)/2);
-
-  const currentTop = closedTop+(openTop-closedTop)*progress;
-
-  topCanvas.style.top = currentTop+"px";
-
-  const paperTop = currentTop+topHeight-4;
-
-  paperWindow.style.top = paperTop+"px";
-
-  const visibleHeight = paperHeight*progress;
-
-  paperWindow.style.height = visibleHeight+"px";
-
-  bottomCanvas.style.top = (paperTop+visibleHeight-4)+"px";
-
+  const H=rollerStage.clientHeight;
+  const closedHeight=topHeight+bottomHeight-5;
+  const closedTop=(H-closedHeight)/2;
+  const fullHeight=topHeight+paperHeight+bottomHeight-10;
+  const openTop=Math.max(8,(H-fullHeight)/2);
+  const currentTop=closedTop+(openTop-closedTop)*progress;
+  topCanvas.style.top=currentTop+"px";
+  const paperTop=currentTop+topHeight-4;
+  paperWindow.style.top=paperTop+"px";
+  const visibleHeight=paperHeight*progress;
+  paperWindow.style.height=visibleHeight+"px";
+  bottomCanvas.style.top=(paperTop+visibleHeight-4)+"px";
   if (progress>=.025) logoMark.classList.add("show");
   else logoMark.classList.remove("show");
-
   updateTyping();
-
   if (progress>.015) rollerHint.classList.add("hide");
   else rollerHint.classList.remove("hide");
 }
-
-
 function moveRoller(amount) {
-  progress = Math.max(0,Math.min(1,progress+amount));
+  progress=Math.max(0,Math.min(1,progress+amount));
   updateRoller();
 }
 
-
-/* CHECK ROLLER POSITION */
-
-function sectionIsActive(section) {
-  const rect = section.getBoundingClientRect();
-
-  return rect.top <= 1 &&
-         rect.bottom >= window.innerHeight - 1;
+/* Detect roller when it reaches the viewport; avoid strict 100svh/innerHeight mismatch */
+function rollerIsEngaged() {
+  const rect=rollerSection.getBoundingClientRect();
+  const viewport=window.innerHeight;
+  return rect.top<=Math.max(4,viewport*.08) && rect.bottom>=viewport*.75;
 }
 
-
-/* WHEEL SCROLL */
-
-window.addEventListener("wheel", e => {
-
-  if (!rollerReady || !sectionIsActive(rollerSection)) return;
-
-  const direction = Math.sign(e.deltaY);
-  if (!direction) return;
-
-  if (direction > 0 && progress < 1) {
+/* WHEEL: intercept only while roller still has room to move */
+window.addEventListener("wheel",e=>{
+  if (!rollerReady || !rollerIsEngaged()) return;
+  const delta=e.deltaY;
+  if (!delta) return;
+  const canOpen=delta>0 && progress<1;
+  const canClose=delta<0 && progress>0;
+  if (canOpen || canClose) {
     e.preventDefault();
-    moveRoller(e.deltaY/850);
+    moveRoller(delta/850);
   }
+},{passive:false});
 
-  else if (direction < 0 && progress > 0) {
-    e.preventDefault();
-    moveRoller(e.deltaY/850);
-  }
-
-}, { passive:false });
-
-
-/* TOUCH SCROLL */
-
-let rollerTouchLastY = 0;
-
-rollerStage.addEventListener("touchstart", e => {
+/* TOUCH: allow natural page scrolling at either fully-open/fully-closed edge */
+let rollerTouchLastY=0;
+rollerStage.addEventListener("touchstart",e=>{
   if (!rollerReady) return;
-  rollerTouchLastY = e.touches[0].clientY;
-}, { passive:true });
+  rollerTouchLastY=e.touches[0].clientY;
+},{passive:true});
 
-
-rollerStage.addEventListener("touchmove", e => {
-
-  if (!rollerReady || !sectionIsActive(rollerSection)) return;
-
-  const currentY = e.touches[0].clientY;
-  const movement = rollerTouchLastY-currentY;
-
-  const canOpen = movement > 0 && progress < 1;
-  const canClose = movement < 0 && progress > 0;
-
+rollerStage.addEventListener("touchmove",e=>{
+  if (!rollerReady || !rollerIsEngaged()) return;
+  const currentY=e.touches[0].clientY;
+  const movement=rollerTouchLastY-currentY;
+  const canOpen=movement>0 && progress<1;
+  const canClose=movement<0 && progress>0;
   if (canOpen || canClose) {
     e.preventDefault();
     moveRoller(movement/650);
   }
+  rollerTouchLastY=currentY;
+},{passive:false});
 
-  rollerTouchLastY = currentY;
-
-}, { passive:false });
-
-
-/* RESIZE */
-
-window.addEventListener("resize", resizeRoller);
-
+/* Keep canvas geometry correct after orientation or viewport changes */
+window.addEventListener("resize",resizeRoller);
+window.addEventListener("orientationchange",()=>setTimeout(resizeRoller,150));
 </script>
-
 </body>
 </html>
