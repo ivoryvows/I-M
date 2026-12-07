@@ -3,9 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#59001b">
-
 <title>Mukadasa & Ishan | Wedding Invitation</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,20 +22,28 @@
 }
 
 html {
-  scroll-behavior:smooth;
   background:#fffaf2;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
 }
 
 body {
+  margin:0;
+  width:100%;
+  min-height:100%;
   overflow-x:hidden;
+  overflow-y:auto;
   font-family:'Cormorant Garamond',serif;
+  -webkit-overflow-scrolling:touch;
 }
 
 body.locked {
   overflow:hidden;
+  height:100%;
+  touch-action:none;
 }
 
-/* ================= OPENING ================= */
+/* OPENING */
 
 #opening {
   position:fixed;
@@ -68,19 +75,10 @@ body.locked {
 
 #envelope {
   z-index:1002;
-  opacity:1;
-  transition:opacity 1s ease;
 }
 
 #frontVideo {
   z-index:1001;
-  opacity:1;
-  transition:opacity 1.2s ease;
-}
-
-#envelope.fade-out,
-#frontVideo.fade-out {
-  opacity:0;
 }
 
 #frontTransition {
@@ -101,7 +99,7 @@ body.locked {
   visibility:visible;
 }
 
-/* ================= WEBSITE ================= */
+/* WEBSITE */
 
 #site {
   visibility:hidden;
@@ -114,7 +112,7 @@ body.locked {
   opacity:1;
 }
 
-/* ================= SECTIONS ================= */
+/* SECTIONS */
 
 .section {
   position:relative;
@@ -138,8 +136,6 @@ body.locked {
   background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
 }
 
-/* Section boundary layering */
-
 .section.has-seam {
   z-index:10;
 }
@@ -147,8 +143,6 @@ body.locked {
 .section.no-seam {
   z-index:1;
 }
-
-/* Overlay sits exactly on joining line */
 
 .seam {
   position:absolute;
@@ -163,25 +157,11 @@ body.locked {
   object-fit:contain;
 }
 
-/* PNG transition at video/website join */
-
-#websiteSeam {
-  position:absolute;
-  left:-5%;
-  bottom:0;
-  width:110%;
-  height:auto;
-  max-width:none;
-  z-index:30;
-  transform:translateY(50%);
-  pointer-events:none;
-}
-
-/* ================= CONTENT ================= */
+/* CONTENT */
 
 .content {
   position:relative;
-  z-index:6;
+  z-index:8;
   width:min(100%,650px);
   text-align:center;
   margin:auto;
@@ -222,37 +202,49 @@ body.locked {
   font-size:clamp(21px,5vw,28px);
 }
 
-/* ================= COMPACT FRAME ================= */
+/* INVITATION FRAME */
 
 .invite-frame {
   width:min(100%,570px);
   margin:auto;
-  padding:45px 42px;
-  background:url("frame.PNG") center/100% 100% no-repeat;
+  padding:clamp(30px,5vw,45px) clamp(27px,6vw,45px);
+  background:url("frame.PNG") center center/100% 100% no-repeat;
+  position:relative;
+  overflow:visible;
+}
+
+.invite-frame .small-text {
+  font-size:clamp(15px,3.8vw,20px);
+  line-height:1.4;
+}
+
+.invite-frame .arabic {
+  font-size:clamp(19px,4.8vw,26px);
 }
 
 .name {
   font-family:'Great Vibes',cursive;
-  font-size:clamp(37px,8vw,55px);
+  font-size:clamp(34px,7.5vw,52px);
   line-height:1.2;
   color:#fff5df;
+  overflow-wrap:break-word;
 }
 
 .amp {
   font-family:'Great Vibes',cursive;
-  font-size:36px;
+  font-size:34px;
   color:var(--gold);
-  margin:4px;
+  margin:3px;
 }
 
 .divider {
   width:75px;
   height:1px;
   background:var(--gold);
-  margin:13px auto;
+  margin:11px auto;
 }
 
-/* ================= REVEAL ================= */
+/* REVEAL */
 
 .fade {
   opacity:0;
@@ -265,7 +257,7 @@ body.locked {
   transform:translateY(0);
 }
 
-/* ================= TYPEWRITER ================= */
+/* TYPEWRITER */
 
 .typewriter {
   display:block;
@@ -274,7 +266,7 @@ body.locked {
   min-height:1em;
 }
 
-/* ================= FLOWERS ================= */
+/* FLOWERS */
 
 .flower {
   position:absolute;
@@ -290,17 +282,17 @@ body.locked {
   50% { transform:translateY(-12px) rotate(2deg); }
 }
 
-/* ================= CHARACTERS ================= */
+/* CHARACTERS */
 
 .character {
   position:absolute;
-  z-index:7;
+  z-index:4;
   max-width:none;
   pointer-events:none;
   animation:float 3.5s ease-in-out infinite;
 }
 
-/* ================= UNION ================= */
+/* UNION */
 
 .union {
   padding-top:90px;
@@ -317,7 +309,7 @@ body.locked {
   top:65px;
 }
 
-/* ================= CELEBRATION ================= */
+/* CELEBRATION */
 
 .celebration-title {
   font-size:clamp(48px,11vw,78px);
@@ -351,7 +343,7 @@ body.locked {
   text-transform:uppercase;
 }
 
-/* ================= EVENTS ================= */
+/* EVENTS */
 
 .event-title {
   font-size:clamp(48px,11vw,72px);
@@ -385,36 +377,41 @@ body.locked {
   color:var(--red);
 }
 
-/* ================= MEHFIL ================= */
+/* MEHFIL */
 
 .mehfil {
-  padding-bottom:110px;
-}
-
-.mehfil .rlong {
-  right:-10px;
-  top:20px;
-  width:clamp(150px,30vw,240px);
+  padding-bottom:145px;
 }
 
 .mehfil .mb {
-  right:-8px;
-  bottom:0;
-  width:clamp(145px,29vw,220px);
+  right:5px;
+  bottom:5px;
+  width:clamp(125px,25vw,190px);
 }
 
-/* ================= HALDI ================= */
+/* HALDI */
+
+.haldi {
+  padding-top:100px;
+  padding-bottom:245px;
+  min-height:590px;
+}
+
+.haldi .content {
+  z-index:9;
+  padding:0 12px;
+}
 
 .haldi .hb {
-  left:-10px;
-  bottom:0;
-  width:clamp(165px,32vw,235px);
+  left:8px;
+  bottom:8px;
+  width:clamp(135px,27vw,205px);
 }
 
 .haldi .board {
-  right:-12px;
-  bottom:0;
-  width:clamp(190px,38vw,290px);
+  right:8px;
+  bottom:8px;
+  width:clamp(150px,30vw,225px);
 }
 
 .haldi .flower {
@@ -423,11 +420,11 @@ body.locked {
   left:auto;
 }
 
-/* ================= NIKKAH ================= */
+/* NIKKAH */
 
 .nikkah {
   padding-top:120px;
-  padding-bottom:130px;
+  padding-bottom:150px;
 }
 
 .nikkah .curtain {
@@ -452,12 +449,12 @@ body.locked {
 }
 
 .nikkah .nc {
-  right:-8px;
-  bottom:0;
-  width:clamp(165px,32vw,250px);
+  right:5px;
+  bottom:5px;
+  width:clamp(140px,27vw,210px);
 }
 
-/* ================= GIFTS ================= */
+/* GIFTS */
 
 .gifts {
   padding-top:115px;
@@ -496,7 +493,7 @@ body.locked {
   margin-top:10px;
 }
 
-/* ================= SNOW ================= */
+/* SNOW */
 
 .snow-layer {
   position:absolute;
@@ -518,12 +515,10 @@ body.locked {
 }
 
 @keyframes snowFall {
-  to {
-    transform:translate(30px,110svh);
-  }
+  to { transform:translate(30px,110svh); }
 }
 
-/* ================= RED PETALS ================= */
+/* RED PETALS */
 
 .petals {
   position:absolute;
@@ -545,22 +540,19 @@ body.locked {
 }
 
 @keyframes petalFall {
-  to {
-    transform:translate(45px,110svh) rotate(650deg);
-  }
+  to { transform:translate(45px,110svh) rotate(650deg); }
 }
 
-/* ================= MOBILE ================= */
+/* MOBILE */
 
 @media(max-width:600px) {
-
   .section {
     padding-left:15px;
     padding-right:15px;
   }
 
   .invite-frame {
-    padding:36px 27px;
+    padding:30px 25px;
   }
 
   .seam {
@@ -569,15 +561,22 @@ body.locked {
   }
 
   .mehfil .mb {
-    width:155px;
+    width:135px;
+  }
+
+  .haldi {
+    padding-bottom:220px;
+    min-height:560px;
   }
 
   .haldi .hb {
-    width:175px;
+    width:145px;
+    left:3px;
   }
 
   .haldi .board {
-    width:205px;
+    width:155px;
+    right:3px;
   }
 
   .nikkah .curtain {
@@ -589,7 +588,7 @@ body.locked {
   }
 
   .nikkah .nc {
-    width:175px;
+    width:150px;
   }
 
   .union .flower {
@@ -608,42 +607,39 @@ body.locked {
 
 <body class="locked">
 
-<!-- 1. OPENING IMAGE -->
+<!-- OPENING IMAGE -->
 
 <div id="opening">
   <img src="pic.jpg" alt="Tap to open invitation">
 </div>
 
-<!-- 2. ENVELOPE VIDEO -->
+<!-- ENVELOPE VIDEO -->
 
-<video id="envelope" playsinline preload="auto">
+<video id="envelope" playsinline webkit-playsinline preload="auto">
   <source src="env.MOV" type="video/quicktime">
 </video>
 
-<!-- 3. FRONT VIDEO - EXPLICITLY INCLUDED -->
+<!-- FRONT VIDEO -->
 
-<video id="frontVideo" playsinline preload="auto">
+<video id="frontVideo" playsinline webkit-playsinline preload="auto">
   <source src="front.MOV" type="video/quicktime">
 </video>
 
-<!-- 4. VIDEO TRANSITION -->
+<!-- TRANSITION IMAGE -->
 
 <img id="frontTransition" src="png.PNG" alt="">
 
-<!-- 5. WEBSITE -->
+<!-- WEBSITE -->
 
 <main id="site">
 
-<!-- RED INVITATION -->
+<!-- INVITATION -->
 
 <section class="section red-satin has-seam" id="invitation">
-
   <div class="content">
     <div class="invite-frame">
 
-      <p class="arabic gold fade">
-        وَخَلَقْنَاكُمْ أَزْوَاجًا
-      </p>
+      <p class="arabic gold fade">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
 
       <p class="small-text fade" style="margin:5px 0 13px">
         And We created you in pairs.
@@ -685,18 +681,13 @@ body.locked {
   <img class="seam" src="wlong.PNG" alt="">
 </section>
 
-
 <!-- BLESSED UNION -->
 
 <section class="section white-satin has-seam union">
-
   <img class="flower" src="flower.PNG" alt="">
 
   <div class="content">
-
-    <h2 class="script union-title fade">
-      A Blessed Union
-    </h2>
+    <h2 class="script union-title fade">A Blessed Union</h2>
 
     <p class="arabic typewriter">
       وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
@@ -709,17 +700,14 @@ body.locked {
     <p class="small-text typewriter" style="margin-top:10px">
       [Surah Ar-Rum: 21]
     </p>
-
   </div>
 
   <img class="seam" src="wshort.PNG" alt="">
 </section>
 
-
 <!-- CELEBRATION -->
 
 <section class="section red-satin has-seam celebration">
-
   <div class="content">
 
     <h2 class="script white celebration-title fade">
@@ -731,63 +719,41 @@ body.locked {
     </p>
 
     <div class="countdown fade" id="countdown">
-
       <div class="time-box">
         <strong id="days">00</strong>
         <span>Days</span>
       </div>
-
       <div class="time-box">
         <strong id="hours">00</strong>
         <span>Hours</span>
       </div>
-
       <div class="time-box">
         <strong id="minutes">00</strong>
         <span>Minutes</span>
       </div>
-
       <div class="time-box">
         <strong id="seconds">00</strong>
         <span>Seconds</span>
       </div>
-
     </div>
 
-    <p class="small-text white fade">
-      17 December 2026
-    </p>
-
+    <p class="small-text white fade">17 December 2026</p>
   </div>
 
   <img class="seam" src="rlong.WEBP" alt="">
 </section>
 
-
 <!-- MEHFIL E ZEHRA -->
 
 <section class="section white-satin has-seam mehfil">
-
   <img class="flower" src="flower.PNG" alt="">
-
-  <img class="character rlong" src="rlong.WEBP" alt="">
-
   <img class="character mb" src="mb.PNG" alt="Bride">
 
   <div class="content">
+    <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
 
-    <h2 class="script red event-title fade">
-      Mehfil-e-Zehra
-    </h2>
-
-    <p class="event-date typewriter">
-      Inshallah 16 December 2026
-    </p>
-
-    <p class="event-info typewriter">
-      At 6:30 PM
-    </p>
-
+    <p class="event-date typewriter">Inshallah 16 December 2026</p>
+    <p class="event-info typewriter">At 6:30 PM</p>
     <p class="event-info typewriter">
       Location: Khoja Masjid Pkhatrivad Palitana
     </p>
@@ -796,75 +762,45 @@ body.locked {
        href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
       View Location ♡
     </a>
-
   </div>
 
   <img class="seam" src="wlong.PNG" alt="">
 </section>
-
 
 <!-- HALDI -->
 
 <section class="section red-satin has-seam haldi">
-
   <img class="flower" src="flower.PNG" alt="">
 
   <img class="character hb" src="hb.PNG" alt="">
-
   <img class="character board" src="board.PNG" alt="">
 
   <div class="content">
+    <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
 
-    <h2 class="script white event-title fade">
-      Mukadasa Ki Haldi
-    </h2>
-
-    <p class="event-date typewriter">
-      Inshallah 16 December 2026
-    </p>
-
-    <p class="event-info typewriter">
-      At 11:00 PM
-    </p>
-
+    <p class="event-date typewriter">Inshallah 16 December 2026</p>
+    <p class="event-info typewriter">At 11:00 PM</p>
     <p class="event-info typewriter">
       Location: Parimal Society (at Mirha's place)
     </p>
-
   </div>
 
   <img class="seam" src="wlong.PNG" alt="">
 </section>
 
-
 <!-- NIKKAH -->
 
 <section class="section white-satin has-seam nikkah">
-
   <img class="curtain" src="curtain.PNG" alt="">
-
   <div class="petals" id="petals"></div>
-
   <img class="character nc" src="nc.PNG" alt="">
 
   <div class="content">
+    <h2 class="script red event-title fade">Nikkah Ceremony</h2>
+    <h3 class="script red qabool fade">Qabool Hai</h3>
 
-    <h2 class="script red event-title fade">
-      Nikkah Ceremony
-    </h2>
-
-    <h3 class="script red qabool fade">
-      Qabool Hai
-    </h3>
-
-    <p class="event-date typewriter">
-      Inshallah 17 December 2026
-    </p>
-
-    <p class="event-info typewriter">
-      At 8:00 PM
-    </p>
-
+    <p class="event-date typewriter">Inshallah 17 December 2026</p>
+    <p class="event-info typewriter">At 8:00 PM</p>
     <p class="event-info typewriter">
       Location: Top 3 Resort Bhavnagar
     </p>
@@ -873,24 +809,18 @@ body.locked {
        href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
       View Location ♡
     </a>
-
   </div>
 
   <img class="seam" src="wlong.PNG" alt="">
 </section>
 
-
 <!-- GIFTS -->
 
 <section class="section red-satin no-seam gifts">
-
   <img class="flower" src="flower.PNG" alt="">
 
   <div class="content">
-
-    <h2 class="script white gifts-title fade">
-      Gifts
-    </h2>
+    <h2 class="script white gifts-title fade">Gifts</h2>
 
     <p class="gift-message typewriter">
       No gift is better than your blessings.
@@ -918,27 +848,16 @@ body.locked {
       Special invites: Mirha Fatema & Kiyan Ali
     </p>
 
-    <p class="family white typewriter">
-      With love and duas
-    </p>
+    <p class="family white typewriter">With love and duas</p>
 
-    <p class="final-family gold fade">
-      The Daudani Family
-    </p>
-
+    <p class="final-family gold fade">The Daudani Family</p>
   </div>
 </section>
 
 </main>
 
-
 <script>
-
-/* =====================================
-   VIDEO SEQUENCE
-   pic.jpg -> env.MOV -> front.MOV
-   -> png.PNG -> invitation website
-===================================== */
+/* VIDEO SEQUENCE */
 
 const opening = document.getElementById("opening");
 const envelope = document.getElementById("envelope");
@@ -948,139 +867,120 @@ const site = document.getElementById("site");
 
 let started = false;
 let finished = false;
+let transitionStarted = false;
 
-/* Tap picture */
+function unlockWebsite() {
+  document.body.classList.remove("locked");
+  document.body.style.overflowY = "auto";
+  document.body.style.overflowX = "hidden";
+  document.body.style.height = "auto";
+  document.documentElement.style.overflowY = "auto";
+  document.documentElement.style.height = "auto";
+}
+
+function showWebsite() {
+  if (finished) return;
+  finished = true;
+
+  site.classList.add("revealed");
+
+  opening.style.display = "none";
+  envelope.pause();
+  envelope.style.display = "none";
+  frontVideo.pause();
+  frontVideo.style.display = "none";
+
+  transitionPNG.classList.add("show");
+
+  unlockWebsite();
+
+  window.scrollTo(0, 0);
+
+  setTimeout(() => {
+    transitionPNG.classList.remove("show");
+  }, 1100);
+}
+
+function startFrontVideo() {
+  if (finished) return;
+
+  envelope.pause();
+  envelope.style.display = "none";
+
+  frontVideo.style.display = "block";
+  frontVideo.style.opacity = "1";
+  frontVideo.currentTime = 0;
+
+  const playPromise = frontVideo.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(error => {
+      console.error("front.MOV playback error:", error);
+      showWebsite();
+    });
+  }
+}
 
 opening.addEventListener("click", async () => {
-
   if (started) return;
-
   started = true;
 
   opening.style.display = "none";
-
   envelope.style.display = "block";
 
   try {
     await envelope.play();
   } catch (error) {
-    console.error("env.MOV could not play:", error);
+    console.error("env.MOV playback error:", error);
     startFrontVideo();
   }
-
 });
 
-/* Envelope finished */
-
-envelope.addEventListener("ended", () => {
-
-  envelope.pause();
-
-  envelope.style.display = "none";
-
-  startFrontVideo();
-
-});
-
-/* Front video starts directly */
-
-function startFrontVideo() {
-
-  frontVideo.style.display = "block";
-
-  frontVideo.classList.remove("fade-out");
-
-  frontVideo.currentTime = 0;
-
-  frontVideo.play().catch(error => {
-
-    console.error("front.MOV could not play:", error);
-
-    showWebsite();
-
-  });
-
-}
-
-/* Website and PNG ready behind front video */
+envelope.addEventListener("ended", startFrontVideo);
 
 frontVideo.addEventListener("playing", () => {
-
   site.classList.add("revealed");
-
 });
-
-/* Last 1.5 seconds */
 
 frontVideo.addEventListener("timeupdate", () => {
-
   if (!Number.isFinite(frontVideo.duration)) return;
 
-  if (frontVideo.duration - frontVideo.currentTime <= 1.5) {
+  const remaining = frontVideo.duration - frontVideo.currentTime;
 
+  if (remaining <= 1.5 && !transitionStarted) {
+    transitionStarted = true;
     transitionPNG.classList.add("show");
-
-    frontVideo.classList.add("fade-out");
-
   }
-
 });
 
-/* Front finished */
+frontVideo.addEventListener("ended", showWebsite);
 
-frontVideo.addEventListener("ended", () => {
-
-  if (finished) return;
-
-  finished = true;
-
-  site.classList.add("revealed");
-
-  transitionPNG.classList.add("show");
-
-  frontVideo.pause();
-
-  frontVideo.style.display = "none";
-
-  document.body.classList.remove("locked");
-
-  window.scrollTo(0,0);
-
-  /* Remove PNG after the website has appeared */
-
-  setTimeout(() => {
-    transitionPNG.classList.remove("show");
-  }, 1000);
-
+/* If a browser misses the ended event, use the final playback state. */
+frontVideo.addEventListener("pause", () => {
+  if (
+    frontVideo.currentTime > 0 &&
+    Number.isFinite(frontVideo.duration) &&
+    frontVideo.duration - frontVideo.currentTime < 0.3
+  ) {
+    showWebsite();
+  }
 });
 
-/* Fallback */
+/* VIDEO ERROR FALLBACK */
 
-function showWebsite() {
+envelope.addEventListener("error", () => {
+  if (started && !finished) startFrontVideo();
+});
 
-  if (finished) return;
-
-  finished = true;
-
-  opening.style.display = "none";
-  envelope.style.display = "none";
-  frontVideo.style.display = "none";
-
-  site.classList.add("revealed");
-
-  document.body.classList.remove("locked");
-
-}
+frontVideo.addEventListener("error", () => {
+  if (started && !finished) showWebsite();
+});
 
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
+/* SCROLL REVEAL */
 
 const observer = new IntersectionObserver((entries) => {
-
   entries.forEach(entry => {
-
     if (!entry.isIntersecting) return;
 
     const section = entry.target;
@@ -1088,11 +988,8 @@ const observer = new IntersectionObserver((entries) => {
     if (section.classList.contains("seen")) return;
 
     section.classList.add("seen");
-
     startTyping(section);
-
   });
-
 }, {
   threshold:0.12
 });
@@ -1102,135 +999,91 @@ document.querySelectorAll(".section").forEach(section => {
 });
 
 
-/* =====================================
-   TYPEWRITER
-===================================== */
+/* TYPEWRITER */
 
 function startTyping(section) {
-
   const lines = section.querySelectorAll(".typewriter");
 
   lines.forEach((line,index) => {
-
     if (line.dataset.typed === "true") return;
 
     line.dataset.typed = "true";
 
     const original = line.textContent.trim();
-
     line.textContent = "";
 
     setTimeout(() => {
-
       let i = 0;
 
       function type() {
-
         if (i >= original.length) return;
 
         line.textContent += original.charAt(i);
-
         i++;
 
-        setTimeout(type,22);
-
+        setTimeout(type, 22);
       }
 
       type();
-
-    },index * 700);
-
+    }, index * 700);
   });
-
 }
 
 
-/* =====================================
-   WHITE SNOW ON ALL SECTIONS
-   EXCEPT NIKKAH
-===================================== */
+/* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH */
 
 document.querySelectorAll(".section:not(.nikkah)").forEach(section => {
-
   const layer = document.createElement("div");
-
   layer.className = "snow-layer";
-
   section.appendChild(layer);
 
-  for (let i=0;i<28;i++) {
-
+  for (let i=0; i<28; i++) {
     const snow = document.createElement("span");
-
     snow.className = "snowflake";
 
-    snow.style.left = Math.random()*100+"%";
-
-    snow.style.animationDuration =
-      (7+Math.random()*10)+"s";
-
-    snow.style.animationDelay =
-      (Math.random()*12)+"s";
-
-    snow.style.opacity =
-      (.3+Math.random()*.6);
+    snow.style.left = Math.random()*100 + "%";
+    snow.style.animationDuration = (7+Math.random()*10) + "s";
+    snow.style.animationDelay = (Math.random()*12) + "s";
+    snow.style.opacity = (.3+Math.random()*.6);
 
     layer.appendChild(snow);
-
   }
-
 });
 
 
-/* =====================================
-   RED PETALS ONLY IN NIKKAH
-===================================== */
+/* RED PETALS ONLY IN NIKKAH */
 
 const petals = document.getElementById("petals");
 
-for(let i=0;i<24;i++) {
-
+for (let i=0; i<24; i++) {
   const petal = document.createElement("span");
-
   petal.className = "petal";
 
-  petal.style.left = Math.random()*100+"%";
-
-  petal.style.animationDuration =
-    (7+Math.random()*8)+"s";
-
-  petal.style.animationDelay =
-    (Math.random()*10)+"s";
+  petal.style.left = Math.random()*100 + "%";
+  petal.style.animationDuration = (7+Math.random()*8) + "s";
+  petal.style.animationDelay = (Math.random()*10) + "s";
 
   petals.appendChild(petal);
-
 }
 
 
-/* =====================================
-   COUNTDOWN
-===================================== */
+/* COUNTDOWN */
 
-const targetDate =
-  new Date(2026,11,17,20,0,0).getTime();
+const targetDate = new Date(2026, 11, 17, 20, 0, 0).getTime();
 
 function updateCountdown() {
+  const diff = targetDate - Date.now();
 
-  const diff = targetDate-Date.now();
-
-  if(diff<=0) {
-
+  if (diff <= 0) {
     document.getElementById("countdown").innerHTML =
       "The beautiful day is here! ♡";
-
     return;
-
   }
 
-  const d=Math.floor(diff/(1000*60*60*24));
-  const h=Math.floor((diff/(1000*60*60))%24);
-  const m=Math.floor((diff/(1000*60))%60);
-  const s=Math.floor((diff/1000)%60);
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
 
   document.getElementById("days").textContent =
     String(d).padStart(2,"0");
@@ -1243,13 +1096,10 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     String(s).padStart(2,"0");
-
 }
 
 updateCountdown();
-
-setInterval(updateCountdown,1000);
-
+setInterval(updateCountdown, 1000);
 </script>
 
 </body>
