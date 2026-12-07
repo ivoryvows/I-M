@@ -127,8 +127,6 @@ body.locked {
   margin:auto;
   text-align:center;
   color:var(--red);
-
-  /* HIDE UNTIL DOORS FULLY OPEN */
   opacity:0;
   visibility:hidden;
   transition:opacity 1s ease,visibility 1s ease;
@@ -604,7 +602,7 @@ body.locked {
   to { transform:translate(45px,110svh) rotate(650deg); }
 }
 
-/* ROLLER INVITATION */
+/* ROLLER INVITATION - SATIN BACKGROUND PRESERVED */
 
 .roller-section {
   position:relative;
@@ -612,7 +610,9 @@ body.locked {
   min-height:520px;
   width:100%;
   overflow:hidden;
-  background:transparent;
+  padding:0;
+  display:block;
+  background:#59001b url("rsatin.JPG") center/cover no-repeat;
 }
 
 .roller-stage {
@@ -621,8 +621,8 @@ body.locked {
   width:100%;
   height:100%;
   overflow:hidden;
-  touch-action:none;
-  overscroll-behavior:none;
+  touch-action:pan-y;
+  overscroll-behavior:contain;
 }
 
 .roller-top {
@@ -1066,7 +1066,7 @@ body.locked {
 
   <!-- ROLLER INVITATION -->
 
-  <section class="roller-section" id="rollerSection">
+  <section class="section red-satin roller-section" id="rollerSection">
 
     <div class="roller-stage" id="rollerStage">
 
@@ -1321,11 +1321,7 @@ doorScreen.addEventListener("click", () => {
 
   setTimeout(() => {
 
-    /* REMOVE DOORS AFTER FULL OPENING */
-
     doorScreen.classList.add("closed");
-
-    /* ENABLE WEBSITE SCROLL */
 
     document.body.classList.remove("locked");
     document.body.style.overflowY = "auto";
@@ -1337,8 +1333,6 @@ doorScreen.addEventListener("click", () => {
 
     window.scrollTo(0, 0);
 
-    /* SHOW WRITING ONLY AFTER DOORS DISAPPEAR */
-
     firstSection.classList.add("seen");
 
     const firstContent = firstSection.querySelector(".first-content");
@@ -1348,6 +1342,7 @@ doorScreen.addEventListener("click", () => {
 
   }, 3000);
 });
+
 
 /* SCROLL REVEAL */
 
@@ -1369,6 +1364,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
   observer.observe(section);
 });
+
 
 /* TYPEWRITER */
 
@@ -1400,6 +1396,7 @@ function startTyping(section) {
   });
 }
 
+
 /* WHITE SNOW ON ALL SECTIONS EXCEPT NIKKAH */
 
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
@@ -1420,6 +1417,7 @@ document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(
   }
 });
 
+
 /* RED PETALS ONLY IN NIKKAH */
 
 const petals = document.getElementById("petals");
@@ -1434,6 +1432,7 @@ for (let i=0; i<24; i++) {
 
   petals.appendChild(petal);
 }
+
 
 /* COUNTDOWN */
 
@@ -1469,6 +1468,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+
 /* ROLLER INVITATION */
 
 const roller$ = id => document.getElementById(id);
@@ -1500,6 +1500,7 @@ const PAPER_START = .22;
 const PAPER_END = .82;
 const BOTTOM_START = .82;
 
+
 function cropRoller(canvas,start,end) {
   const ctx = canvas.getContext("2d");
 
@@ -1514,6 +1515,7 @@ function cropRoller(canvas,start,end) {
 
   ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
 }
+
 
 const writings = [
   ...document.querySelectorAll("#invitationContent .writing")
@@ -1544,6 +1546,7 @@ const writingData = writings.map(el => {
   };
 });
 
+
 function updateTyping() {
   writingData.forEach(item => {
     const duration = item.to-item.from;
@@ -1558,6 +1561,7 @@ function updateTyping() {
   });
 }
 
+
 fullImage.onload = () => {
   cropRoller(topCanvas,0,TOP_END);
   cropRoller(paperCanvas,PAPER_START,PAPER_END);
@@ -1570,6 +1574,7 @@ fullImage.onload = () => {
 fullImage.onerror = () => {
   console.error("full.PNG not found. Check filename and letter case.");
 };
+
 
 function resizeRoller() {
   if (!rollerReady) return;
@@ -1584,6 +1589,7 @@ function resizeRoller() {
 
   updateRoller();
 }
+
 
 function updateRoller() {
   if (!rollerReady) return;
@@ -1619,141 +1625,79 @@ function updateRoller() {
   else rollerHint.classList.remove("hide");
 }
 
+
 function moveRoller(amount) {
   progress = Math.max(0,Math.min(1,progress+amount));
   updateRoller();
 }
 
-/* ROLLER SECTION NAVIGATION */
 
-function goToRollerSection(section) {
-  if (!section) return;
-
-  section.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
+/* CHECK IF ROLLER IS ON SCREEN */
 
 function sectionIsActive(section) {
   const rect = section.getBoundingClientRect();
 
-  return Math.abs(rect.top)<Math.max(60,window.innerHeight*.08) &&
-         rect.height>=window.innerHeight-100;
+  return rect.top < window.innerHeight &&
+         rect.bottom > 0;
 }
 
-/* WHEEL */
 
-let rollerWheelAtEdge = false;
-let rollerWheelTimer = null;
+/* WHEEL: OPEN AND CLOSE */
 
-function holdRollerEdge() {
-  rollerWheelAtEdge = true;
+window.addEventListener("wheel", e => {
 
-  clearTimeout(rollerWheelTimer);
-
-  rollerWheelTimer = setTimeout(() => {
-    rollerWheelAtEdge = false;
-  },280);
-}
-
-window.addEventListener("wheel",e => {
   if (!rollerReady || !sectionIsActive(rollerSection)) return;
 
   const direction = Math.sign(e.deltaY);
+
   if (!direction) return;
 
-  e.preventDefault();
-
-  if (rollerWheelAtEdge) {
-    clearTimeout(rollerWheelTimer);
-
-    rollerWheelTimer = setTimeout(() => {
-      rollerWheelAtEdge = false;
-    },280);
-
-    return;
+  if (direction > 0 && progress < 1) {
+    e.preventDefault();
+    moveRoller(e.deltaY / 850);
   }
 
-  if (direction>0 && progress>=.999) {
-    holdRollerEdge();
-    goToRollerSection(document.querySelector(".union"));
-    return;
+  else if (direction < 0 && progress > 0) {
+    e.preventDefault();
+    moveRoller(e.deltaY / 850);
   }
 
-  if (direction<0 && progress<=.001) {
-    holdRollerEdge();
-    goToRollerSection(document.querySelector(".first-screen"));
-    return;
-  }
+}, { passive:false });
 
-  moveRoller(e.deltaY/850);
 
-  if (progress>=.999 || progress<=.001) {
-    holdRollerEdge();
-  }
-
-},{passive:false});
-
-/* TOUCH */
+/* TOUCH: OPEN AND CLOSE ON MOBILE */
 
 let rollerTouchLastY = 0;
-let rollerTouchMoved = false;
-let rollerTouchDirection = 0;
 
-rollerStage.addEventListener("touchstart",e => {
-  if (!rollerReady || !sectionIsActive(rollerSection)) return;
+rollerStage.addEventListener("touchstart", e => {
+  if (!rollerReady) return;
 
   rollerTouchLastY = e.touches[0].clientY;
-  rollerTouchMoved = false;
-  rollerTouchDirection = 0;
 
-},{passive:true});
+}, { passive:true });
 
-rollerStage.addEventListener("touchmove",e => {
+
+rollerStage.addEventListener("touchmove", e => {
+
   if (!rollerReady || !sectionIsActive(rollerSection)) return;
 
-  e.preventDefault();
-
   const currentY = e.touches[0].clientY;
-  const movement = rollerTouchLastY-currentY;
-
-  if (Math.abs(movement)<1) return;
-
-  rollerTouchMoved = true;
-  rollerTouchDirection = movement>0?1:-1;
+  const movement = rollerTouchLastY - currentY;
 
   if (
-    (movement>0 && progress<.999) ||
-    (movement<0 && progress>.001)
+    (movement > 0 && progress < 1) ||
+    (movement < 0 && progress > 0)
   ) {
-    moveRoller(movement/650);
+    e.preventDefault();
+    moveRoller(movement / 650);
   }
 
   rollerTouchLastY = currentY;
 
-},{passive:false});
+}, { passive:false });
 
-rollerStage.addEventListener("touchend",() => {
-  if (!rollerTouchMoved) return;
 
-  if (rollerTouchDirection>0 && progress>=.999) {
-    goToRollerSection(document.querySelector(".union"));
-  } else if (rollerTouchDirection<0 && progress<=.001) {
-    goToRollerSection(document.querySelector(".first-screen"));
-  }
-
-  rollerTouchMoved = false;
-  rollerTouchDirection = 0;
-
-},{passive:true});
-
-rollerStage.addEventListener("touchcancel",() => {
-  rollerTouchMoved = false;
-  rollerTouchDirection = 0;
-},{passive:true});
-
-window.addEventListener("resize",resizeRoller);
+window.addEventListener("resize", resizeRoller);
 
 </script>
 
