@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,8 +16,7 @@
 html { background:#fffaf2; scroll-behavior:auto; -webkit-text-size-adjust:100%; }
 body {
   width:100%; min-height:100%; overflow-x:hidden; overflow-y:auto;
-  font-family:'Cormorant Garamond',serif;
-  -webkit-overflow-scrolling:touch;
+  font-family:'Cormorant Garamond',serif; -webkit-overflow-scrolling:touch;
 }
 body.locked { overflow:hidden; height:100%; touch-action:none; }
 #site { display:block; width:100%; position:relative; background:#fffaf2; }
@@ -33,8 +31,7 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   position:absolute; top:0; width:50vw; height:100%; object-fit:fill;
   object-position:center; background:#160008;
   transition:transform 3s cubic-bezier(.72,0,.18,1);
-  backface-visibility:hidden; -webkit-backface-visibility:hidden;
-  will-change:transform;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden; will-change:transform;
 }
 #leftDoor { left:0; transform-origin:left center; }
 #rightDoor { right:0; transform-origin:right center; }
@@ -42,14 +39,14 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
 #doorScreen.open #rightDoor { transform:rotateY(110deg); }
 #doorScreen.closed { display:none; pointer-events:none; }
 
-/* FIRST SCREEN */
+/* FIRST SCREEN — FIXED CENTER, NO JUMP WHILE TYPING */
 .first-screen {
   position:relative; isolation:isolate; z-index:2; width:100%;
   min-height:100vh; min-height:100svh; overflow:visible;
   background:#fffaf2 url("first.PNG") center center/cover no-repeat;
 }
 .first-content {
-  position:absolute; z-index:5; left:50%; top:54%;
+  position:absolute; z-index:5; left:50%; top:50%;
   transform:translate(-50%,-50%);
   width:min(78%,560px); padding:12px 10px 55px;
   text-align:center; color:var(--red);
@@ -57,138 +54,76 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   transition:opacity .2s ease,visibility .2s ease;
 }
 .first-content.ready { opacity:1; visibility:visible; }
-
 .first-bismillah {
   font-family:serif; font-size:clamp(25px,6vw,40px);
   direction:rtl; line-height:1.8; margin-bottom:8px;
 }
 .first-blessing {
-  font-size:clamp(15px,3.8vw,20px);
-  line-height:1.45; margin-bottom:12px;
+  font-size:clamp(15px,3.8vw,20px); line-height:1.45; margin-bottom:12px;
 }
 .first-names {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(42px,9vw,65px);
-  line-height:1.1; margin:3px 0;
-  min-height:1.1em;
-  opacity:0; visibility:hidden;
-  transform:translateY(8px);
+  font-family:'Great Vibes',cursive; font-size:clamp(42px,9vw,65px);
+  line-height:1.1; margin:3px 0; min-height:1.1em;
+  opacity:0; visibility:hidden; transform:translateY(8px);
 }
-.first-content.names-visible .first-names {
-  visibility:visible;
-  animation:nameFadeIn 1.1s ease forwards;
-}
-.first-content.names-visible .name-two {
-  animation-delay:.35s;
+.first-names.show-name {
+  visibility:visible; animation:nameFadeIn .7s ease forwards;
 }
 @keyframes nameFadeIn {
   from { opacity:0; transform:translateY(8px); }
   to { opacity:1; transform:translateY(0); }
 }
 .first-amp {
-  font-family:'Great Vibes',cursive;
-  font-size:35px; line-height:1;
+  font-family:'Great Vibes',cursive; font-size:35px; line-height:1;
   margin:0; min-height:1em;
 }
 .first-message {
-  font-size:clamp(15px,3.7vw,19px);
-  line-height:1.45;
-  margin:12px auto 0; max-width:480px;
-  white-space:pre-line;
+  font-size:clamp(15px,3.7vw,19px); line-height:1.45;
+  margin:12px auto 0; max-width:480px; white-space:pre-wrap;
 }
 .first-seam {
-  position:absolute; left:-5%; bottom:0; width:110%;
-  height:auto; max-width:none; z-index:100;
-  transform:translateY(50%); pointer-events:none;
-}
-
-/* FIRST SCREEN TYPEWRITER */
-.first-content .typewriter {
-  position:relative;
-  display:block;
-  white-space:pre-wrap;
-  min-height:1em;
-}
-.first-content .typewriter-full {
-  display:block;
-  visibility:hidden;
-  white-space:pre-wrap;
-}
-.first-content .typewriter-live {
-  position:absolute; top:0; left:0;
-  width:100%; display:block;
-  white-space:pre-wrap;
+  position:absolute; left:-5%; bottom:0; width:110%; height:auto;
+  max-width:none; z-index:100; transform:translateY(50%); pointer-events:none;
 }
 
 /* COMMON SECTIONS */
 .section {
-  position:relative; width:100%; min-height:0;
-  padding:85px 20px;
-  display:flex; justify-content:center; align-items:center;
-  overflow:visible;
+  position:relative; width:100%; min-height:0; padding:85px 20px;
+  display:flex; justify-content:center; align-items:center; overflow:visible;
 }
-.red-satin {
-  color:#fffaf3;
-  background:#59001b url("rsatin.JPG") center/cover no-repeat;
-}
-.white-satin {
-  color:var(--red);
-  background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
-}
+.red-satin { color:#fffaf3; background:#59001b url("rsatin.JPG") center/cover no-repeat; }
+.white-satin { color:var(--red); background:#fffaf2 url("wsatin.JPG") center/cover no-repeat; }
 .seam {
-  position:absolute; z-index:100; left:-5%; bottom:0;
-  width:110%; height:auto; max-width:none;
-  transform:translateY(50%);
+  position:absolute; z-index:100; left:-5%; bottom:0; width:110%;
+  height:auto; max-width:none; transform:translateY(50%);
   pointer-events:none; object-fit:contain;
 }
 .union .seam { bottom:28px; }
-.content {
-  position:relative; z-index:8;
-  width:min(100%,650px); text-align:center; margin:auto;
-}
+.content { position:relative; z-index:8; width:min(100%,650px); text-align:center; margin:auto; }
 .script { font-family:'Great Vibes',cursive; font-weight:400; line-height:1.2; }
 .heading { font-family:'Playfair Display',serif; font-weight:600; }
 .small-text { font-size:clamp(17px,4vw,21px); line-height:1.5; }
-.white { color:#fffaf3; }
-.red { color:var(--red); }
-.gold { color:var(--gold); }
-.arabic {
-  font-family:serif; direction:rtl; line-height:1.9;
-  font-size:clamp(21px,5vw,28px);
-}
-.fade {
-  opacity:0; transform:translateY(15px);
-  transition:opacity 1s ease,transform 1s ease;
-}
+.white { color:#fffaf3; } .red { color:var(--red); } .gold { color:var(--gold); }
+.arabic { font-family:serif; direction:rtl; line-height:1.9; font-size:clamp(21px,5vw,28px); }
+.fade { opacity:0; transform:translateY(15px); transition:opacity 1s ease,transform 1s ease; }
 .seen .fade { opacity:1; transform:translateY(0); }
 
-/* OTHER TYPEWRITER */
-.typewriter {
-  display:block; position:relative;
-  line-height:1.55; white-space:pre-wrap; min-height:1em;
-}
-.typewriter-full {
-  display:block; visibility:hidden; white-space:pre-wrap;
-}
-.typewriter-live {
-  position:absolute; top:0; left:0;
-  width:100%; display:block; white-space:pre-wrap;
-}
+/* TYPEWRITER — HIDDEN FULL TEXT RESERVES EXACT SPACE */
+.typewriter { display:block; position:relative; line-height:1.55; white-space:pre-wrap; min-height:1em; }
+.typewriter-full { display:block; visibility:hidden; white-space:pre-wrap; }
+.typewriter-live { position:absolute; top:0; left:0; width:100%; display:block; white-space:pre-wrap; }
 
 /* DECOR */
 .flower {
-  position:absolute; z-index:120;
-  width:clamp(170px,32vw,260px);
-  max-width:none; pointer-events:none;
-  animation:float 4s ease-in-out infinite;
+  position:absolute; z-index:120; width:clamp(170px,32vw,260px);
+  max-width:none; pointer-events:none; animation:float 4s ease-in-out infinite;
 }
 @keyframes float {
   0%,100% { transform:translateY(0) rotate(-2deg); }
   50% { transform:translateY(-12px) rotate(2deg); }
 }
 .character {
-  position:absolute; z-index:4;
-  max-width:none; pointer-events:none;
+  position:absolute; z-index:4; max-width:none; pointer-events:none;
   animation:float 3.5s ease-in-out infinite;
 }
 .union { padding-top:90px; padding-bottom:90px; }
@@ -199,22 +134,15 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
   width:min(100%,390px); margin:20px auto;
 }
-.time-box {
-  border:1px solid rgba(255,255,255,.65);
-  padding:10px 4px; background:rgba(20,0,8,.15);
-}
-.time-box strong {
-  display:block; font-family:'Playfair Display',serif;
-  font-size:clamp(22px,5vw,32px); font-weight:400;
-}
+.time-box { border:1px solid rgba(255,255,255,.65); padding:10px 4px; background:rgba(20,0,8,.15); }
+.time-box strong { display:block; font-family:'Playfair Display',serif; font-size:clamp(22px,5vw,32px); font-weight:400; }
 .time-box span { font-size:12px; letter-spacing:1px; text-transform:uppercase; }
 .event-title { font-size:clamp(48px,11vw,72px); margin-bottom:17px; }
 .event-date { font-size:clamp(21px,5vw,26px); margin:10px 0; }
 .event-info { font-size:clamp(18px,4.5vw,22px); line-height:1.6; }
 .map-button {
-  display:inline-block; text-decoration:none; color:white;
-  background:var(--red); border:1px solid var(--gold);
-  border-radius:40px; padding:10px 25px;
+  display:inline-block; text-decoration:none; color:white; background:var(--red);
+  border:1px solid var(--gold); border-radius:40px; padding:10px 25px;
   margin-top:18px; font-size:18px;
 }
 .red-satin .map-button { background:#fffaf3; color:var(--red); }
@@ -223,10 +151,7 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   right:8px; bottom:8px; width:clamp(155px,30vw,205px);
   animation:softFloat 7s ease-in-out infinite;
 }
-@keyframes softFloat {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-4px); }
-}
+@keyframes softFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
 .mehfil .flower { left:-35px; top:-65px; width:clamp(220px,42vw,320px); }
 .haldi { padding-top:100px; padding-bottom:275px; min-height:620px; }
 .haldi .content { z-index:9; padding:0 12px; transform:translateY(-25px); }
@@ -238,163 +163,97 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   background-size:115% auto; background-position:center center;
 }
 .nikkah .curtain {
-  position:absolute; top:-115px; left:-5%; width:110%;
-  height:auto; max-height:440px; object-fit:contain;
-  z-index:5; pointer-events:none;
+  position:absolute; top:-115px; left:-5%; width:110%; height:auto;
+  max-height:440px; object-fit:contain; z-index:5; pointer-events:none;
 }
-.nikkah .content {
-  margin-top:65px; margin-bottom:20px;
-  padding-bottom:35px; z-index:8;
-}
+.nikkah .content { margin-top:65px; margin-bottom:20px; padding-bottom:35px; z-index:8; }
 .nikkah .event-title { margin-bottom:8px; }
 .qabool { font-size:clamp(37px,8vw,52px); margin:8px 0; }
 .nikkah .event-date { margin:7px 0; }
 .nikkah .event-info { line-height:1.4; }
 .nikkah .map-button { margin-top:18px; position:relative; z-index:12; }
 .nikkah .nc {
-  position:absolute; right:0; bottom:0;
-  width:clamp(190px,38vw,280px);
-  z-index:10; pointer-events:none;
-  animation:float 3.5s ease-in-out infinite;
+  position:absolute; right:0; bottom:0; width:clamp(190px,38vw,280px);
+  z-index:10; pointer-events:none; animation:float 3.5s ease-in-out infinite;
 }
 .gifts { padding-top:115px; padding-bottom:90px; }
 .gifts .content { padding-top:35px; }
 .gifts-title { font-size:clamp(50px,11vw,75px); margin-bottom:15px; }
 .gift-message { font-size:clamp(18px,4.4vw,22px); line-height:1.6; }
 .family { font-size:22px; margin-top:20px; }
-.final-family {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(38px,8vw,52px); margin-top:10px;
-}
+.final-family { font-family:'Great Vibes',cursive; font-size:clamp(38px,8vw,52px); margin-top:10px; }
 .divider { width:35%; height:1px; background:var(--gold); margin:22px auto; }
 
 /* SNOW + PETALS */
 .snow-layer { position:absolute; inset:0; overflow:hidden; z-index:3; pointer-events:none; }
 .snowflake {
-  position:absolute; top:-10px; width:3px; height:3px;
-  background:white; border-radius:50%; opacity:.7;
-  animation:snowFall linear infinite;
+  position:absolute; top:-10px; width:3px; height:3px; background:white;
+  border-radius:50%; opacity:.7; animation:snowFall linear infinite;
 }
 @keyframes snowFall { to { transform:translate(30px,110svh); } }
 .petals { position:absolute; inset:0; overflow:hidden; z-index:3; pointer-events:none; }
 .petal {
-  position:absolute; top:-20px; width:7px; height:11px;
-  background:#9d123d; border-radius:90% 10% 90% 10%;
-  opacity:.7; animation:petalFall linear infinite;
+  position:absolute; top:-20px; width:7px; height:11px; background:#9d123d;
+  border-radius:90% 10% 90% 10%; opacity:.7; animation:petalFall linear infinite;
 }
 @keyframes petalFall { to { transform:translate(45px,110svh) rotate(650deg); } }
 
 /* ROLLER INVITATION */
 .roller-section {
-  position:relative; height:100vh; height:100svh;
-  min-height:520px; width:100%; overflow:visible;
-  padding:0; display:block;
+  position:relative; height:100vh; height:100svh; min-height:520px;
+  width:100%; overflow:visible; padding:0; display:block;
   background:#59001b url("rsatin.JPG") center/cover no-repeat;
   touch-action:pan-y;
 }
-.roller-stage {
-  position:absolute; inset:0; width:100%; height:100%;
-  overflow:hidden; touch-action:pan-y;
-}
-.roller-top,.roller-bottom {
-  position:absolute; left:2%; width:96%;
-  height:auto; z-index:5; display:block;
-}
+.roller-stage { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; touch-action:pan-y; }
+.roller-top,.roller-bottom { position:absolute; left:2%; width:96%; height:auto; z-index:5; display:block; }
 .roller-bottom { z-index:6; }
-.paper-window {
-  position:absolute; left:4%; width:92%;
-  overflow:hidden; z-index:2; pointer-events:none;
-}
+.paper-window { position:absolute; left:4%; width:92%; overflow:hidden; z-index:2; pointer-events:none; }
 .paper { position:absolute; top:0; left:0; width:100%; height:auto; display:block; }
 .invitation-content {
-  position:absolute; top:0; left:0; width:100%;
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:space-evenly;
-  padding:2% 7% 3%; gap:2px;
-  text-align:center; z-index:4; pointer-events:none;
+  position:absolute; top:0; left:0; width:100%; display:flex;
+  flex-direction:column; align-items:center; justify-content:space-evenly;
+  padding:2% 7% 3%; gap:2px; text-align:center; z-index:4; pointer-events:none;
 }
 .logo-mark {
-  display:block; flex:0 0 auto;
-  width:17%; max-width:65px; max-height:46px;
-  height:46px; object-fit:contain; object-position:center;
-  opacity:0; visibility:hidden; filter:blur(5px);
+  display:block; flex:0 0 auto; width:17%; max-width:65px; max-height:46px;
+  height:46px; object-fit:contain; object-position:center; opacity:0;
+  visibility:hidden; filter:blur(5px);
   transition:opacity 1.1s ease,filter 1.1s ease,visibility 1.1s ease;
   margin-top:5px; margin-bottom:3px;
 }
 .logo-mark.show { opacity:1; visibility:visible; filter:blur(0); }
 .writing {
-  position:relative; flex:0 0 auto; width:100%;
-  text-align:center; white-space:normal;
-  overflow-wrap:break-word; line-height:1.2;
-  color:#76534e;
+  position:relative; flex:0 0 auto; width:100%; text-align:center;
+  white-space:normal; overflow-wrap:break-word; line-height:1.2; color:#76534e;
 }
 .ghost { display:block; visibility:hidden; width:100%; white-space:pre-line; }
-.typed {
-  position:absolute; inset:0; width:100%;
-  display:block; text-align:center; white-space:pre-line;
-}
+.typed { position:absolute; inset:0; width:100%; display:block; text-align:center; white-space:pre-line; }
 .roller-section .arabic {
-  font-family:"Amiri",serif;
-  font-size:clamp(16px,4.5vw,21px);
+  font-family:"Amiri",serif; font-size:clamp(16px,4.5vw,21px);
   line-height:1.35; color:#87263b; direction:rtl;
 }
-.translation {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);
-  font-style:italic; color:#77564e;
-}
-.blessing {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-  font-weight:600; color:#9a3044;
-}
-.invite {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px); line-height:1.3;
-}
-.uniting {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-}
-.roller-section .name {
-  font-family:"Great Vibes",cursive;
-  font-size:clamp(24px,6vw,34px);
-  line-height:1.15; color:#90273d;
-}
-.bride-parents {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.55vw,12px); line-height:1.3;
-}
-.groom-parents {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(8.5px,2.35vw,11px); line-height:1.3;
-}
-.roller-section .ampersand {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(20px,5.5vw,26px);
-  line-height:1; color:#b18a58;
-}
-.closing-divider {
-  width:30%; height:1px; min-height:1px;
-  background:#b99a70; flex:0 0 auto; margin:2px auto;
-}
+.translation { font-family:"Cormorant Garamond",serif; font-size:clamp(11px,3vw,14px); font-style:italic; color:#77564e; }
+.blessing { font-family:"Cormorant Garamond",serif; font-size:clamp(12px,3.2vw,15px); font-weight:600; color:#9a3044; }
+.invite { font-family:"Cormorant Garamond",serif; font-size:clamp(11px,3vw,14px); line-height:1.3; }
+.uniting { font-family:"Cormorant Garamond",serif; font-size:clamp(12px,3.2vw,15px); }
+.roller-section .name { font-family:"Great Vibes",cursive; font-size:clamp(24px,6vw,34px); line-height:1.15; color:#90273d; }
+.bride-parents { font-family:"Cormorant Garamond",serif; font-size:clamp(9px,2.55vw,12px); line-height:1.3; }
+.groom-parents { font-family:"Cormorant Garamond",serif; font-size:clamp(8.5px,2.35vw,11px); line-height:1.3; }
+.roller-section .ampersand { font-family:"Cormorant Garamond",serif; font-size:clamp(20px,5.5vw,26px); line-height:1; color:#b18a58; }
+.closing-divider { width:30%; height:1px; min-height:1px; background:#b99a70; flex:0 0 auto; margin:2px auto; }
 .roller-section .closing {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.5vw,11.5px);
-  line-height:1.25; font-style:italic;
-  max-width:95%; white-space:pre-line;
+  font-family:"Cormorant Garamond",serif; font-size:clamp(9px,2.5vw,11.5px);
+  line-height:1.25; font-style:italic; max-width:95%; white-space:pre-line;
 }
 .roller-hint {
-  position:absolute; left:0; right:0; top:75%;
-  text-align:center; color:#791e32;
-  font-family:Georgia,serif; font-size:13px;
-  letter-spacing:4px; z-index:10;
+  position:absolute; left:0; right:0; top:75%; text-align:center; color:#791e32;
+  font-family:Georgia,serif; font-size:13px; letter-spacing:4px; z-index:10;
   pointer-events:none; transition:opacity .3s;
 }
 .roller-hint.hide { opacity:0; }
 .roller-seam-bottom,.roller-next-seam {
-  position:absolute; left:-5%; width:110%;
-  height:auto; pointer-events:none;
+  position:absolute; left:-5%; width:110%; height:auto; pointer-events:none;
 }
 .roller-seam-bottom { bottom:0; z-index:20; transform:translateY(50%); }
 .roller-next-seam { top:0; z-index:101; transform:translateY(-50%); }
@@ -404,18 +263,12 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   .section { padding-left:15px; padding-right:15px; }
   .door { width:50vw; height:100%; object-fit:fill; }
   .first-screen { background-position:center center; background-size:cover; }
-  .first-content {
-    top:55%; width:84%;
-    padding:10px 8px 48px;
-  }
+  .first-content { width:84%; padding:10px 8px 48px; }
   .first-bismillah { font-size:clamp(23px,6vw,32px); margin-bottom:6px; }
   .first-blessing { font-size:clamp(14px,3.8vw,17px); margin-bottom:9px; }
   .first-names { font-size:clamp(40px,10vw,55px); }
   .first-amp { font-size:30px; }
-  .first-message {
-    font-size:clamp(14px,3.7vw,17px);
-    line-height:1.4; margin-top:9px;
-  }
+  .first-message { font-size:clamp(14px,3.7vw,17px); line-height:1.4; margin-top:9px; }
   .first-seam { left:-8%; width:116%; }
   .roller-section { min-height:520px; }
   .roller-section .name { font-size:clamp(24px,6vw,32px); }
@@ -432,10 +285,7 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
   .haldi .hb { width:210px; left:0; bottom:28px; }
   .haldi .board { width:190px; right:0; bottom:3px; }
   .haldi .flower { left:0; top:-65px; width:255px; }
-  .nikkah {
-    padding-top:50px; padding-bottom:110px;
-    background-size:125% auto; background-position:center center;
-  }
+  .nikkah { padding-top:50px; padding-bottom:110px; background-size:125% auto; background-position:center center; }
   .nikkah .curtain { top:-95px; left:-5%; width:110%; max-height:360px; }
   .nikkah .content { margin-top:55px; margin-bottom:35px; padding-bottom:45px; }
   .nikkah .event-title { margin-bottom:8px; }
@@ -470,11 +320,11 @@ body.locked { overflow:hidden; height:100%; touch-action:none; }
       <h1 class="first-names name-one">Muqadasa</h1>
       <p class="first-amp typewriter">&amp;</p>
       <h1 class="first-names name-two">Ishan</h1>
-      <p class="first-message typewriter">Are tying a knot, beginning a beautiful journey of love,
-faith and togetherness.
+      <p class="first-message typewriter">
+Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
 
-May Allah bless their union with endless mercy,
-barakah and happiness, and keep their hearts united in His love.</p>
+May Allah bless their union with endless mercy, barakah and happiness, and keep their hearts united in His love.
+      </p>
     </div>
     <img class="first-seam" src="rlong.WEBP" alt="">
   </section>
@@ -596,6 +446,17 @@ const doorScreen = document.getElementById("doorScreen");
 const firstSection = document.querySelector(".first-screen");
 let doorOpened = false;
 
+/* Keep every first-screen line empty until the doors have opened. */
+const firstContent = firstSection.querySelector(".first-content");
+firstContent.querySelectorAll(".typewriter").forEach(line => {
+  line.dataset.original = line.textContent;
+  line.textContent = "";
+});
+firstContent.querySelectorAll(".first-names").forEach(name => {
+  name.dataset.original = name.textContent;
+  name.textContent = "";
+});
+
 doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
   doorOpened = true;
@@ -614,6 +475,8 @@ doorScreen.addEventListener("click", () => {
     firstSection.classList.add("seen");
     const firstContent = firstSection.querySelector(".first-content");
     firstContent.classList.add("ready");
+
+    /* Begin typing immediately when first.PNG is revealed */
     startTyping(firstSection);
   },3000);
 });
@@ -631,16 +494,13 @@ const observer = new IntersectionObserver(entries => {
 
 document.querySelectorAll(".section:not(.roller-section)").forEach(section => observer.observe(section));
 
-/* TYPEWRITER */
+/* TYPEWRITER — SPACE IS RESERVED, SO CENTER POSITION DOES NOT SHIFT */
 function typeLine(line) {
   return new Promise(resolve => {
-    if (line.dataset.typed === "true") {
-      resolve();
-      return;
-    }
+    if (line.dataset.typed === "true") { resolve(); return; }
     line.dataset.typed = "true";
 
-    const original = line.textContent;
+    const original = line.dataset.original ?? line.textContent;
     line.textContent = "";
 
     const full = document.createElement("span");
@@ -655,49 +515,43 @@ function typeLine(line) {
 
     const characters = Array.from(original);
     let i = 0;
-
     function type() {
-      if (i >= characters.length) {
-        resolve();
-        return;
-      }
+      if (i >= characters.length) { resolve(); return; }
       live.textContent += characters[i++];
-      setTimeout(type,28);
+      setTimeout(type,15);
     }
     type();
   });
 }
 
 const typingSections = new WeakSet();
-
 async function startTyping(section) {
   if (typingSections.has(section)) return;
   typingSections.add(section);
 
   const lines = Array.from(section.querySelectorAll(".typewriter"));
-
   if (section.classList.contains("first-screen")) {
-    /* First line then second line */
-    for (let i=0; i<2; i++) {
-      await typeLine(lines[i]);
-    }
-
-    /* Names fade in only when their turn arrives */
     const content = section.querySelector(".first-content");
-    content.classList.add("names-visible");
+    const bismillah = content.querySelector(".first-bismillah");
+    const blessing = content.querySelector(".first-blessing");
+    const nameOne = content.querySelector(".name-one");
+    const ampersand = content.querySelector(".first-amp");
+    const nameTwo = content.querySelector(".name-two");
+    const message = content.querySelector(".first-message");
 
-    await new Promise(resolve => setTimeout(resolve,1450));
-
-    /* Ampersand appears, then the final message types line by line */
-    for (let i=2; i<lines.length; i++) {
-      await typeLine(lines[i]);
-    }
+    await typeLine(bismillah);
+    await typeLine(blessing);
+    nameOne.textContent = nameOne.dataset.original;
+    nameOne.classList.add("show-name");
+    await new Promise(resolve => setTimeout(resolve,450));
+    await typeLine(ampersand);
+    nameTwo.textContent = nameTwo.dataset.original;
+    nameTwo.classList.add("show-name");
+    await new Promise(resolve => setTimeout(resolve,450));
+    await typeLine(message);
     return;
   }
-
-  for (const line of lines) {
-    await typeLine(line);
-  }
+  for (const line of lines) await typeLine(line);
 }
 
 /* SNOW */
@@ -705,7 +559,6 @@ document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(
   const layer = document.createElement("div");
   layer.className = "snow-layer";
   section.appendChild(layer);
-
   for (let i=0;i<28;i++) {
     const snow = document.createElement("span");
     snow.className = "snowflake";
@@ -730,20 +583,16 @@ for (let i=0;i<24;i++) {
 
 /* COUNTDOWN */
 const targetDate = new Date(2026,11,17,20,0,0).getTime();
-
 function updateCountdown() {
   const diff = targetDate-Date.now();
-
   if (diff<=0) {
     document.getElementById("countdown").innerHTML="The beautiful day is here! ♡";
     return;
   }
-
   const d=Math.floor(diff/(1000*60*60*24));
   const h=Math.floor((diff/(1000*60*60))%24);
   const m=Math.floor((diff/(1000*60))%60);
   const s=Math.floor((diff/1000)%60);
-
   document.getElementById("days").textContent=String(d).padStart(2,"0");
   document.getElementById("hours").textContent=String(h).padStart(2,"0");
   document.getElementById("minutes").textContent=String(m).padStart(2,"0");
@@ -765,7 +614,6 @@ const rollerHint=roller$("rollerHint");
 
 const fullImage=new Image();
 fullImage.src="full.PNG";
-
 let progress=0;
 let rollerReady=false;
 let topHeight=0,paperHeight=0,bottomHeight=0;
@@ -774,49 +622,29 @@ const TOP_END=.22, PAPER_START=.22, PAPER_END=.82, BOTTOM_START=.82;
 
 function cropRoller(canvas,start,end) {
   const ctx=canvas.getContext("2d");
-  const W=fullImage.naturalWidth;
-  const H=fullImage.naturalHeight;
-  const y=Math.round(H*start);
-  const h=Math.round(H*end)-y;
-
-  canvas.width=W;
-  canvas.height=h;
+  const W=fullImage.naturalWidth, H=fullImage.naturalHeight;
+  const y=Math.round(H*start), h=Math.round(H*end)-y;
+  canvas.width=W; canvas.height=h;
   ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
 }
 
 const writings=[...document.querySelectorAll("#invitationContent .writing")];
-
 const writingData=writings.map(el=>{
-  const original=el.dataset.text!==undefined
-    ? el.dataset.text
-    : el.textContent.trim();
-
+  const original=el.dataset.text!==undefined ? el.dataset.text : el.textContent.trim();
   el.innerHTML="";
-
   const ghost=document.createElement("span");
-  ghost.className="ghost";
-  ghost.textContent=original;
-
+  ghost.className="ghost"; ghost.textContent=original;
   const typed=document.createElement("span");
   typed.className="typed";
-
   el.append(ghost,typed);
-
-  return {
-    typed,
-    chars:Array.from(original),
-    from:Number(el.dataset.from),
-    to:Number(el.dataset.to)
-  };
+  return {typed,chars:Array.from(original),from:Number(el.dataset.from),to:Number(el.dataset.to)};
 });
 
 function updateTyping() {
   writingData.forEach(item=>{
     let amount=(progress-item.from)/(item.to-item.from);
     amount=Math.max(0,Math.min(1,amount));
-    item.typed.textContent=item.chars
-      .slice(0,Math.floor(amount*item.chars.length))
-      .join("");
+    item.typed.textContent=item.chars.slice(0,Math.floor(amount*item.chars.length)).join("");
   });
 }
 
@@ -827,95 +655,65 @@ fullImage.onload=()=>{
   rollerReady=true;
   resizeRoller();
 };
-
-fullImage.onerror=()=>{
-  console.error("full.PNG not found. Check filename and letter case.");
-};
+fullImage.onerror=()=>console.error("full.PNG not found. Check filename and letter case.");
 
 function resizeRoller() {
   if (!rollerReady) return;
-
   const W=rollerStage.clientWidth;
   topHeight=topCanvas.height*(W*.96/topCanvas.width);
   bottomHeight=bottomCanvas.height*(W*.96/bottomCanvas.width);
   paperHeight=paperCanvas.height*(W*.92/paperCanvas.width);
-
   document.getElementById("invitationContent").style.height=paperHeight+"px";
   updateRoller();
 }
 
 function updateRoller() {
   if (!rollerReady) return;
-
   const H=rollerStage.clientHeight;
   const closedHeight=topHeight+bottomHeight-5;
   const closedTop=(H-closedHeight)/2;
   const fullHeight=topHeight+paperHeight+bottomHeight-10;
   const openTop=Math.max(8,(H-fullHeight)/2);
-
   const currentTop=closedTop+(openTop-closedTop)*progress;
   topCanvas.style.top=currentTop+"px";
-
   const paperTop=currentTop+topHeight-4;
   paperWindow.style.top=paperTop+"px";
-
   const visibleHeight=paperHeight*progress;
   paperWindow.style.height=visibleHeight+"px";
-
   bottomCanvas.style.top=(paperTop+visibleHeight-4)+"px";
-
   if (progress>=.025) logoMark.classList.add("show");
   else logoMark.classList.remove("show");
-
   updateTyping();
-
   if (progress>.015) rollerHint.classList.add("hide");
   else rollerHint.classList.remove("hide");
 }
-
 function moveRoller(amount) {
   progress=Math.max(0,Math.min(1,progress+amount));
   updateRoller();
 }
 
-/* ROLLER SCROLL LOCK CONTROL */
+/* Detect roller when it reaches the viewport; avoid strict 100svh/innerHeight mismatch */
 function rollerIsEngaged() {
   const rect=rollerSection.getBoundingClientRect();
   const viewport=window.innerHeight;
-  return rect.top<=Math.max(4,viewport*.08) &&
-         rect.bottom>=viewport*.75;
+  return rect.top<=Math.max(4,viewport*.08) && rect.bottom>=viewport*.75;
 }
 
-/* At closed position, hold the page at roller.
-   At fully open position, release page scrolling. */
-function rollerScrollLock() {
-  if (progress < 1) {
-    rollerSection.classList.add("roller-holding");
-  } else {
-    rollerSection.classList.remove("roller-holding");
-  }
-}
-
-/* WHEEL */
+/* WHEEL: intercept only while roller still has room to move */
 window.addEventListener("wheel",e=>{
   if (!rollerReady || !rollerIsEngaged()) return;
-
   const delta=e.deltaY;
   if (!delta) return;
-
   const canOpen=delta>0 && progress<1;
   const canClose=delta<0 && progress>0;
-
   if (canOpen || canClose) {
     e.preventDefault();
     moveRoller(delta/850);
-    rollerScrollLock();
   }
 },{passive:false});
 
-/* TOUCH */
+/* TOUCH: allow natural page scrolling at either fully-open/fully-closed edge */
 let rollerTouchLastY=0;
-
 rollerStage.addEventListener("touchstart",e=>{
   if (!rollerReady) return;
   rollerTouchLastY=e.touches[0].clientY;
@@ -923,27 +721,20 @@ rollerStage.addEventListener("touchstart",e=>{
 
 rollerStage.addEventListener("touchmove",e=>{
   if (!rollerReady || !rollerIsEngaged()) return;
-
   const currentY=e.touches[0].clientY;
   const movement=rollerTouchLastY-currentY;
-
   const canOpen=movement>0 && progress<1;
   const canClose=movement<0 && progress>0;
-
   if (canOpen || canClose) {
     e.preventDefault();
     moveRoller(movement/650);
-    rollerScrollLock();
   }
-
   rollerTouchLastY=currentY;
 },{passive:false});
 
-/* RESIZE */
+/* Keep canvas geometry correct after orientation or viewport changes */
 window.addEventListener("resize",resizeRoller);
-window.addEventListener("orientationchange",()=>{
-  setTimeout(resizeRoller,150);
-});
+window.addEventListener("orientationchange",()=>setTimeout(resizeRoller,150));
 </script>
 </body>
 </html>
