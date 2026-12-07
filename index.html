@@ -3,1478 +3,720 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#f7e8e2">
-<title>Mukadasa & Ishan | Nikah Invitation</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#550000">
+<title>Wedding Invitation | Mukadasa & Ishan</title>
 
 <style>
-:root{
-  --pink:#f7e8e2;
-  --ivory:#fffaf5;
-  --maroon:#641c2c;
-  --rose:#90273d;
-  --gold:#b99a70;
-  --brown:#76534e;
+:root {
+  --maroon: #550000;
+  --gold: #d6b46a;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-
-html{
-  background:var(--pink);
-  scroll-behavior:auto;
-  overflow-x:hidden;
-}
-
-body{
-  width:100%;
-  overflow-x:hidden;
-  background:var(--pink);
-  overscroll-behavior:none;
-  font-family:"Cormorant Garamond",serif;
-  color:var(--maroon);
-}
-
-section{position:relative;width:100%}
-
-/* GATE */
-.door-screen{
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  width:100%;
-  height:100vh;
-  height:100dvh;
-  display:flex;
-  overflow:hidden;
-  background:#eadbd3;
-  perspective:1400px;
-  cursor:pointer;
-}
-
-.door{
-  position:absolute;
-  top:0;
-  height:100%;
-  width:50%;
-  display:block;
-  object-fit:fill;
-  transition:transform 2.8s cubic-bezier(.77,0,.18,1);
-  will-change:transform;
-  backface-visibility:hidden;
-}
-
-.left-door{left:0;transform-origin:left center}
-.right-door{right:0;transform-origin:right center}
-
-.door-screen.open .left-door{transform:rotateY(-110deg)}
-.door-screen.open .right-door{transform:rotateY(110deg)}
-
-.door-screen.hide{
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .8s ease,visibility .8s;
-  pointer-events:none;
-}
-
-/* FIRST INVITATION */
-.first-section{
-  height:100svh;
-  min-height:520px;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:30px 18px 65px;
-  overflow:hidden;
-  background:var(--ivory) url("first.PNG") center center / 100% 100% no-repeat;
-}
-
-.first-content{
-  width:100%;
-  max-width:600px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  z-index:2;
-}
-
-.first-bismillah{
-  direction:rtl;
-  font-family:"Amiri",serif;
-  font-size:clamp(25px,6vw,37px);
-  line-height:1.5;
-  color:var(--maroon);
-  min-height:53px;
-  margin-bottom:15px;
-  opacity:0;
-  transition:opacity 1s ease;
-}
-
-.first-bismillah.show{opacity:1}
-
-.first-line{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(15px,3.8vw,20px);
-  line-height:1.55;
-  color:var(--maroon);
-  max-width:440px;
-  margin:5px auto;
-  opacity:0;
-  transform:translateY(12px);
-  transition:all 1s ease;
-}
-
-.first-line.show{opacity:1;transform:translateY(0)}
-
-.first-names{
-  font-family:"Great Vibes",cursive;
-  color:var(--maroon);
-  font-size:clamp(42px,10vw,68px);
-  line-height:1.22;
-  margin-top:15px;
-  opacity:0;
-  transform:translateY(12px);
-  transition:all 1.2s ease;
-}
-
-.first-names.show{opacity:1;transform:translateY(0)}
-.first-amp{display:block;font-size:.65em;line-height:1.1}
-
-.first-tying{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(18px,4.3vw,24px);
-  letter-spacing:2px;
-  color:var(--maroon);
-  margin-top:16px;
-  opacity:0;
-  transition:opacity 1s ease;
-}
-
-.first-tying.show{opacity:1}
-
-.scroll-cue{
-  position:absolute;
-  bottom:23px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  color:var(--maroon);
-  font-family:"DM Sans",sans-serif;
-  font-size:9px;
-  letter-spacing:3px;
-  opacity:0;
-  transition:opacity 1s;
-}
-
-.scroll-cue.show{opacity:.85}
-
-.scroll-arrow{
-  width:16px;
-  height:16px;
-  border-right:1px solid var(--gold);
-  border-bottom:1px solid var(--gold);
-  transform:rotate(45deg);
-  animation:arrowMove 1.5s infinite;
-}
-
-@keyframes arrowMove{
-  50%{transform:translateY(7px) rotate(45deg)}
-}
-
-/* ROLLER */
-.roller-section{
-  position:relative;
-  height:100svh;
-  min-height:520px;
-  width:100%;
-  overflow:hidden;
-  background:url("back.PNG") center / 100% 100% no-repeat;
-}
-
-.roller-stage{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  touch-action:none;
-  overscroll-behavior:none;
-}
-
-.roller-top{
-  position:absolute;
-  left:2%;
-  width:96%;
-  height:auto;
-  z-index:5;
-  display:block;
-}
-
-.paper-window{
-  position:absolute;
-  left:4%;
-  width:92%;
-  overflow:hidden;
-  z-index:2;
-  pointer-events:none;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.paper{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:auto;
-  display:block;
+html {
+  scroll-behavior: smooth;
+  background: var(--maroon);
 }
 
-.roller-bottom{
-  position:absolute;
-  left:2%;
-  width:96%;
-  height:auto;
-  z-index:6;
-  display:block;
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--maroon);
+  color: white;
+  font-family: Georgia, serif;
 }
 
-.invitation-content{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-evenly;
-  padding:2% 7% 3%;
-  gap:2px;
-  text-align:center;
-  z-index:4;
-  pointer-events:none;
+img, video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.logo-mark{
-  display:block;
-  flex:0 0 auto;
-  width:17%;
-  max-width:65px;
-  max-height:46px;
-  height:46px;
-  object-fit:contain;
-  object-position:center;
-  opacity:0;
-  visibility:hidden;
-  filter:blur(5px);
-  transition:opacity 1.1s ease,filter 1.1s ease,visibility 1.1s ease;
-  margin-top:5px;
-  margin-bottom:3px;
+video {
+  object-fit: contain;
 }
 
-.logo-mark.show{
-  opacity:1;
-  visibility:visible;
-  filter:blur(0);
-}
-
-.writing{
-  position:relative;
-  flex:0 0 auto;
-  width:100%;
-  text-align:center;
-  white-space:normal;
-  overflow-wrap:break-word;
-  line-height:1.2;
-  color:var(--brown);
-}
-
-.ghost{
-  display:block;
-  visibility:hidden;
-  width:100%;
-  white-space:pre-line;
-}
-
-.typed{
-  position:absolute;
-  inset:0;
-  width:100%;
-  display:block;
-  text-align:center;
-  white-space:pre-line;
-}
-
-.arabic{
-  font-family:"Amiri",serif;
-  font-size:clamp(16px,4.5vw,21px);
-  line-height:1.35;
-  color:#87263b;
-  direction:rtl;
-}
-
-.translation{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);
-  font-style:italic;
-  color:#77564e;
-}
-
-.blessing{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-  font-weight:600;
-  color:#9a3044;
-}
-
-.invite{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);
-  line-height:1.3;
-}
-
-.uniting{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);
-}
-
-.name{
-  font-family:"Great Vibes",cursive;
-  font-size:clamp(25px,7vw,33px);
-  line-height:1.15;
-  color:#90273d;
-}
-
-.bride-parents{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.55vw,12px);
-  line-height:1.3;
-}
+/* OPENING SCREEN */
 
-.groom-parents{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(8.5px,2.35vw,11px);
-  line-height:1.3;
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease;
 }
 
-.ampersand{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(20px,5.5vw,26px);
-  line-height:1;
-  color:#b18a58;
+#opening img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.closing-divider{
-  width:30%;
-  height:1px;
-  min-height:1px;
-  background:#b99a70;
-  flex:0 0 auto;
-  margin:2px auto;
+#openButton {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(85,0,0,.75);
+  color: #fff;
+  border: 1px solid #d6b46a;
+  padding: 13px 30px;
+  border-radius: 40px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
-.closing{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.5vw,11.5px);
-  line-height:1.25;
-  font-style:italic;
-  max-width:95%;
-  white-space:pre-line;
-}
-
-.roller-hint{
-  position:absolute;
-  left:0;
-  right:0;
-  top:75%;
-  text-align:center;
-  color:#791e32;
-  font-family:Georgia,serif;
-  font-size:13px;
-  letter-spacing:4px;
-  z-index:10;
-  pointer-events:none;
-  transition:opacity .3s;
-}
-
-.roller-hint.hide{opacity:0}
-
-@media(max-width:380px){
-  .invitation-content{padding-left:6%;padding-right:6%;gap:1px}
-  .name{font-size:25px}
-  .bride-parents{font-size:9px}
-  .groom-parents{font-size:8.5px}
-  .closing{font-size:9px;line-height:1.2}
-}
-
-/* FUNCTIONS */
-.function-section{
-  position:relative;
-  width:100%;
-  height:100svh;
-  min-height:0;
-  overflow:hidden;
-  background:#eadbd3;
-  isolation:isolate;
-}
-
-.function-stage{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  isolation:isolate;
-  z-index:2;
-  touch-action:none;
-  overscroll-behavior:none;
-}
-
-.functions-background{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center center;
-  z-index:0;
-  pointer-events:none;
-}
-
-.function-card{
-  position:relative;
-  width:min(86vw,480px);
-  max-width:86vw;
-  max-height:90svh;
-  background:rgba(255,250,245,.96);
-  border:1px solid var(--gold);
-  border-radius:4px;
-  padding:8px;
-  box-shadow:0 12px 35px rgba(74,14,23,.18);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  z-index:2;
-  transform:translateY(2vh);
-}
+/* INTRO VIDEO */
 
-.video-heading{
-  width:100%;
-  text-align:center;
-  font-family:"Great Vibes",cursive;
-  font-size:31px;
-  line-height:1.1;
-  color:var(--maroon);
-  padding:1px 0 6px;
-  flex-shrink:0;
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+  display: flex;
+  align-items: center;
 }
 
-/* VIDEO FRAME: EXACT VIDEO RATIO */
-.video-window{
-  position:relative;
-  width:min(100%, calc(46svh * var(--video-ratio, 1.7778)));
-  aspect-ratio:var(--video-ratio, 1.7778);
-  max-height:46svh;
-  overflow:hidden;
-  background:#211719;
-  border-radius:3px;
-  flex-shrink:0;
-  isolation:isolate;
+#intro video {
+  width: 100%;
+  max-height: 100%;
 }
 
-.function-video{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:contain;
-  object-position:center center;
-  background:#211719;
+#intro.show {
+  opacity: 1;
+  visibility: visible;
 }
 
-.function-video.outgoing-next{
-  animation:videoExitUp .65s cubic-bezier(.6,0,.4,1) forwards;
-  z-index:2;
+#intro.hide {
+  opacity: 0;
 }
 
-.function-video.incoming-next{
-  animation:videoEnterBottom .65s cubic-bezier(.2,.7,.2,1) forwards;
-  z-index:3;
-}
+/* MAIN WEBSITE */
 
-.function-video.outgoing-prev{
-  animation:videoExitDown .65s cubic-bezier(.6,0,.4,1) forwards;
-  z-index:2;
+#website {
+  display: none;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease;
 }
 
-.function-video.incoming-prev{
-  animation:videoEnterTop .65s cubic-bezier(.2,.7,.2,1) forwards;
-  z-index:3;
+#website.show {
+  display: block;
+  opacity: 1;
 }
 
-@keyframes videoExitUp{
-  from{transform:translateY(0);opacity:1}
-  to{transform:translateY(-100%);opacity:0}
-}
+/* FRONT VIDEO + OVERLAPPING PNG */
 
-@keyframes videoEnterBottom{
-  from{transform:translateY(100%);opacity:.4}
-  to{transform:translateY(0);opacity:1}
+.front-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 9vw;
 }
 
-@keyframes videoExitDown{
-  from{transform:translateY(0);opacity:1}
-  to{transform:translateY(100%);opacity:0}
+#frontVideo {
+  width: 100%;
 }
 
-@keyframes videoEnterTop{
-  from{transform:translateY(-100%);opacity:.4}
-  to{transform:translateY(0);opacity:1}
+.front-decoration {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  bottom: -9vw;
+  z-index: 2;
+  pointer-events: none;
 }
 
-.function-footer{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  min-height:46px;
-  padding:8px 1px 1px;
-  width:100%;
-  flex-shrink:0;
-}
+/* WELCOME INVITATION */
 
-.gold-button{
-  text-decoration:none;
-  border:1px solid var(--gold);
-  color:var(--maroon);
-  background:#f5dfe2;
-  padding:9px 13px;
-  border-radius:25px;
-  font-family:"DM Sans",sans-serif;
-  font-size:10px;
-  font-weight:500;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:5px;
-  white-space:nowrap;
-  box-shadow:0 3px 9px rgba(100,28,44,.10);
+.welcome-wrapper {
+  width: 100%;
+  position: relative;
+  line-height: 0;
 }
 
-.gold-button:active{
-  transform:scale(.96);
-  background:#efcfd5;
+.welcome-wrapper > img {
+  width: 100%;
 }
 
-.nikkah-hotspot{
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:36%;
-  height:22%;
-  z-index:8;
-  display:none;
-  background:transparent;
-  border:0;
-  outline:0;
-  -webkit-tap-highlight-color:transparent;
+.invitation-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76%;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--maroon);
+  font-size: clamp(9px, 2.65vw, 14px);
+  font-weight: normal;
+  overflow-wrap: break-word;
 }
 
-.nikkah-hotspot.show{display:block}
-
-.function-dots{
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  display:flex;
-  flex-direction:column;
-  gap:17px;
-  z-index:5;
+.invitation-text .arabic {
+  font-size: clamp(13px, 3.7vw, 19px);
+  direction: rtl;
+  margin-bottom: 5px;
 }
 
-.function-dot{
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  border:1px solid var(--gold);
-  background:rgba(255,255,255,.7);
-  transition:all .35s ease;
-  cursor:pointer;
-  padding:0;
+.invitation-text .english {
+  margin-bottom: 5px;
 }
 
-.function-dot.active{
-  background:var(--maroon);
-  transform:scale(1.35);
-  box-shadow:0 0 0 4px rgba(197,163,108,.25);
+.invitation-text .names {
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: bold;
+  line-height: 1.5;
+  margin: 5px 0;
 }
 
-.function-label{
-  position:absolute;
-  right:29px;
-  top:50%;
-  transform:translateY(-50%);
-  font-family:"DM Sans",sans-serif;
-  font-size:8px;
-  letter-spacing:1px;
-  color:var(--maroon);
-  writing-mode:vertical-rl;
-  opacity:.8;
-  z-index:5;
+.invitation-text .typed-line {
+  display: block;
+  min-height: 1.3em;
 }
-
-@media(max-width:480px){
-  .function-stage{padding-left:3px;padding-right:29px}
 
-  .function-card{
-    width:86vw;
-    max-width:86vw;
-    padding:7px;
-    transform:translateY(2vh);
-  }
-
-  .video-window{
-    width:min(100%, calc(46svh * var(--video-ratio, 1.7778)));
-    max-height:46svh;
-  }
-
-  .video-heading{font-size:29px;padding-bottom:5px}
-  .function-dots{right:7px}
-  .function-label{right:22px;font-size:7px}
-  .gold-button{font-size:9px;padding:8px 10px}
-  .function-footer{gap:6px;min-height:43px;padding-top:7px}
-}
+/* BLESSED IMAGE */
 
-@media(max-height:700px){
-  .function-card{transform:translateY(1vh)}
-  .video-window{
-    width:min(100%, calc(43svh * var(--video-ratio, 1.7778)));
-    max-height:43svh;
-  }
-  .video-heading{font-size:26px}
-  .function-footer{min-height:40px}
+.full-image {
+  width: 100%;
 }
 
 /* COUNTDOWN */
-.count-section{
-  min-height:100svh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--pink);
-  overflow:hidden;
+
+.countdown-wrapper {
+  width: 100%;
+  position: relative;
+  line-height: 0;
 }
 
-.count-container{
-  position:relative;
-  width:100%;
-  line-height:0;
+.countdown-wrapper img {
+  width: 100%;
 }
 
-.count-video{
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
+.countdown-numbers {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 6vw, 32px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-shadow: 0 1px 5px #000;
+  white-space: nowrap;
 }
 
-.count-number{
-  position:absolute;
-  top:79.5%;
-  transform:translate(-50%,-100%);
-  font-family:"Cormorant Garamond",serif;
-  font-weight:600;
-  font-size:clamp(16px,4vw,32px);
-  color:#4a0e17;
-  text-align:center;
-  font-variant-numeric:tabular-nums;
-  line-height:1;
-  min-width:25px;
+/* VIDEO EVENTS + INVISIBLE MAP LINKS */
+
+.event-video {
+  position: relative;
+  width: 100%;
+  line-height: 0;
 }
 
-#days{left:20.5%}
-#hours{left:39.8%}
-#minutes{left:60.2%}
-#seconds{left:79.5%}
+.event-video video {
+  width: 100%;
+}
+
+.hidden-map {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* LAST IMAGE */
+
+.last-image {
+  width: 100%;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .invitation-text {
+    width: 78%;
+  }
+}
 </style>
+
+<!-- Preload next video for a faster transition -->
+<link rel="preload" as="video" href="front.MOV">
+<link rel="preload" as="image" href="welcome.JPG">
 </head>
 
 <body>
 
-<div class="door-screen" id="doorScreen">
-  <img src="left.jpg" class="door left-door" alt="Left door">
-  <img src="right.jpg" class="door right-door" alt="Right door">
+<!-- 1. OPENING -->
+
+<div id="opening">
+  <img src="pic.jpg" alt="Wedding invitation opening">
+  <button id="openButton">TAP TO OPEN</button>
 </div>
 
-<section class="first-section" id="firstInvitation">
-  <div class="first-content">
-    <div class="first-bismillah" id="firstBismillah"></div>
+<!-- 2. INTRO VIDEO -->
 
-    <p class="first-line" id="firstBlessing">
-      Under the shade of the Masoomeen (a.s.)<br>
-      and by the grace of<br>
-      Almighty Allah
-    </p>
+<div id="intro">
+  <video id="introVideo" playsinline preload="auto">
+    <source src="env.MOV" type="video/quicktime">
+  </video>
+</div>
 
-    <div class="first-names" id="firstNames">
-      Mukadasa Daudani
-      <span class="first-amp">&</span>
-      Ishan Bhurani
-    </div>
+<!-- MAIN WEBSITE -->
 
-    <p class="first-tying" id="firstTying">Are tying the knot</p>
+<main id="website">
+
+  <!-- 3. FRONT VIDEO + PNG -->
+
+  <div class="front-wrapper">
+
+    <video id="frontVideo"
+      src="front.MOV"
+      playsinline
+      muted
+      loop
+      preload="auto">
+    </video>
+
+    <img class="front-decoration"
+      src="png.PNG"
+      alt="Wedding decoration">
+
   </div>
 
-  <div class="scroll-cue" id="firstScrollCue">
-    SCROLL TO EXPLORE
-    <div class="scroll-arrow"></div>
-  </div>
-</section>
+  <!-- 4. WELCOME INVITATION -->
 
-<section class="roller-section" id="rollerSection">
-  <main class="roller-stage" id="rollerStage">
-    <canvas id="top" class="roller-top"></canvas>
+  <section class="welcome-wrapper">
 
-    <div class="paper-window" id="paperWindow">
-      <canvas id="paper" class="paper"></canvas>
+    <img src="welcome.JPG" alt="Wedding invitation">
 
-      <div class="invitation-content" id="invitationContent">
-        <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
+    <div class="invitation-text" id="invitationText">
 
-        <div class="writing arabic" data-from="0.10" data-to="0.17">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
-        <div class="writing translation" data-from="0.18" data-to="0.23">And We created you in pairs.</div>
-        <div class="writing blessing" data-from="0.24" data-to="0.29">With the blessings of Masoomeen</div>
-        <div class="writing invite" data-from="0.30" data-to="0.37">We graciously invite you to grace the Nikah ceremony</div>
-        <div class="writing uniting" data-from="0.38" data-to="0.42">uniting</div>
-        <div class="writing name" data-from="0.43" data-to="0.50">Mukadasa Daudani</div>
-        <div class="writing bride-parents" data-from="0.51" data-to="0.56">(D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)</div>
-        <div class="writing ampersand" data-from="0.57" data-to="0.61">&#38;</div>
-        <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
-        <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
-        <div class="closing-divider"></div>
+      <div class="arabic typed-line"
+        data-text="وَخَلَقْنَاكُمْ أَزْوَاجًا"></div>
 
-        <div class="writing closing" data-from="0.81" data-to="0.89"
-          data-text="As they begin their journey with the blessings of&#10;love, faith, and barakah."></div>
-      </div>
+      <div class="english typed-line"
+        data-text="And We created you in pairs."></div>
+
+      <div class="typed-line"
+        data-text="With the blessings of Masoomeen"></div>
+
+      <div class="typed-line"
+        data-text="We graciously invite you to grace the Nikah ceremony uniting"></div>
+
+      <div class="names typed-line"
+        data-text="Mukadasa Daudari"></div>
+
+      <div class="typed-line"
+        data-text="(D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)"></div>
+
+      <div class="names typed-line"
+        data-text="&"></div>
+
+      <div class="names typed-line"
+        data-text="Ishan Bhurani"></div>
+
+      <div class="typed-line"
+        data-text="(S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)"></div>
+
+      <div class="typed-line"
+        data-text="As they begin their journey with the blessings of love, faith, and barakah."></div>
+
+    </div>
+  </section>
+
+  <!-- 5. BLESSED -->
+
+  <img class="full-image"
+    src="blessed.jpg"
+    alt="Blessed">
+
+  <!-- 6. COUNTDOWN -->
+
+  <section class="countdown-wrapper">
+
+    <img src="countdown.PNG" alt="Wedding countdown">
+
+    <div class="countdown-numbers" id="countdown">
+      00 : 00 : 00 : 00
     </div>
 
-    <canvas id="bottom" class="roller-bottom"></canvas>
-    <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
-  </main>
-</section>
+  </section>
 
-<section class="function-section" id="functions">
-  <div class="function-stage" id="functionStage">
+  <!-- 7. MILAD VIDEO + HIDDEN MAP -->
 
-    <img src="functions.JPG" class="functions-background" alt="Functions background">
+  <section class="event-video">
 
-    <div class="function-card" id="functionCard">
-      <div class="video-heading" id="videoHeading">Mehfil</div>
+    <video src="milad.MOV"
+      playsinline
+      muted
+      loop
+      autoplay
+      preload="auto">
+    </video>
 
-      <div class="video-window" id="videoWindow">
-        <video id="videoA" class="function-video" src="mehfil.MOV"
-          muted loop playsinline preload="metadata"></video>
+    <a class="hidden-map"
+      href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Khatrivad+Palitana+Gujarat+India"
+      target="_blank"
+      rel="noopener"
+      aria-label="Open Milad location">
+    </a>
 
-        <video id="videoB" class="function-video" muted loop playsinline
-          preload="none" style="visibility:hidden;"></video>
+  </section>
 
-        <a href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar+Gujarat+India"
-          target="_blank" rel="noopener" class="nikkah-hotspot"
-          id="nikkahHotspot" aria-label="Open Nikkah location in Google Maps"></a>
-      </div>
+  <!-- 8. HALDI VIDEO -->
 
-      <div class="function-footer" id="functionFooter">
-        <a class="gold-button"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehfil+-+Mukadasa+%26+Ishan&dates=20261217/20261218&details=Mehfil+celebration&location=Khoja+Masjid%2C+Khatrivad%2C+Palitana%2C+Gujarat%2C+India"
-          target="_blank" rel="noopener">♡ Add to Calendar</a>
+  <section class="event-video">
 
-        <a class="gold-button"
-          href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Khatrivad+Palitana+Gujarat+India"
-          target="_blank" rel="noopener">↗ Direction</a>
-      </div>
-    </div>
+    <video src="haldi.MOV"
+      playsinline
+      muted
+      loop
+      autoplay
+      preload="auto">
+    </video>
 
-    <div class="function-dots">
-      <button class="function-dot active" data-slide="0" aria-label="Mehfil"></button>
-      <button class="function-dot" data-slide="1" aria-label="Haldi"></button>
-      <button class="function-dot" data-slide="2" aria-label="Nikkah"></button>
-    </div>
+  </section>
 
-    <div class="function-label">OUR CELEBRATIONS</div>
-  </div>
-</section>
+  <!-- 9. NIKAH VIDEO + HIDDEN MAP -->
 
-<section class="count-section" id="countdown">
-  <div class="count-container">
-    <video class="count-video" id="countVideo" src="count.mov"
-      muted loop playsinline preload="none"></video>
+  <section class="event-video">
 
-    <div class="count-number" id="days">00</div>
-    <div class="count-number" id="hours">00</div>
-    <div class="count-number" id="minutes">00</div>
-    <div class="count-number" id="seconds">00</div>
-  </div>
-</section>
+    <video src="nik.MOV"
+      playsinline
+      muted
+      loop
+      autoplay
+      preload="auto">
+    </video>
+
+    <a class="hidden-map"
+      href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar+Gujarat+India"
+      target="_blank"
+      rel="noopener"
+      aria-label="Open Nikah location">
+    </a>
+
+  </section>
+
+  <!-- 10. LAST IMAGE -->
+
+  <img class="last-image"
+    src="last.JPG"
+    alt="Thank you">
+
+</main>
 
 <script>
-/* HELPERS */
-const $ = id => document.getElementById(id);
 
-function goToSection(section){
-  if(!section)return;
+/* OPEN INTRO VIDEO */
 
-  section.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
+const opening = document.getElementById("opening");
+const intro = document.getElementById("intro");
+const introVideo = document.getElementById("introVideo");
+const website = document.getElementById("website");
+const frontVideo = document.getElementById("frontVideo");
 
-function sectionIsActive(section){
-  const rect=section.getBoundingClientRect();
+document.getElementById("openButton").addEventListener("click", async () => {
 
-  return Math.abs(rect.top)<Math.max(60,window.innerHeight*.08) &&
-         rect.height>=window.innerHeight-100;
-}
+  opening.style.opacity = "0";
 
-/* GATE */
-const doorScreen=$("doorScreen");
-let doorOpened=false;
+  setTimeout(() => {
+    opening.style.display = "none";
+    intro.classList.add("show");
+  }, 1000);
 
-doorScreen.addEventListener("click",()=>{
-  if(doorOpened)return;
+  try {
+    await introVideo.play();
+  } catch(error) {
+    console.log("Intro video playback:", error);
+  }
 
-  doorOpened=true;
-  doorScreen.classList.add("open");
-
-  setTimeout(()=>{
-    doorScreen.classList.add("hide");
-
-    setTimeout(()=>{
-      doorScreen.style.display="none";
-      startFirstInvitation();
-    },850);
-  },2700);
 });
 
-/* FIRST INVITATION TYPEWRITER */
-const firstBismillah=$("firstBismillah");
-const arabicBismillah="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+/* WHEN INTRO ENDS, REVEAL FRONT */
 
-function startFirstInvitation(){
-  firstBismillah.classList.add("show");
+introVideo.addEventListener("ended", () => {
 
-  let index=0;
+  intro.classList.add("hide");
 
-  function typeArabic(){
-    if(index<=arabicBismillah.length){
-      firstBismillah.textContent=arabicBismillah.substring(0,index);
-      index++;
-      setTimeout(typeArabic,100);
-    }else{
-      setTimeout(()=>$("firstBlessing").classList.add("show"),400);
-      setTimeout(()=>$("firstNames").classList.add("show"),1450);
-      setTimeout(()=>$("firstTying").classList.add("show"),2700);
-      setTimeout(()=>$("firstScrollCue").classList.add("show"),3700);
+  setTimeout(async () => {
+
+    intro.style.display = "none";
+    website.style.display = "block";
+
+    requestAnimationFrame(() => {
+      website.classList.add("show");
+    });
+
+    try {
+      await frontVideo.play();
+    } catch(error) {
+      console.log("Front video playback:", error);
     }
-  }
 
-  typeArabic();
-}
+    startTyping();
 
-/* ROLLER SETUP */
-const rollerStage=$("rollerStage");
-const rollerSection=$("rollerSection");
-const topCanvas=$("top");
-const paperCanvas=$("paper");
-const bottomCanvas=$("bottom");
-const paperWindow=$("paperWindow");
-const logoMark=$("logoMark");
-const rollerHint=$("rollerHint");
-const invitationContent=$("invitationContent");
+  }, 1100);
 
-const fullImage=new Image();
-fullImage.src="full.PNG";
-
-let progress=0;
-let rollerReady=false;
-let topHeight=0;
-let paperHeight=0;
-let bottomHeight=0;
-
-const TOP_END=.22;
-const PAPER_START=.22;
-const PAPER_END=.82;
-const BOTTOM_START=.82;
-
-function cropRoller(canvas,start,end){
-  const ctx=canvas.getContext("2d");
-  const W=fullImage.naturalWidth;
-  const H=fullImage.naturalHeight;
-  const y=Math.round(H*start);
-  const h=Math.round(H*end)-y;
-
-  canvas.width=W;
-  canvas.height=h;
-
-  ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
-}
-
-const writings=[...document.querySelectorAll("#invitationContent .writing")];
-
-const writingData=writings.map(el=>{
-  const original=el.dataset.text!==undefined
-    ?el.dataset.text
-    :el.textContent.trim();
-
-  el.innerHTML="";
-
-  const ghost=document.createElement("span");
-  ghost.className="ghost";
-  ghost.textContent=original;
-
-  const typed=document.createElement("span");
-  typed.className="typed";
-
-  el.appendChild(ghost);
-  el.appendChild(typed);
-
-  return{
-    typed,
-    chars:Array.from(original),
-    from:Number(el.dataset.from),
-    to:Number(el.dataset.to)
-  };
 });
 
-function updateTyping(){
-  writingData.forEach(item=>{
-    const duration=item.to-item.from;
-    let amount=(progress-item.from)/duration;
+/* TYPEWRITER WORD BY WORD */
 
-    amount=Math.max(0,Math.min(1,amount));
+let typingStarted = false;
 
-    const visibleChars=Math.floor(amount*item.chars.length);
-    item.typed.textContent=item.chars.slice(0,visibleChars).join("");
-  });
-}
+async function startTyping() {
 
-fullImage.onload=()=>{
-  cropRoller(topCanvas,0,TOP_END);
-  cropRoller(paperCanvas,PAPER_START,PAPER_END);
-  cropRoller(bottomCanvas,BOTTOM_START,1);
+  if (typingStarted) return;
+  typingStarted = true;
 
-  rollerReady=true;
-  resizeRoller();
-};
-
-fullImage.onerror=()=>{
-  console.error("full.PNG not found. Check filename and letter case.");
-};
-
-function resizeRoller(){
-  if(!rollerReady)return;
-
-  const W=rollerStage.clientWidth;
-
-  topHeight=topCanvas.height*(W*.96/topCanvas.width);
-  bottomHeight=bottomCanvas.height*(W*.96/bottomCanvas.width);
-  paperHeight=paperCanvas.height*(W*.92/paperCanvas.width);
-
-  invitationContent.style.height=paperHeight+"px";
-
-  updateRoller();
-}
-
-function updateRoller(){
-  if(!rollerReady)return;
-
-  const H=rollerStage.clientHeight;
-  const closedHeight=topHeight+bottomHeight-5;
-  const closedTop=(H-closedHeight)/2;
-  const fullHeight=topHeight+paperHeight+bottomHeight-10;
-  const openTop=Math.max(8,(H-fullHeight)/2);
-  const currentTop=closedTop+(openTop-closedTop)*progress;
-
-  topCanvas.style.top=currentTop+"px";
-
-  const paperTop=currentTop+topHeight-4;
-  paperWindow.style.top=paperTop+"px";
-
-  const visibleHeight=paperHeight*progress;
-  paperWindow.style.height=visibleHeight+"px";
-
-  bottomCanvas.style.top=(paperTop+visibleHeight-4)+"px";
-
-  if(progress>=.025)logoMark.classList.add("show");
-  else logoMark.classList.remove("show");
-
-  updateTyping();
-
-  if(progress>.015)rollerHint.classList.add("hide");
-  else rollerHint.classList.remove("hide");
-}
-
-function moveRoller(amount){
-  progress=Math.max(0,Math.min(1,progress+amount));
-  updateRoller();
-}
-
-/*
-  ROLLER WHEEL:
-  Scroll down opens the roller.
-  Scroll up closes it.
-  At fully open/closed, a separate new gesture
-  moves to the previous or next section.
-*/
-let rollerWheelAtEdge=false;
-let rollerWheelTimer=null;
-
-function holdRollerEdge(){
-  rollerWheelAtEdge=true;
-  clearTimeout(rollerWheelTimer);
-
-  rollerWheelTimer=setTimeout(()=>{
-    rollerWheelAtEdge=false;
-  },280);
-}
-
-window.addEventListener("wheel",e=>{
-  if(!rollerReady || !sectionIsActive(rollerSection))return;
-
-  const direction=Math.sign(e.deltaY);
-  if(!direction)return;
-
-  e.preventDefault();
-
-  if(rollerWheelAtEdge){
-    clearTimeout(rollerWheelTimer);
-    rollerWheelTimer=setTimeout(()=>{
-      rollerWheelAtEdge=false;
-    },280);
-    return;
-  }
-
-  if(direction>0 && progress>=.999){
-    holdRollerEdge();
-    goToSection($("functions"));
-    return;
-  }
-
-  if(direction<0 && progress<=.001){
-    holdRollerEdge();
-    goToSection($("firstInvitation"));
-    return;
-  }
-
-  moveRoller(e.deltaY/850);
-
-  if(progress>=.999 || progress<=.001){
-    holdRollerEdge();
-  }
-},{passive:false});
-
-/* ROLLER TOUCH: finger movement controls the roller */
-let rollerTouchLastY=0;
-let rollerTouchMoved=false;
-let rollerTouchDirection=0;
-
-rollerStage.addEventListener("touchstart",e=>{
-  if(!rollerReady || !sectionIsActive(rollerSection))return;
-
-  rollerTouchLastY=e.touches[0].clientY;
-  rollerTouchMoved=false;
-  rollerTouchDirection=0;
-},{passive:true});
-
-rollerStage.addEventListener("touchmove",e=>{
-  if(!rollerReady || !sectionIsActive(rollerSection))return;
-
-  /* Stop native page scrolling while the roller is active */
-  e.preventDefault();
-
-  const currentY=e.touches[0].clientY;
-  const movement=rollerTouchLastY-currentY;
-
-  if(Math.abs(movement)<1)return;
-
-  rollerTouchMoved=true;
-  rollerTouchDirection=movement>0?1:-1;
-
-  /*
-    Finger moves up = open.
-    Finger moves down = close.
-    At the boundaries, keep the page pinned;
-    navigation happens on touchend.
-  */
-  if((movement>0 && progress<.999) ||
-     (movement<0 && progress>.001)){
-    moveRoller(movement/650);
-  }
-
-  rollerTouchLastY=currentY;
-},{passive:false});
-
-rollerStage.addEventListener("touchend",()=>{
-  if(!rollerTouchMoved)return;
-
-  if(rollerTouchDirection>0 && progress>=.999){
-    goToSection($("functions"));
-  }else if(rollerTouchDirection<0 && progress<=.001){
-    goToSection($("firstInvitation"));
-  }
-
-  rollerTouchMoved=false;
-  rollerTouchDirection=0;
-},{passive:true});
-
-rollerStage.addEventListener("touchcancel",()=>{
-  rollerTouchMoved=false;
-  rollerTouchDirection=0;
-},{passive:true});
-
-window.addEventListener("resize",resizeRoller);
-
-/* FUNCTIONS VIDEO SYSTEM */
-const slides=[
-  {name:"Mehfil",video:"mehfil.MOV"},
-  {name:"Haldi",video:"haldi.MOV"},
-  {name:"Nikkah",video:"nikkah.MOV"}
-];
-
-const videoA=$("videoA");
-const videoB=$("videoB");
-const videoWindow=$("videoWindow");
-const videoHeading=$("videoHeading");
-const functionFooter=$("functionFooter");
-const nikkahHotspot=$("nikkahHotspot");
-const functionStage=$("functionStage");
-const functionSection=$("functions");
-const dots=document.querySelectorAll(".function-dot");
-
-let activeSlide=0;
-let currentVideo=videoA;
-let nextVideo=videoB;
-let transitionBusy=false;
-let functionsVisible=false;
-
-/* Use the actual dimensions of each video */
-function fitVideoFrame(video){
-  if(!video.videoWidth || !video.videoHeight)return;
-
-  const ratio=video.videoWidth/video.videoHeight;
-  videoWindow.style.setProperty("--video-ratio",ratio);
-}
-
-videoA.addEventListener("loadedmetadata",()=>fitVideoFrame(videoA));
-videoB.addEventListener("loadedmetadata",()=>fitVideoFrame(videoB));
-
-function updateFunctionControls(index){
-  videoHeading.textContent=slides[index].name;
-
-  dots.forEach((dot,i)=>{
-    dot.classList.toggle("active",i===index);
-  });
-
-  if(index===0){
-    functionFooter.style.display="flex";
-    nikkahHotspot.classList.remove("show");
-  }else{
-    functionFooter.style.display="none";
-
-    if(index===2)nikkahHotspot.classList.add("show");
-    else nikkahHotspot.classList.remove("show");
-  }
-}
-
-function playCurrentVideo(){
-  if(functionsVisible && currentVideo){
-    currentVideo.play().catch(()=>{});
-  }
-}
-
-function pauseFunctionVideos(){
-  videoA.pause();
-  videoB.pause();
-}
-
-/* One swipe changes only one video */
-function changeFunction(index){
-  index=Math.max(0,Math.min(2,index));
-
-  if(index===activeSlide || transitionBusy)return;
-
-  transitionBusy=true;
-
-  const direction=index>activeSlide?"next":"prev";
-  const oldVideo=currentVideo;
-  const newVideo=nextVideo;
-  const slide=slides[index];
-
-  oldVideo.pause();
-  newVideo.pause();
-
-  newVideo.removeAttribute("src");
-  newVideo.load();
-
-  newVideo.src=slide.video;
-  newVideo.muted=true;
-  newVideo.loop=true;
-  newVideo.playsInline=true;
-  newVideo.style.visibility="visible";
-
-  oldVideo.classList.remove(
-    "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
+  const lines = document.querySelectorAll(
+    "#invitationText .typed-line"
   );
 
-  newVideo.classList.remove(
-    "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
+  for (const line of lines) {
+
+    const text = line.dataset.text;
+    const words = text.split(" ");
+
+    for (let i = 0; i < words.length; i++) {
+
+      line.textContent += (i === 0 ? "" : " ") + words[i];
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 105)
+      );
+
+    }
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 180)
+    );
+
+  }
+}
+
+/* COUNTDOWN TO 17 DECEMBER 2026 */
+
+const weddingDate = new Date("2026-12-17T00:00:00");
+
+function updateCountdown() {
+
+  let distance = weddingDate.getTime() - Date.now();
+
+  if (distance < 0) distance = 0;
+
+  const days = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
   );
 
-  let started=false;
+  const hours = Math.floor(
+    (distance / (1000 * 60 * 60)) % 24
+  );
 
-  function startTransition(){
-    if(started)return;
-    started=true;
+  const minutes = Math.floor(
+    (distance / (1000 * 60)) % 60
+  );
 
-    activeSlide=index;
-    updateFunctionControls(index);
+  const seconds = Math.floor(
+    (distance / 1000) % 60
+  );
 
-    fitVideoFrame(newVideo);
+  const pad = n => String(n).padStart(2, "0");
 
-    oldVideo.classList.add(
-      direction==="next"?"outgoing-next":"outgoing-prev"
-    );
+  document.getElementById("countdown").textContent =
+    `${pad(days)} : ${pad(hours)} : ${pad(minutes)} : ${pad(seconds)}`;
 
-    newVideo.classList.add(
-      direction==="next"?"incoming-next":"incoming-prev"
-    );
-
-    if(functionsVisible){
-      newVideo.play().catch(()=>{});
-    }
-
-    setTimeout(()=>{
-      oldVideo.pause();
-
-      oldVideo.classList.remove(
-        "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
-      );
-
-      oldVideo.style.visibility="hidden";
-
-      newVideo.classList.remove(
-        "incoming-next","outgoing-next","incoming-prev","outgoing-prev"
-      );
-
-      newVideo.style.visibility="visible";
-
-      currentVideo=newVideo;
-      nextVideo=oldVideo;
-      transitionBusy=false;
-    },700);
-  }
-
-  if(newVideo.readyState>=2){
-    startTransition();
-  }else{
-    newVideo.addEventListener("loadeddata",startTransition,{once:true});
-
-    newVideo.addEventListener("error",()=>{
-      console.error("Video could not load:",slide.video);
-      transitionBusy=false;
-    },{once:true});
-
-    newVideo.load();
-  }
-}
-
-updateFunctionControls(0);
-
-videoA.muted=true;
-videoA.playsInline=true;
-videoA.loop=true;
-videoB.style.visibility="hidden";
-
-/*
-  FUNCTIONS WHEEL:
-  Every new wheel gesture changes one video.
-  All momentum events are blocked until the wheel stops.
-*/
-let functionWheelLocked=false;
-let functionWheelResetTimer=null;
-
-function resetFunctionWheelLock(){
-  clearTimeout(functionWheelResetTimer);
-
-  functionWheelResetTimer=setTimeout(()=>{
-    functionWheelLocked=false;
-  },700);
-}
-
-window.addEventListener("wheel",e=>{
-  if(!sectionIsActive(functionSection))return;
-
-  const direction=Math.sign(e.deltaY);
-  if(!direction)return;
-
-  /* Always block native page scrolling in Functions */
-  e.preventDefault();
-
-  if(functionWheelLocked){
-    resetFunctionWheelLock();
-    return;
-  }
-
-  functionWheelLocked=true;
-  resetFunctionWheelLock();
-
-  if(transitionBusy)return;
-
-  /* Last slide: next separate gesture goes to Countdown */
-  if(direction>0 && activeSlide===2){
-    goToSection($("countdown"));
-    return;
-  }
-
-  /* First slide: previous separate gesture goes to Roller */
-  if(direction<0 && activeSlide===0){
-    goToSection(rollerSection);
-    return;
-  }
-
-  changeFunction(activeSlide+direction);
-},{passive:false});
-
-/*
-  FUNCTIONS TOUCH:
-  A swipe up = next video.
-  A swipe down = previous video.
-  At the ends, a new swipe navigates to the next section.
-*/
-let functionTouchStartY=0;
-let functionTouchDirection=0;
-let functionTouchConsumed=false;
-
-functionStage.addEventListener("touchstart",e=>{
-  if(!sectionIsActive(functionSection))return;
-
-  functionTouchStartY=e.touches[0].clientY;
-  functionTouchDirection=0;
-  functionTouchConsumed=false;
-},{passive:true});
-
-functionStage.addEventListener("touchmove",e=>{
-  if(!sectionIsActive(functionSection))return;
-
-  /* Keep Functions background pinned */
-  e.preventDefault();
-
-  const currentY=e.touches[0].clientY;
-  const distance=functionTouchStartY-currentY;
-
-  if(Math.abs(distance)<45)return;
-  if(functionTouchConsumed)return;
-
-  functionTouchConsumed=true;
-  functionTouchDirection=distance>0?1:-1;
-},{passive:false});
-
-functionStage.addEventListener("touchend",()=>{
-  if(!functionTouchConsumed)return;
-
-  if(!transitionBusy){
-    if(functionTouchDirection>0 && activeSlide===2){
-      goToSection($("countdown"));
-    }else if(functionTouchDirection<0 && activeSlide===0){
-      goToSection(rollerSection);
-    }else{
-      changeFunction(activeSlide+functionTouchDirection);
-    }
-  }
-
-  functionTouchConsumed=false;
-  functionTouchDirection=0;
-},{passive:true});
-
-functionStage.addEventListener("touchcancel",()=>{
-  functionTouchConsumed=false;
-  functionTouchDirection=0;
-},{passive:true});
-
-/* DOT NAVIGATION */
-dots.forEach((dot,index)=>{
-  dot.addEventListener("click",e=>{
-    e.stopPropagation();
-
-    if(!sectionIsActive(functionSection) || transitionBusy)return;
-
-    changeFunction(index);
-  });
-});
-
-/* PLAY ONLY WHEN FUNCTIONS ARE VISIBLE */
-const functionObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    functionsVisible=entry.isIntersecting;
-
-    if(functionsVisible)playCurrentVideo();
-    else pauseFunctionVideos();
-  });
-},{threshold:.05});
-
-functionObserver.observe(functionSection);
-
-/* COUNTDOWN */
-const targetDate=new Date("2026-12-17T20:00:00+05:30").getTime();
-
-function updateCountdown(){
-  let difference=targetDate-Date.now();
-
-  if(difference<0)difference=0;
-
-  const days=Math.floor(difference/(1000*60*60*24));
-  const hours=Math.floor((difference/(1000*60*60))%24);
-  const minutes=Math.floor((difference/(1000*60))%60);
-  const seconds=Math.floor((difference/1000)%60);
-
-  $("days").textContent=String(days).padStart(2,"0");
-  $("hours").textContent=String(hours).padStart(2,"0");
-  $("minutes").textContent=String(minutes).padStart(2,"0");
-  $("seconds").textContent=String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
-/* COUNT VIDEO VISIBILITY */
-const countVideo=$("countVideo");
-const countSection=$("countdown");
+/* SELECTIVE RED COLOUR CORRECTION
+   Images only. Videos are NOT modified.
+   Harmonizes red tones towards #550000.
+*/
 
-const countObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting)countVideo.play().catch(()=>{});
-    else countVideo.pause();
-  });
-},{threshold:.2});
+function rgbToHsl(r, g, b) {
 
-countObserver.observe(countSection);
+  r /= 255;
+  g /= 255;
+  b /= 255;
 
-videoB.pause();
-countVideo.pause();
+  const max = Math.max(r,g,b);
+  const min = Math.min(r,g,b);
+
+  let h, s;
+  let l = (max + min) / 2;
+
+  if (max === min) {
+    h = s = 0;
+  } else {
+
+    const d = max - min;
+
+    s = l > 0.5
+      ? d / (2 - max - min)
+      : d / (max + min);
+
+    switch(max) {
+      case r:
+        h = (g - b) / d + (g < b ? 6 : 0);
+        break;
+      case g:
+        h = (b - r) / d + 2;
+        break;
+      default:
+        h = (r - g) / d + 4;
+    }
+
+    h /= 6;
+  }
+
+  return [h * 360, s, l];
+}
+
+function hslToRgb(h, s, l) {
+
+  h /= 360;
+
+  const hue = (p, q, t) => {
+
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+
+    if (t < 1/6) return p + (q-p)*6*t;
+    if (t < 1/2) return q;
+    if (t < 2/3) return p + (q-p)*(2/3-t)*6;
+
+    return p;
+  };
+
+  let r, g, b;
+
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+
+    const q = l < 0.5
+      ? l * (1+s)
+      : l + s - l*s;
+
+    const p = 2*l-q;
+
+    r = hue(p,q,h+1/3);
+    g = hue(p,q,h);
+    b = hue(p,q,h-1/3);
+  }
+
+  return [
+    Math.round(r*255),
+    Math.round(g*255),
+    Math.round(b*255)
+  ];
+}
+
+function correctRed(image) {
+
+  if (image.dataset.corrected === "yes") return;
+
+  if (!image.complete || !image.naturalWidth) return;
+
+  try {
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true
+    });
+
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    ctx.drawImage(image, 0, 0);
+
+    const pixels = ctx.getImageData(
+      0, 0, canvas.width, canvas.height
+    );
+
+    const data = pixels.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+
+      if (data[i+3] === 0) continue;
+
+      const [h,s,l] = rgbToHsl(
+        data[i],
+        data[i+1],
+        data[i+2]
+      );
+
+      const isRed = (h <= 22 || h >= 338) && s > 0.25;
+
+      if (isRed) {
+
+        const newLightness = Math.max(
+          0.075,
+          Math.min(0.24, l * 0.48)
+        );
+
+        const [r,g,b] = hslToRgb(
+          0,
+          Math.max(0.72, s),
+          newLightness
+        );
+
+        data[i] = r;
+        data[i+1] = g;
+        data[i+2] = b;
+      }
+    }
+
+    ctx.putImageData(pixels, 0, 0);
+
+    image.src = canvas.toDataURL("image/png");
+    image.dataset.corrected = "yes";
+
+  } catch(error) {
+    console.warn("Image colour correction failed:", error);
+  }
+}
+
+function processImages() {
+
+  document.querySelectorAll("#website img, #opening img")
+    .forEach(img => {
+
+      if (img.complete) {
+        correctRed(img);
+      } else {
+        img.addEventListener("load", () => correctRed(img), {
+          once: true
+        });
+      }
+
+    });
+}
+
+window.addEventListener("load", processImages);
+
 </script>
 
 </body>
