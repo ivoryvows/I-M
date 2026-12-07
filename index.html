@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --pink:#f7e8e2;
   --ivory:#fffaf5;
   --maroon:#641c2c;
@@ -20,184 +20,393 @@
   --gold:#b99a70;
   --brown:#76534e;
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto;background:var(--pink)}
-body{
-  width:100%;overflow-x:hidden;background:var(--pink);
-  overscroll-behavior-x:none;font-family:"Cormorant Garamond",serif;
-  color:var(--maroon)
+
+html{
+  background:var(--pink);
+  scroll-behavior:auto;
+  overflow-x:hidden;
 }
+
+body{
+  width:100%;
+  overflow-x:hidden;
+  background:var(--pink);
+  overscroll-behavior-x:none;
+  font-family:"Cormorant Garamond",serif;
+  color:var(--maroon);
+}
+
 section{position:relative;width:100%}
 
 /* GATE */
 .door-screen{
-  position:fixed;inset:0;z-index:10000;width:100%;
-  height:100vh;height:100dvh;display:flex;overflow:hidden;
-  background:#eadbd3;perspective:1400px;cursor:pointer
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  overflow:hidden;
+  background:#eadbd3;
+  perspective:1400px;
+  cursor:pointer;
 }
+
 .door{
-  position:absolute;top:0;height:100%;width:50%;
-  display:block;object-fit:fill;
+  position:absolute;
+  top:0;
+  height:100%;
+  width:50%;
+  display:block;
+  object-fit:fill;
   transition:transform 2.8s cubic-bezier(.77,0,.18,1);
-  will-change:transform;backface-visibility:hidden
+  will-change:transform;
+  backface-visibility:hidden;
 }
+
 .left-door{left:0;transform-origin:left center}
 .right-door{right:0;transform-origin:right center}
+
 .door-screen.open .left-door{transform:rotateY(-110deg)}
 .door-screen.open .right-door{transform:rotateY(110deg)}
+
 .door-screen.hide{
-  opacity:0;visibility:hidden;
+  opacity:0;
+  visibility:hidden;
   transition:opacity .8s ease,visibility .8s;
-  pointer-events:none
+  pointer-events:none;
 }
 
 /* FIRST INVITATION */
 .first-section{
-  height:100svh;min-height:520px;width:100%;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:30px 18px 65px;overflow:hidden;
-  background:var(--ivory) url("first.PNG") center center / 100% 100% no-repeat
+  height:100svh;
+  min-height:520px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px 18px 65px;
+  overflow:hidden;
+  background:var(--ivory) url("first.PNG") center center / 100% 100% no-repeat;
 }
+
 .first-content{
-  width:100%;max-width:600px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;position:relative;z-index:2
+  width:100%;
+  max-width:600px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:2;
 }
+
 .first-bismillah{
-  direction:rtl;font-family:"Amiri",serif;
-  font-size:clamp(25px,6vw,37px);line-height:1.5;color:var(--maroon);
-  min-height:53px;margin-bottom:15px;opacity:0;transition:opacity 1s ease
+  direction:rtl;
+  font-family:"Amiri",serif;
+  font-size:clamp(25px,6vw,37px);
+  line-height:1.5;
+  color:var(--maroon);
+  min-height:53px;
+  margin-bottom:15px;
+  opacity:0;
+  transition:opacity 1s ease;
 }
+
 .first-bismillah.show{opacity:1}
+
 .first-line{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(15px,3.8vw,20px);line-height:1.55;
-  color:var(--maroon);max-width:440px;margin:5px auto;
-  opacity:0;transform:translateY(12px);transition:all 1s ease
+  font-size:clamp(15px,3.8vw,20px);
+  line-height:1.55;
+  color:var(--maroon);
+  max-width:440px;
+  margin:5px auto;
+  opacity:0;
+  transform:translateY(12px);
+  transition:all 1s ease;
 }
+
 .first-line.show{opacity:1;transform:translateY(0)}
+
 .first-names{
-  font-family:"Great Vibes",cursive;color:var(--maroon);
-  font-size:clamp(42px,10vw,68px);line-height:1.22;
-  margin-top:15px;opacity:0;transform:translateY(12px);
-  transition:all 1.2s ease
+  font-family:"Great Vibes",cursive;
+  color:var(--maroon);
+  font-size:clamp(42px,10vw,68px);
+  line-height:1.22;
+  margin-top:15px;
+  opacity:0;
+  transform:translateY(12px);
+  transition:all 1.2s ease;
 }
+
 .first-names.show{opacity:1;transform:translateY(0)}
 .first-amp{display:block;font-size:.65em;line-height:1.1}
+
 .first-tying{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(18px,4.3vw,24px);letter-spacing:2px;
-  color:var(--maroon);margin-top:16px;opacity:0;transition:opacity 1s ease
+  font-size:clamp(18px,4.3vw,24px);
+  letter-spacing:2px;
+  color:var(--maroon);
+  margin-top:16px;
+  opacity:0;
+  transition:opacity 1s ease;
 }
+
 .first-tying.show{opacity:1}
+
 .scroll-cue{
-  position:absolute;bottom:23px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  color:var(--maroon);font-family:"DM Sans",sans-serif;
-  font-size:9px;letter-spacing:3px;opacity:0;transition:opacity 1s
+  position:absolute;
+  bottom:23px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  color:var(--maroon);
+  font-family:"DM Sans",sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  opacity:0;
+  transition:opacity 1s;
 }
+
 .scroll-cue.show{opacity:.85}
+
 .scroll-arrow{
-  width:16px;height:16px;border-right:1px solid var(--gold);
+  width:16px;
+  height:16px;
+  border-right:1px solid var(--gold);
   border-bottom:1px solid var(--gold);
-  transform:rotate(45deg);animation:arrowMove 1.5s infinite
+  transform:rotate(45deg);
+  animation:arrowMove 1.5s infinite;
 }
-@keyframes arrowMove{50%{transform:translateY(7px) rotate(45deg)}}
+
+@keyframes arrowMove{
+  50%{transform:translateY(7px) rotate(45deg)}
+}
 
 /* ROLLING INVITATION */
 .roller-section{
-  position:relative;height:100svh;min-height:520px;width:100%;
-  overflow:hidden;background:url("back.PNG") center / 100% 100% no-repeat
+  position:relative;
+  height:100svh;
+  min-height:520px;
+  width:100%;
+  overflow:hidden;
+  background:url("back.PNG") center / 100% 100% no-repeat;
 }
+
 .roller-stage{
-  position:absolute;inset:0;width:100%;height:100%;
-  overflow:hidden;touch-action:pan-y;overscroll-behavior:contain
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  touch-action:none;
+  overscroll-behavior:contain;
 }
+
 .roller-top{
-  position:absolute;left:2%;width:96%;height:auto;z-index:5;display:block
+  position:absolute;
+  left:2%;
+  width:96%;
+  height:auto;
+  z-index:5;
+  display:block;
 }
+
 .paper-window{
-  position:absolute;left:4%;width:92%;overflow:hidden;
-  z-index:2;pointer-events:none
+  position:absolute;
+  left:4%;
+  width:92%;
+  overflow:hidden;
+  z-index:2;
+  pointer-events:none;
 }
+
 .paper{
-  position:absolute;top:0;left:0;width:100%;height:auto;display:block
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:auto;
+  display:block;
 }
+
 .roller-bottom{
-  position:absolute;left:2%;width:96%;height:auto;z-index:6;display:block
+  position:absolute;
+  left:2%;
+  width:96%;
+  height:auto;
+  z-index:6;
+  display:block;
 }
+
 .invitation-content{
-  position:absolute;top:0;left:0;width:100%;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:space-evenly;padding:2% 7% 3%;
-  gap:2px;text-align:center;z-index:4;pointer-events:none
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-evenly;
+  padding:2% 7% 3%;
+  gap:2px;
+  text-align:center;
+  z-index:4;
+  pointer-events:none;
 }
+
 .logo-mark{
-  display:block;flex:0 0 auto;width:17%;max-width:65px;
-  max-height:46px;height:46px;object-fit:contain;
-  object-position:center;opacity:0;visibility:hidden;filter:blur(5px);
+  display:block;
+  flex:0 0 auto;
+  width:17%;
+  max-width:65px;
+  max-height:46px;
+  height:46px;
+  object-fit:contain;
+  object-position:center;
+  opacity:0;
+  visibility:hidden;
+  filter:blur(5px);
   transition:opacity 1.1s ease,filter 1.1s ease,visibility 1.1s ease;
-  margin-top:5px;margin-bottom:3px
+  margin-top:5px;
+  margin-bottom:3px;
 }
-.logo-mark.show{opacity:1;visibility:visible;filter:blur(0)}
+
+.logo-mark.show{
+  opacity:1;
+  visibility:visible;
+  filter:blur(0);
+}
+
 .writing{
-  position:relative;flex:0 0 auto;width:100%;text-align:center;
-  white-space:normal;overflow-wrap:break-word;line-height:1.2;color:var(--brown)
+  position:relative;
+  flex:0 0 auto;
+  width:100%;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:break-word;
+  line-height:1.2;
+  color:var(--brown);
 }
+
 .ghost{
-  display:block;visibility:hidden;width:100%;white-space:pre-line
+  display:block;
+  visibility:hidden;
+  width:100%;
+  white-space:pre-line;
 }
+
 .typed{
-  position:absolute;inset:0;width:100%;display:block;
-  text-align:center;white-space:pre-line
+  position:absolute;
+  inset:0;
+  width:100%;
+  display:block;
+  text-align:center;
+  white-space:pre-line;
 }
+
 .arabic{
-  font-family:"Amiri",serif;font-size:clamp(16px,4.5vw,21px);
-  line-height:1.35;color:#87263b;direction:rtl
+  font-family:"Amiri",serif;
+  font-size:clamp(16px,4.5vw,21px);
+  line-height:1.35;
+  color:#87263b;
+  direction:rtl;
 }
+
 .translation{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);font-style:italic;color:#77564e
+  font-size:clamp(11px,3vw,14px);
+  font-style:italic;
+  color:#77564e;
 }
+
 .blessing{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(12px,3.2vw,15px);font-weight:600;color:#9a3044
+  font-size:clamp(12px,3.2vw,15px);
+  font-weight:600;
+  color:#9a3044;
 }
+
 .invite{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(11px,3vw,14px);line-height:1.3
+  font-size:clamp(11px,3vw,14px);
+  line-height:1.3;
 }
-.uniting{font-family:"Cormorant Garamond",serif;font-size:clamp(12px,3.2vw,15px)}
+
+.uniting{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(12px,3.2vw,15px);
+}
+
 .name{
-  font-family:"Great Vibes",cursive;font-size:clamp(25px,7vw,33px);
-  line-height:1.15;color:#90273d
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(25px,7vw,33px);
+  line-height:1.15;
+  color:#90273d;
 }
+
 .bride-parents{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.55vw,12px);line-height:1.3
+  font-size:clamp(9px,2.55vw,12px);
+  line-height:1.3;
 }
+
 .groom-parents{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(8.5px,2.35vw,11px);line-height:1.3
+  font-size:clamp(8.5px,2.35vw,11px);
+  line-height:1.3;
 }
+
 .ampersand{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(20px,5.5vw,26px);line-height:1;color:#b18a58
+  font-size:clamp(20px,5.5vw,26px);
+  line-height:1;
+  color:#b18a58;
 }
+
 .closing-divider{
-  width:30%;height:1px;min-height:1px;background:#b99a70;
-  flex:0 0 auto;margin:2px auto
+  width:30%;
+  height:1px;
+  min-height:1px;
+  background:#b99a70;
+  flex:0 0 auto;
+  margin:2px auto;
 }
+
 .closing{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(9px,2.5vw,11.5px);line-height:1.25;
-  font-style:italic;max-width:95%;white-space:pre-line
+  font-size:clamp(9px,2.5vw,11.5px);
+  line-height:1.25;
+  font-style:italic;
+  max-width:95%;
+  white-space:pre-line;
 }
+
 .roller-hint{
-  position:absolute;left:0;right:0;top:75%;text-align:center;
-  color:#791e32;font-family:Georgia,serif;font-size:13px;
-  letter-spacing:4px;z-index:10;pointer-events:none;transition:opacity .3s
+  position:absolute;
+  left:0;
+  right:0;
+  top:75%;
+  text-align:center;
+  color:#791e32;
+  font-family:Georgia,serif;
+  font-size:13px;
+  letter-spacing:4px;
+  z-index:10;
+  pointer-events:none;
+  transition:opacity .3s;
 }
+
 .roller-hint.hide{opacity:0}
+
 @media(max-width:380px){
   .invitation-content{padding-left:6%;padding-right:6%;gap:1px}
   .name{font-size:25px}
@@ -208,127 +417,295 @@ section{position:relative;width:100%}
 
 /* FUNCTIONS */
 .function-section{
-  position:relative;width:100%;height:100svh;min-height:0;
-  overflow:hidden;background:#eadbd3;isolation:isolate
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+  background:#eadbd3;
+  isolation:isolate;
 }
+
 .function-stage{
-  position:absolute;inset:0;width:100%;height:100%;
-  overflow:hidden;display:flex;justify-content:center;align-items:center;
-  isolation:isolate;z-index:2;touch-action:pan-y;overscroll-behavior:contain
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  isolation:isolate;
+  z-index:2;
+  touch-action:none;
+  overscroll-behavior:contain;
 }
+
 .functions-background{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center center;
-  z-index:0;pointer-events:none
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  z-index:0;
+  pointer-events:none;
 }
+
 .function-card{
-  position:relative;width:min(86vw,480px);max-width:86vw;
-  max-height:90svh;background:rgba(255,250,245,.96);
-  border:1px solid var(--gold);border-radius:4px;padding:8px;
+  position:relative;
+  width:min(86vw,480px);
+  max-width:86vw;
+  max-height:90svh;
+  background:rgba(255,250,245,.96);
+  border:1px solid var(--gold);
+  border-radius:4px;
+  padding:8px;
   box-shadow:0 12px 35px rgba(74,14,23,.18);
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;z-index:2;transform:translateY(3vh)
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  transform:translateY(2vh);
 }
+
 .video-heading{
-  width:100%;text-align:center;font-family:"Great Vibes",cursive;
-  font-size:31px;line-height:1.1;color:var(--maroon);
-  padding:1px 0 6px;flex-shrink:0
+  width:100%;
+  text-align:center;
+  font-family:"Great Vibes",cursive;
+  font-size:31px;
+  line-height:1.1;
+  color:var(--maroon);
+  padding:1px 0 6px;
+  flex-shrink:0;
 }
+
+/* VIDEO: original ratio, no square crop */
 .video-window{
-  position:relative;width:100%;height:46svh;max-height:430px;
-  overflow:hidden;background:#211719;border-radius:3px;
-  flex-shrink:0;isolation:isolate
+  position:relative;
+  width:min(100%, calc(46svh * var(--video-ratio, 1.7778)));
+  aspect-ratio:var(--video-ratio, 1.7778);
+  max-height:46svh;
+  overflow:hidden;
+  background:#211719;
+  border-radius:3px;
+  flex-shrink:0;
+  isolation:isolate;
 }
+
 .function-video{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;object-fit:cover;object-position:center center;
-  background:#211719
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  object-position:center center;
+  background:#211719;
 }
+
 .function-video.outgoing-next{
-  animation:videoExitUp .65s cubic-bezier(.6,0,.4,1) forwards;z-index:2
+  animation:videoExitUp .65s cubic-bezier(.6,0,.4,1) forwards;
+  z-index:2;
 }
+
 .function-video.incoming-next{
-  animation:videoEnterBottom .65s cubic-bezier(.2,.7,.2,1) forwards;z-index:3
+  animation:videoEnterBottom .65s cubic-bezier(.2,.7,.2,1) forwards;
+  z-index:3;
 }
+
 .function-video.outgoing-prev{
-  animation:videoExitDown .65s cubic-bezier(.6,0,.4,1) forwards;z-index:2
+  animation:videoExitDown .65s cubic-bezier(.6,0,.4,1) forwards;
+  z-index:2;
 }
+
 .function-video.incoming-prev{
-  animation:videoEnterTop .65s cubic-bezier(.2,.7,.2,1) forwards;z-index:3
+  animation:videoEnterTop .65s cubic-bezier(.2,.7,.2,1) forwards;
+  z-index:3;
 }
-@keyframes videoExitUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-100%);opacity:0}}
-@keyframes videoEnterBottom{from{transform:translateY(100%);opacity:.4}to{transform:translateY(0);opacity:1}}
-@keyframes videoExitDown{from{transform:translateY(0);opacity:1}to{transform:translateY(100%);opacity:0}}
-@keyframes videoEnterTop{from{transform:translateY(-100%);opacity:.4}to{transform:translateY(0);opacity:1}}
+
+@keyframes videoExitUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100%);opacity:0}
+}
+
+@keyframes videoEnterBottom{
+  from{transform:translateY(100%);opacity:.4}
+  to{transform:translateY(0);opacity:1}
+}
+
+@keyframes videoExitDown{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(100%);opacity:0}
+}
+
+@keyframes videoEnterTop{
+  from{transform:translateY(-100%);opacity:.4}
+  to{transform:translateY(0);opacity:1}
+}
+
 .function-footer{
-  display:flex;justify-content:center;align-items:center;gap:9px;
-  min-height:46px;padding:8px 1px 1px;width:100%;flex-shrink:0
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  min-height:46px;
+  padding:8px 1px 1px;
+  width:100%;
+  flex-shrink:0;
 }
+
 .gold-button{
-  text-decoration:none;border:1px solid var(--gold);color:var(--maroon);
-  background:#f5dfe2;padding:9px 13px;border-radius:25px;
-  font-family:"DM Sans",sans-serif;font-size:10px;font-weight:500;
-  display:inline-flex;justify-content:center;align-items:center;
-  gap:5px;white-space:nowrap;box-shadow:0 3px 9px rgba(100,28,44,.10)
+  text-decoration:none;
+  border:1px solid var(--gold);
+  color:var(--maroon);
+  background:#f5dfe2;
+  padding:9px 13px;
+  border-radius:25px;
+  font-family:"DM Sans",sans-serif;
+  font-size:10px;
+  font-weight:500;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+  box-shadow:0 3px 9px rgba(100,28,44,.10);
 }
-.gold-button:active{transform:scale(.96);background:#efcfd5}
+
+.gold-button:active{
+  transform:scale(.96);
+  background:#efcfd5;
+}
+
 .nikkah-hotspot{
-  position:absolute;left:0;bottom:0;width:36%;height:22%;
-  z-index:8;display:none;background:transparent;border:0;outline:0;
-  -webkit-tap-highlight-color:transparent
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:36%;
+  height:22%;
+  z-index:8;
+  display:none;
+  background:transparent;
+  border:0;
+  outline:0;
+  -webkit-tap-highlight-color:transparent;
 }
+
 .nikkah-hotspot.show{display:block}
+
 .function-dots{
-  position:absolute;right:13px;top:50%;transform:translateY(-50%);
-  display:flex;flex-direction:column;gap:17px;z-index:5
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  z-index:5;
 }
+
 .function-dot{
-  width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);
-  background:rgba(255,255,255,.7);transition:all .35s ease;
-  cursor:pointer;padding:0
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:rgba(255,255,255,.7);
+  transition:all .35s ease;
+  cursor:pointer;
+  padding:0;
 }
+
 .function-dot.active{
-  background:var(--maroon);transform:scale(1.35);
-  box-shadow:0 0 0 4px rgba(197,163,108,.25)
+  background:var(--maroon);
+  transform:scale(1.35);
+  box-shadow:0 0 0 4px rgba(197,163,108,.25);
 }
+
 .function-label{
-  position:absolute;right:29px;top:50%;transform:translateY(-50%);
-  font-family:"DM Sans",sans-serif;font-size:8px;letter-spacing:1px;
-  color:var(--maroon);writing-mode:vertical-rl;opacity:.8;z-index:5
+  position:absolute;
+  right:29px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:"DM Sans",sans-serif;
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--maroon);
+  writing-mode:vertical-rl;
+  opacity:.8;
+  z-index:5;
 }
+
 @media(max-width:480px){
   .function-stage{padding-left:3px;padding-right:29px}
+
   .function-card{
-    width:86vw;max-width:86vw;padding:7px;transform:translateY(3vh)
+    width:86vw;
+    max-width:86vw;
+    padding:7px;
+    transform:translateY(2vh);
   }
-  .video-window{height:44svh;max-height:390px}
+
+  .video-window{
+    width:min(100%, calc(46svh * var(--video-ratio, 1.7778)));
+    max-height:46svh;
+  }
+
   .video-heading{font-size:29px;padding-bottom:5px}
   .function-dots{right:7px}
   .function-label{right:22px;font-size:7px}
   .gold-button{font-size:9px;padding:8px 10px}
   .function-footer{gap:6px;min-height:43px;padding-top:7px}
 }
+
 @media(max-height:700px){
   .function-card{transform:translateY(1vh)}
-  .video-window{height:40svh;max-height:300px}
+  .video-window{
+    width:min(100%, calc(43svh * var(--video-ratio, 1.7778)));
+    max-height:43svh;
+  }
   .video-heading{font-size:26px}
   .function-footer{min-height:40px}
 }
 
 /* COUNTDOWN */
 .count-section{
-  min-height:100svh;display:flex;align-items:center;
-  justify-content:center;background:var(--pink);overflow:hidden
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--pink);
+  overflow:hidden;
 }
-.count-container{position:relative;width:100%;line-height:0}
-.count-video{display:block;width:100%;height:auto;object-fit:contain}
+
+.count-container{
+  position:relative;
+  width:100%;
+  line-height:0;
+}
+
+.count-video{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
 .count-number{
-  position:absolute;top:79.5%;transform:translate(-50%,-100%);
-  font-family:"Cormorant Garamond",serif;font-weight:600;
-  font-size:clamp(16px,4vw,32px);color:#4a0e17;
-  text-align:center;font-variant-numeric:tabular-nums;
-  line-height:1;min-width:25px
+  position:absolute;
+  top:79.5%;
+  transform:translate(-50%,-100%);
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;
+  font-size:clamp(16px,4vw,32px);
+  color:#4a0e17;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  min-width:25px;
 }
+
 #days{left:20.5%}
 #hours{left:39.8%}
 #minutes{left:60.2%}
@@ -346,18 +723,22 @@ section{position:relative;width:100%}
 <section class="first-section" id="firstInvitation">
   <div class="first-content">
     <div class="first-bismillah" id="firstBismillah"></div>
+
     <p class="first-line" id="firstBlessing">
       Under the shade of the Masoomeen (a.s.)<br>
       and by the grace of<br>
       Almighty Allah
     </p>
+
     <div class="first-names" id="firstNames">
       Mukadasa Daudani
       <span class="first-amp">&</span>
       Ishan Bhurani
     </div>
+
     <p class="first-tying" id="firstTying">Are tying the knot</p>
   </div>
+
   <div class="scroll-cue" id="firstScrollCue">
     SCROLL TO EXPLORE
     <div class="scroll-arrow"></div>
@@ -367,8 +748,10 @@ section{position:relative;width:100%}
 <section class="roller-section" id="rollerSection">
   <main class="roller-stage" id="rollerStage">
     <canvas id="top" class="roller-top"></canvas>
+
     <div class="paper-window" id="paperWindow">
       <canvas id="paper" class="paper"></canvas>
+
       <div class="invitation-content" id="invitationContent">
         <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
 
@@ -383,10 +766,12 @@ section{position:relative;width:100%}
         <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
         <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
         <div class="closing-divider"></div>
+
         <div class="writing closing" data-from="0.81" data-to="0.89"
           data-text="As they begin their journey with the blessings of&#10;love, faith, and barakah."></div>
       </div>
     </div>
+
     <canvas id="bottom" class="roller-bottom"></canvas>
     <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
   </main>
@@ -394,13 +779,16 @@ section{position:relative;width:100%}
 
 <section class="function-section" id="functions">
   <div class="function-stage" id="functionStage">
+
     <img src="functions.JPG" class="functions-background" alt="Functions background">
 
-    <div class="function-card">
+    <div class="function-card" id="functionCard">
       <div class="video-heading" id="videoHeading">Mehfil</div>
+
       <div class="video-window" id="videoWindow">
         <video id="videoA" class="function-video" src="mehfil.MOV"
           muted loop playsinline preload="metadata"></video>
+
         <video id="videoB" class="function-video" muted loop playsinline
           preload="none" style="visibility:hidden;"></video>
 
@@ -413,6 +801,7 @@ section{position:relative;width:100%}
         <a class="gold-button"
           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehfil+-+Mukadasa+%26+Ishan&dates=20261217/20261218&details=Mehfil+celebration&location=Khoja+Masjid%2C+Khatrivad%2C+Palitana%2C+Gujarat%2C+India"
           target="_blank" rel="noopener">♡ Add to Calendar</a>
+
         <a class="gold-button"
           href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Khatrivad+Palitana+Gujarat+India"
           target="_blank" rel="noopener">↗ Direction</a>
@@ -424,6 +813,7 @@ section{position:relative;width:100%}
       <button class="function-dot" data-slide="1" aria-label="Haldi"></button>
       <button class="function-dot" data-slide="2" aria-label="Nikkah"></button>
     </div>
+
     <div class="function-label">OUR CELEBRATIONS</div>
   </div>
 </section>
@@ -432,6 +822,7 @@ section{position:relative;width:100%}
   <div class="count-container">
     <video class="count-video" id="countVideo" src="count.mov"
       muted loop playsinline preload="none"></video>
+
     <div class="count-number" id="days">00</div>
     <div class="count-number" id="hours">00</div>
     <div class="count-number" id="minutes">00</div>
@@ -440,16 +831,29 @@ section{position:relative;width:100%}
 </section>
 
 <script>
+/* GENERAL HELPERS */
+const $ = id => document.getElementById(id);
+
+function goToSection(section){
+  window.scrollTo({
+    top:section.getBoundingClientRect().top+window.scrollY,
+    behavior:"smooth"
+  });
+}
+
 /* GATE */
-const doorScreen=document.getElementById("doorScreen");
+const doorScreen=$("doorScreen");
 let doorOpened=false;
 
 doorScreen.addEventListener("click",()=>{
   if(doorOpened)return;
+
   doorOpened=true;
   doorScreen.classList.add("open");
+
   setTimeout(()=>{
     doorScreen.classList.add("hide");
+
     setTimeout(()=>{
       doorScreen.style.display="none";
       startFirstInvitation();
@@ -458,11 +862,12 @@ doorScreen.addEventListener("click",()=>{
 });
 
 /* FIRST INVITATION TYPEWRITER */
-const firstBismillah=document.getElementById("firstBismillah");
+const firstBismillah=$("firstBismillah");
 const arabicBismillah="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
 function startFirstInvitation(){
   firstBismillah.classList.add("show");
+
   let index=0;
 
   function typeArabic(){
@@ -471,32 +876,35 @@ function startFirstInvitation(){
       index++;
       setTimeout(typeArabic,100);
     }else{
-      setTimeout(()=>document.getElementById("firstBlessing").classList.add("show"),400);
-      setTimeout(()=>document.getElementById("firstNames").classList.add("show"),1450);
-      setTimeout(()=>document.getElementById("firstTying").classList.add("show"),2700);
-      setTimeout(()=>document.getElementById("firstScrollCue").classList.add("show"),3700);
+      setTimeout(()=>$("firstBlessing").classList.add("show"),400);
+      setTimeout(()=>$("firstNames").classList.add("show"),1450);
+      setTimeout(()=>$("firstTying").classList.add("show"),2700);
+      setTimeout(()=>$("firstScrollCue").classList.add("show"),3700);
     }
   }
+
   typeArabic();
 }
 
 /* ROLLER */
-const rollerStage=document.getElementById("rollerStage");
-const rollerSection=document.getElementById("rollerSection");
-const topCanvas=document.getElementById("top");
-const paperCanvas=document.getElementById("paper");
-const bottomCanvas=document.getElementById("bottom");
-const paperWindow=document.getElementById("paperWindow");
-const logoMark=document.getElementById("logoMark");
-const rollerHint=document.getElementById("rollerHint");
-const invitationContent=document.getElementById("invitationContent");
+const rollerStage=$("rollerStage");
+const rollerSection=$("rollerSection");
+const topCanvas=$("top");
+const paperCanvas=$("paper");
+const bottomCanvas=$("bottom");
+const paperWindow=$("paperWindow");
+const logoMark=$("logoMark");
+const rollerHint=$("rollerHint");
+const invitationContent=$("invitationContent");
 
 const fullImage=new Image();
 fullImage.src="full.PNG";
 
 let progress=0;
 let rollerReady=false;
-let topHeight=0,paperHeight=0,bottomHeight=0;
+let topHeight=0;
+let paperHeight=0;
+let bottomHeight=0;
 
 const TOP_END=.22;
 const PAPER_START=.22;
@@ -513,14 +921,16 @@ function cropRoller(canvas,start,end){
   canvas.width=W;
   canvas.height=h;
 
-  /* Correct source crop: x, y, width, height */
   ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
 }
 
 const writings=[...document.querySelectorAll("#invitationContent .writing")];
 
 const writingData=writings.map(el=>{
-  const original=el.dataset.text!==undefined?el.dataset.text:el.textContent.trim();
+  const original=el.dataset.text!==undefined
+    ?el.dataset.text
+    :el.textContent.trim();
+
   el.innerHTML="";
 
   const ghost=document.createElement("span");
@@ -545,7 +955,9 @@ function updateTyping(){
   writingData.forEach(item=>{
     const duration=item.to-item.from;
     let amount=(progress-item.from)/duration;
+
     amount=Math.max(0,Math.min(1,amount));
+
     const visibleChars=Math.floor(amount*item.chars.length);
     item.typed.textContent=item.chars.slice(0,visibleChars).join("");
   });
@@ -555,21 +967,26 @@ fullImage.onload=()=>{
   cropRoller(topCanvas,0,TOP_END);
   cropRoller(paperCanvas,PAPER_START,PAPER_END);
   cropRoller(bottomCanvas,BOTTOM_START,1);
+
   rollerReady=true;
   resizeRoller();
 };
 
-fullImage.onerror=()=>console.error("full.PNG not found. Check filename.");
+fullImage.onerror=()=>{
+  console.error("full.PNG not found. Check filename and letter case.");
+};
 
 function resizeRoller(){
   if(!rollerReady)return;
 
   const W=rollerStage.clientWidth;
+
   topHeight=topCanvas.height*(W*.96/topCanvas.width);
   bottomHeight=bottomCanvas.height*(W*.96/bottomCanvas.width);
   paperHeight=paperCanvas.height*(W*.92/paperCanvas.width);
 
   invitationContent.style.height=paperHeight+"px";
+
   updateRoller();
 }
 
@@ -602,10 +1019,9 @@ function updateRoller(){
   else rollerHint.classList.remove("hide");
 }
 
-/* Roller is active only when it occupies the screen */
 function rollerIsActive(){
   const rect=rollerSection.getBoundingClientRect();
-  return rect.top<=10 && rect.bottom>=window.innerHeight-10;
+  return rect.top<=12 && rect.bottom>=window.innerHeight-12;
 }
 
 function moveRoller(amount){
@@ -613,67 +1029,114 @@ function moveRoller(amount){
   updateRoller();
 }
 
-/* DESKTOP ROLLER WHEEL LOCK */
-let rollerWheelLocked=false;
+/*
+  ROLLER WHEEL:
+  Wheel gestures control the paper.
+  At either end, a fresh gesture moves to the next section.
+*/
+let rollerWheelAtEdge=false;
 let rollerWheelTimer=null;
 
+function resetRollerWheelEdge(){
+  clearTimeout(rollerWheelTimer);
+  rollerWheelTimer=setTimeout(()=>{
+    rollerWheelAtEdge=false;
+  },220);
+}
+
 window.addEventListener("wheel",e=>{
-  if(!rollerReady||!rollerIsActive())return;
+  if(!rollerReady || !rollerIsActive())return;
 
   const direction=Math.sign(e.deltaY);
   if(!direction)return;
 
-  if(direction>0&&progress>=.999)return;
-  if(direction<0&&progress<=.001)return;
+  if(rollerWheelAtEdge){
+    e.preventDefault();
+    resetRollerWheelEdge();
+    return;
+  }
+
+  if(direction>0 && progress>=.999){
+    e.preventDefault();
+    rollerWheelAtEdge=true;
+    resetRollerWheelEdge();
+    goToSection($("functions"));
+    return;
+  }
+
+  if(direction<0 && progress<=.001){
+    e.preventDefault();
+    rollerWheelAtEdge=true;
+    resetRollerWheelEdge();
+    goToSection($("firstInvitation"));
+    return;
+  }
 
   e.preventDefault();
 
-  clearTimeout(rollerWheelTimer);
-  if(rollerWheelLocked)return;
+  const amount=e.deltaY/850;
+  moveRoller(amount);
 
-  rollerWheelLocked=true;
-  moveRoller(e.deltaY/650);
-
-  rollerWheelTimer=setTimeout(()=>{
-    rollerWheelLocked=false;
-  },45);
+  if(progress>=.999 || progress<=.001){
+    rollerWheelAtEdge=true;
+    resetRollerWheelEdge();
+  }
 },{passive:false});
 
-/* MOBILE ROLLER SWIPE */
-let rollerTouchActive=false;
-let rollerLastY=0;
+/* ROLLER TOUCH: one continuous finger movement opens/closes the paper */
+let rollerTouchStartY=0;
+let rollerTouchLastY=0;
+let rollerTouchMoved=false;
+let rollerTouchDirection=0;
 
 rollerStage.addEventListener("touchstart",e=>{
-  if(!rollerReady||!rollerIsActive())return;
-  rollerTouchActive=true;
-  rollerLastY=e.touches[0].clientY;
+  if(!rollerReady || !rollerIsActive())return;
+
+  rollerTouchStartY=e.touches[0].clientY;
+  rollerTouchLastY=rollerTouchStartY;
+  rollerTouchMoved=false;
+  rollerTouchDirection=0;
 },{passive:true});
 
 rollerStage.addEventListener("touchmove",e=>{
-  if(!rollerTouchActive||!rollerReady)return;
+  if(!rollerReady || !rollerIsActive())return;
 
   const currentY=e.touches[0].clientY;
-  const movement=rollerLastY-currentY;
+  const movement=rollerTouchLastY-currentY;
 
-  if(Math.abs(movement)<1)return;
+  if(Math.abs(currentY-rollerTouchStartY)<2)return;
 
-  /* Finger up = open roll; finger down = close roll */
-  if(movement>0&&progress>=.999){
-    rollerTouchActive=false;
-    return;
+  rollerTouchMoved=true;
+  rollerTouchDirection=movement>0?1:-1;
+
+  /* Finger moves up = open; finger moves down = close */
+  if((rollerTouchDirection>0 && progress<.999) ||
+     (rollerTouchDirection<0 && progress>.001)){
+    e.preventDefault();
+    moveRoller(movement/650);
   }
-  if(movement<0&&progress<=.001){
-    rollerTouchActive=false;
-    return;
-  }
 
-  e.preventDefault();
-  moveRoller(movement/650);
-  rollerLastY=currentY;
+  rollerTouchLastY=currentY;
 },{passive:false});
 
-rollerStage.addEventListener("touchend",()=>rollerTouchActive=false,{passive:true});
-rollerStage.addEventListener("touchcancel",()=>rollerTouchActive=false,{passive:true});
+rollerStage.addEventListener("touchend",()=>{
+  if(!rollerTouchMoved)return;
+
+  if(rollerTouchDirection>0 && progress>=.999){
+    goToSection($("functions"));
+  }else if(rollerTouchDirection<0 && progress<=.001){
+    goToSection($("firstInvitation"));
+  }
+
+  rollerTouchMoved=false;
+  rollerTouchDirection=0;
+},{passive:true});
+
+rollerStage.addEventListener("touchcancel",()=>{
+  rollerTouchMoved=false;
+  rollerTouchDirection=0;
+},{passive:true});
+
 window.addEventListener("resize",resizeRoller);
 
 /* FUNCTIONS VIDEO SYSTEM */
@@ -683,13 +1146,15 @@ const slides=[
   {name:"Nikkah",video:"nikkah.MOV"}
 ];
 
-const videoA=document.getElementById("videoA");
-const videoB=document.getElementById("videoB");
-const videoHeading=document.getElementById("videoHeading");
-const functionFooter=document.getElementById("functionFooter");
-const nikkahHotspot=document.getElementById("nikkahHotspot");
-const functionStage=document.getElementById("functionStage");
-const functionSection=document.getElementById("functions");
+const videoA=$("videoA");
+const videoB=$("videoB");
+const videoWindow=$("videoWindow");
+const videoHeading=$("videoHeading");
+const functionFooter=$("functionFooter");
+const nikkahHotspot=$("nikkahHotspot");
+const functionStage=$("functionStage");
+const functionSection=$("functions");
+const functionCard=$("functionCard");
 const dots=document.querySelectorAll(".function-dot");
 
 let activeSlide=0;
@@ -698,23 +1163,39 @@ let nextVideo=videoB;
 let transitionBusy=false;
 let functionsVisible=false;
 
+/* Match the frame to each video's actual dimensions */
+function fitVideoFrame(video){
+  if(!video.videoWidth || !video.videoHeight)return;
+
+  const ratio=video.videoWidth/video.videoHeight;
+  videoWindow.style.setProperty("--video-ratio",ratio);
+}
+
+videoA.addEventListener("loadedmetadata",()=>fitVideoFrame(videoA));
+videoB.addEventListener("loadedmetadata",()=>fitVideoFrame(videoB));
+
 function updateFunctionControls(index){
   videoHeading.textContent=slides[index].name;
 
-  dots.forEach((dot,i)=>dot.classList.toggle("active",i===index));
+  dots.forEach((dot,i)=>{
+    dot.classList.toggle("active",i===index);
+  });
 
   if(index===0){
     functionFooter.style.display="flex";
     nikkahHotspot.classList.remove("show");
   }else{
     functionFooter.style.display="none";
+
     if(index===2)nikkahHotspot.classList.add("show");
     else nikkahHotspot.classList.remove("show");
   }
 }
 
 function playCurrentVideo(){
-  if(functionsVisible&&currentVideo)currentVideo.play().catch(()=>{});
+  if(functionsVisible && currentVideo){
+    currentVideo.play().catch(()=>{});
+  }
 }
 
 function pauseFunctionVideos(){
@@ -722,11 +1203,11 @@ function pauseFunctionVideos(){
   videoB.pause();
 }
 
-/* Exactly one slide per swipe; no queued extra slide */
+/* Change one video at a time */
 function changeFunction(index){
   index=Math.max(0,Math.min(2,index));
 
-  if(index===activeSlide||transitionBusy)return;
+  if(index===activeSlide || transitionBusy)return;
 
   transitionBusy=true;
 
@@ -737,6 +1218,7 @@ function changeFunction(index){
 
   oldVideo.pause();
   newVideo.pause();
+
   newVideo.removeAttribute("src");
   newVideo.load();
 
@@ -746,8 +1228,13 @@ function changeFunction(index){
   newVideo.playsInline=true;
   newVideo.style.visibility="visible";
 
-  oldVideo.classList.remove("outgoing-next","incoming-next","outgoing-prev","incoming-prev");
-  newVideo.classList.remove("outgoing-next","incoming-next","outgoing-prev","incoming-prev");
+  oldVideo.classList.remove(
+    "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
+  );
+
+  newVideo.classList.remove(
+    "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
+  );
 
   let started=false;
 
@@ -758,17 +1245,33 @@ function changeFunction(index){
     activeSlide=index;
     updateFunctionControls(index);
 
-    oldVideo.classList.add(direction==="next"?"outgoing-next":"outgoing-prev");
-    newVideo.classList.add(direction==="next"?"incoming-next":"incoming-prev");
+    oldVideo.classList.add(
+      direction==="next"?"outgoing-next":"outgoing-prev"
+    );
 
-    if(functionsVisible)newVideo.play().catch(()=>{});
+    newVideo.classList.add(
+      direction==="next"?"incoming-next":"incoming-prev"
+    );
+
+    fitVideoFrame(newVideo);
+
+    if(functionsVisible){
+      newVideo.play().catch(()=>{});
+    }
 
     setTimeout(()=>{
       oldVideo.pause();
-      oldVideo.classList.remove("outgoing-next","incoming-next","outgoing-prev","incoming-prev");
+
+      oldVideo.classList.remove(
+        "outgoing-next","incoming-next","outgoing-prev","incoming-prev"
+      );
+
       oldVideo.style.visibility="hidden";
 
-      newVideo.classList.remove("incoming-next","outgoing-next","incoming-prev","outgoing-prev");
+      newVideo.classList.remove(
+        "incoming-next","outgoing-next","incoming-prev","outgoing-prev"
+      );
+
       newVideo.style.visibility="visible";
 
       currentVideo=newVideo;
@@ -780,65 +1283,111 @@ function changeFunction(index){
   if(newVideo.readyState>=2){
     startTransition();
   }else{
-    newVideo.addEventListener("canplay",startTransition,{once:true});
+    newVideo.addEventListener("loadeddata",startTransition,{once:true});
+
     newVideo.addEventListener("error",()=>{
       console.error("Video could not load:",slide.video);
       transitionBusy=false;
     },{once:true});
+
     newVideo.load();
   }
 }
 
 updateFunctionControls(0);
+
 videoA.muted=true;
 videoA.playsInline=true;
 videoA.loop=true;
 videoB.style.visibility="hidden";
 
-/* FUNCTIONS SECTION ACTIVE CHECK */
+/* Check that Functions is the visible full-screen section */
 function isFunctionSectionActive(){
   const rect=functionSection.getBoundingClientRect();
-  return rect.top<=10&&rect.bottom>=window.innerHeight-10;
+
+  return rect.top<=12 &&
+         rect.bottom>=window.innerHeight-12;
 }
 
-/* DESKTOP: ONE WHEEL ACTION = ONE VIDEO */
+/*
+  FUNCTIONS WHEEL:
+  One wheel gesture = one video.
+  Remaining wheel momentum is blocked until the wheel stops.
+*/
 let functionWheelLocked=false;
 let functionWheelResetTimer=null;
+
+function resetFunctionWheelLock(){
+  clearTimeout(functionWheelResetTimer);
+
+  functionWheelResetTimer=setTimeout(()=>{
+    functionWheelLocked=false;
+  },700);
+}
 
 window.addEventListener("wheel",e=>{
   if(!isFunctionSectionActive())return;
 
   const direction=e.deltaY>0?1:-1;
+  if(!direction)return;
 
-  /* Only release scrolling at the two ends */
-  if(direction>0&&activeSlide===2&&!transitionBusy)return;
-  if(direction<0&&activeSlide===0&&!transitionBusy)return;
+  /*
+    While locked, always prevent default.
+    This stops wheel momentum from skipping to Countdown.
+  */
+  if(functionWheelLocked){
+    e.preventDefault();
+    resetFunctionWheelLock();
+    return;
+  }
+
+  if(transitionBusy){
+    e.preventDefault();
+    functionWheelLocked=true;
+    resetFunctionWheelLock();
+    return;
+  }
+
+  /* At the end, a new gesture moves to the adjacent section */
+  if(direction>0 && activeSlide===2){
+    e.preventDefault();
+    functionWheelLocked=true;
+    resetFunctionWheelLock();
+    goToSection($("countdown"));
+    return;
+  }
+
+  if(direction<0 && activeSlide===0){
+    e.preventDefault();
+    functionWheelLocked=true;
+    resetFunctionWheelLock();
+    goToSection(rollerSection);
+    return;
+  }
 
   e.preventDefault();
 
-  clearTimeout(functionWheelResetTimer);
-
-  if(functionWheelLocked)return;
   functionWheelLocked=true;
+  resetFunctionWheelLock();
 
-  if(!transitionBusy){
-    const nextIndex=activeSlide+direction;
-    if(nextIndex>=0&&nextIndex<=2)changeFunction(nextIndex);
-  }
-
-  functionWheelResetTimer=setTimeout(()=>{
-    functionWheelLocked=false;
-  },750);
+  changeFunction(activeSlide+direction);
 },{passive:false});
 
-/* MOBILE: ONE SWIPE = ONE VIDEO */
+/*
+  FUNCTIONS TOUCH:
+  One swipe = exactly one video.
+  At first/last slide, a new outward swipe moves to the adjacent section.
+*/
 let functionTouchStartY=0;
+let functionTouchEndY=0;
 let functionTouchDirection=0;
 let functionTouchConsumed=false;
 
 functionStage.addEventListener("touchstart",e=>{
   if(!isFunctionSectionActive())return;
+
   functionTouchStartY=e.touches[0].clientY;
+  functionTouchEndY=functionTouchStartY;
   functionTouchDirection=0;
   functionTouchConsumed=false;
 },{passive:true});
@@ -849,28 +1398,33 @@ functionStage.addEventListener("touchmove",e=>{
   const currentY=e.touches[0].clientY;
   const distance=functionTouchStartY-currentY;
 
+  functionTouchEndY=currentY;
+
   if(Math.abs(distance)<45)return;
-
-  const direction=distance>0?1:-1;
-
-  /* At last/first slide, allow browser to move to adjacent section */
-  if(direction>0&&activeSlide===2&&!transitionBusy)return;
-  if(direction<0&&activeSlide===0&&!transitionBusy)return;
 
   e.preventDefault();
 
   if(functionTouchConsumed)return;
 
   functionTouchConsumed=true;
-  functionTouchDirection=direction;
+  functionTouchDirection=distance>0?1:-1;
 },{passive:false});
 
 functionStage.addEventListener("touchend",()=>{
   if(!functionTouchConsumed)return;
 
-  if(!transitionBusy){
-    const nextIndex=activeSlide+functionTouchDirection;
-    if(nextIndex>=0&&nextIndex<=2)changeFunction(nextIndex);
+  if(transitionBusy){
+    functionTouchConsumed=false;
+    functionTouchDirection=0;
+    return;
+  }
+
+  if(functionTouchDirection>0 && activeSlide===2){
+    goToSection($("countdown"));
+  }else if(functionTouchDirection<0 && activeSlide===0){
+    goToSection(rollerSection);
+  }else{
+    changeFunction(activeSlide+functionTouchDirection);
   }
 
   functionTouchConsumed=false;
@@ -886,7 +1440,9 @@ functionStage.addEventListener("touchcancel",()=>{
 dots.forEach((dot,index)=>{
   dot.addEventListener("click",e=>{
     e.stopPropagation();
-    if(!isFunctionSectionActive())return;
+
+    if(!isFunctionSectionActive() || transitionBusy)return;
+
     changeFunction(index);
   });
 });
@@ -895,6 +1451,7 @@ dots.forEach((dot,index)=>{
 const functionObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     functionsVisible=entry.isIntersecting;
+
     if(functionsVisible)playCurrentVideo();
     else pauseFunctionVideos();
   });
@@ -907,6 +1464,7 @@ const targetDate=new Date("2026-12-17T20:00:00+05:30").getTime();
 
 function updateCountdown(){
   let difference=targetDate-Date.now();
+
   if(difference<0)difference=0;
 
   const days=Math.floor(difference/(1000*60*60*24));
@@ -914,18 +1472,18 @@ function updateCountdown(){
   const minutes=Math.floor((difference/(1000*60))%60);
   const seconds=Math.floor((difference/1000)%60);
 
-  document.getElementById("days").textContent=String(days).padStart(2,"0");
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+  $("days").textContent=String(days).padStart(2,"0");
+  $("hours").textContent=String(hours).padStart(2,"0");
+  $("minutes").textContent=String(minutes).padStart(2,"0");
+  $("seconds").textContent=String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
 setInterval(updateCountdown,1000);
 
 /* COUNT VIDEO VISIBILITY */
-const countVideo=document.getElementById("countVideo");
-const countSection=document.getElementById("countdown");
+const countVideo=$("countVideo");
+const countSection=$("countdown");
 
 const countObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
