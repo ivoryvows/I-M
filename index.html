@@ -28,7 +28,6 @@ html {
 }
 
 body {
-  margin:0;
   width:100%;
   min-height:100%;
   overflow-x:hidden;
@@ -43,7 +42,7 @@ body.locked {
   touch-action:none;
 }
 
-/* OPENING */
+/* OPENING IMAGE */
 
 #opening {
   position:fixed;
@@ -62,8 +61,9 @@ body.locked {
   object-fit:contain;
 }
 
-#envelope,
-#frontVideo {
+/* ENVELOPE VIDEO */
+
+#envelope {
   position:fixed;
   inset:0;
   width:100%;
@@ -71,45 +71,40 @@ body.locked {
   object-fit:contain;
   background:#000;
   display:none;
-}
-
-#envelope {
-  z-index:1002;
-}
-
-#frontVideo {
   z-index:1001;
-}
-
-#frontTransition {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  z-index:1003;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity 1s ease;
-}
-
-#frontTransition.show {
-  opacity:1;
-  visibility:visible;
 }
 
 /* WEBSITE */
 
 #site {
-  visibility:hidden;
-  opacity:0;
-  transition:opacity 1s ease;
+  display:none;
+  width:100%;
 }
 
 #site.revealed {
-  visibility:visible;
-  opacity:1;
+  display:block;
+}
+
+/* FRONT VIDEO SECTION */
+
+.front-stage {
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:100vh;
+  background:#000;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#frontVideo {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
 }
 
 /* SECTIONS */
@@ -122,7 +117,6 @@ body.locked {
   display:flex;
   justify-content:center;
   align-items:center;
-  isolation:isolate;
   overflow:visible;
 }
 
@@ -136,17 +130,11 @@ body.locked {
   background:#fffaf2 url("wsatin.JPG") center/cover no-repeat;
 }
 
-.section.has-seam {
-  z-index:10;
-}
-
-.section.no-seam {
-  z-index:1;
-}
+/* SEAM OVERLAYS */
 
 .seam {
   position:absolute;
-  z-index:30;
+  z-index:100;
   left:-5%;
   bottom:0;
   width:110%;
@@ -202,46 +190,70 @@ body.locked {
   font-size:clamp(21px,5vw,28px);
 }
 
-/* INVITATION FRAME */
+/* INVITATION FRAME - ORIGINAL PROPORTION */
 
 .invite-frame {
+  position:relative;
   width:min(100%,570px);
   margin:auto;
-  padding:clamp(30px,5vw,45px) clamp(27px,6vw,45px);
-  background:url("frame.PNG") center center/100% 100% no-repeat;
-  position:relative;
-  overflow:visible;
 }
 
-.invite-frame .small-text {
-  font-size:clamp(15px,3.8vw,20px);
-  line-height:1.4;
+.frame-art {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
 }
 
-.invite-frame .arabic {
-  font-size:clamp(19px,4.8vw,26px);
+.invite-copy {
+  position:absolute;
+  inset:9% 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  color:var(--red);
+}
+
+.invite-copy p,
+.invite-copy h1,
+.invite-copy div {
+  color:var(--red);
+}
+
+.invite-copy .small-text {
+  font-size:clamp(13px,3.2vw,18px);
+  line-height:1.3;
+}
+
+.invite-copy .arabic {
+  font-size:clamp(18px,4.5vw,25px);
+  line-height:1.6;
 }
 
 .name {
   font-family:'Great Vibes',cursive;
-  font-size:clamp(34px,7.5vw,52px);
-  line-height:1.2;
-  color:#fff5df;
+  font-size:clamp(30px,6.5vw,48px);
+  line-height:1.1;
   overflow-wrap:break-word;
+  color:var(--red);
 }
 
 .amp {
   font-family:'Great Vibes',cursive;
-  font-size:34px;
-  color:var(--gold);
-  margin:3px;
+  font-size:30px;
+  color:var(--red);
+  margin:2px;
 }
 
 .divider {
-  width:75px;
+  width:65px;
   height:1px;
-  background:var(--gold);
-  margin:11px auto;
+  background:var(--red);
+  margin:8px auto;
+  flex-shrink:0;
 }
 
 /* REVEAL */
@@ -292,7 +304,7 @@ body.locked {
   animation:float 3.5s ease-in-out infinite;
 }
 
-/* UNION */
+/* BLESSED UNION */
 
 .union {
   padding-top:90px;
@@ -343,7 +355,7 @@ body.locked {
   text-transform:uppercase;
 }
 
-/* EVENTS */
+/* EVENT DETAILS */
 
 .event-title {
   font-size:clamp(48px,11vw,72px);
@@ -551,8 +563,21 @@ body.locked {
     padding-right:15px;
   }
 
-  .invite-frame {
-    padding:30px 25px;
+  .invite-copy {
+    inset:8% 11%;
+  }
+
+  .invite-copy .small-text {
+    font-size:clamp(12px,3.1vw,16px);
+    line-height:1.25;
+  }
+
+  .invite-copy .arabic {
+    font-size:clamp(17px,4.4vw,22px);
+  }
+
+  .name {
+    font-size:clamp(27px,6.5vw,39px);
   }
 
   .seam {
@@ -619,240 +644,249 @@ body.locked {
   <source src="env.MOV" type="video/quicktime">
 </video>
 
-<!-- FRONT VIDEO -->
-
-<video id="frontVideo" playsinline webkit-playsinline preload="auto">
-  <source src="front.MOV" type="video/quicktime">
-</video>
-
-<!-- TRANSITION IMAGE -->
-
-<img id="frontTransition" src="png.PNG" alt="">
-
 <!-- WEBSITE -->
 
 <main id="site">
 
-<!-- INVITATION -->
+  <!-- FRONT VIDEO: VIDEO KHATAM HONE PAR BHI LAST FRAME RAHEGA -->
 
-<section class="section red-satin has-seam" id="invitation">
-  <div class="content">
-    <div class="invite-frame">
+  <section class="front-stage" id="frontStage">
+    <video id="frontVideo" playsinline webkit-playsinline preload="auto">
+      <source src="front.MOV" type="video/quicktime">
+    </video>
+  </section>
 
-      <p class="arabic gold fade">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+  <!-- INVITATION -->
 
-      <p class="small-text fade" style="margin:5px 0 13px">
-        And We created you in pairs.
+  <section class="section red-satin" id="invitation">
+
+    <div class="content">
+      <div class="invite-frame">
+
+        <img class="frame-art" src="frame.PNG" alt="Invitation frame">
+
+        <div class="invite-copy">
+
+          <p class="arabic fade">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+
+          <p class="small-text fade" style="margin:4px 0 8px">
+            And We created you in pairs.
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="small-text fade">
+            With the blessings of Masoomeen
+          </p>
+
+          <p class="small-text fade" style="margin:7px 0">
+            We graciously invite you to grace the Nikah ceremony uniting
+          </p>
+
+          <h1 class="name fade">Mukadasa Daudani</h1>
+
+          <p class="small-text fade">
+            (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
+          </p>
+
+          <div class="amp fade">&</div>
+
+          <h1 class="name fade">Ishan Bhurani</h1>
+
+          <p class="small-text fade">
+            (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="small-text fade">
+            As they begin their journey with the blessings of love, faith, and barakah.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- BLESSED UNION -->
+
+  <section class="section white-satin union">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script union-title fade">A Blessed Union</h2>
+
+      <p class="arabic typewriter">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
+      </p>
+
+      <p class="small-text typewriter" style="margin-top:15px">
+        And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.
+      </p>
+
+      <p class="small-text typewriter" style="margin-top:10px">
+        [Surah Ar-Rum: 21]
+      </p>
+    </div>
+
+    <img class="seam" src="wshort.PNG" alt="">
+  </section>
+
+  <!-- CELEBRATION -->
+
+  <section class="section red-satin celebration">
+
+    <div class="content">
+      <h2 class="script white celebration-title fade">
+        The Celebration Begins
+      </h2>
+
+      <p class="small-text white fade">
+        Counting down to the beautiful day
+      </p>
+
+      <div class="countdown fade" id="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>Days</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>Hours</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+      <p class="small-text white fade">17 December 2026</p>
+    </div>
+
+    <img class="seam" src="rlong.WEBP" alt="">
+  </section>
+
+  <!-- MEHFIL E ZEHRA -->
+
+  <section class="section white-satin mehfil">
+
+    <img class="flower" src="flower.PNG" alt="">
+    <img class="character mb" src="mb.PNG" alt="Bride">
+
+    <div class="content">
+      <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
+
+      <p class="event-date typewriter">Inshallah 16 December 2026</p>
+      <p class="event-info typewriter">At 6:30 PM</p>
+      <p class="event-info typewriter">
+        Location: Khoja Masjid Pkhatrivad Palitana
+      </p>
+
+      <a class="map-button" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
+        View Location ♡
+      </a>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- HALDI -->
+
+  <section class="section red-satin haldi">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <img class="character hb" src="hb.PNG" alt="">
+    <img class="character board" src="board.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
+
+      <p class="event-date typewriter">Inshallah 16 December 2026</p>
+      <p class="event-info typewriter">At 11:00 PM</p>
+      <p class="event-info typewriter">
+        Location: Parimal Society (at Mirha's place)
+      </p>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- NIKKAH -->
+
+  <section class="section white-satin nikkah">
+
+    <img class="curtain" src="curtain.PNG" alt="">
+    <div class="petals" id="petals"></div>
+    <img class="character nc" src="nc.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script red event-title fade">Nikkah Ceremony</h2>
+      <h3 class="script red qabool fade">Qabool Hai</h3>
+
+      <p class="event-date typewriter">Inshallah 17 December 2026</p>
+      <p class="event-info typewriter">At 8:00 PM</p>
+      <p class="event-info typewriter">
+        Location: Top 3 Resort Bhavnagar
+      </p>
+
+      <a class="map-button" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
+        View Location ♡
+      </a>
+    </div>
+
+    <img class="seam" src="wlong.PNG" alt="">
+  </section>
+
+  <!-- GIFTS -->
+
+  <section class="section red-satin gifts">
+
+    <img class="flower" src="flower.PNG" alt="">
+
+    <div class="content">
+      <h2 class="script white gifts-title fade">Gifts</h2>
+
+      <p class="gift-message typewriter">
+        No gift is better than your blessings.
+      </p>
+
+      <p class="gift-message typewriter" style="margin-top:12px">
+        Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.
+      </p>
+
+      <p class="arabic typewriter" style="margin-top:20px">
+        بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
+      </p>
+
+      <p class="arabic typewriter">
+        وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+      </p>
+
+      <p class="gift-message typewriter" style="margin-top:15px">
+        We can't wait to celebrate with you!
       </p>
 
       <div class="divider"></div>
 
-      <p class="small-text fade">
-        With the blessings of Masoomeen
+      <p class="small-text gold typewriter">
+        Special invites: Mirha Fatema & Kiyan Ali
       </p>
 
-      <p class="small-text fade" style="margin:10px 0">
-        We graciously invite you to grace the Nikah ceremony uniting
-      </p>
+      <p class="family white typewriter">With love and duas</p>
 
-      <h1 class="name fade">Mukadasa Daudani</h1>
-
-      <p class="small-text fade">
-        (D/O Mr Mohsin Ali & Mrs Masuma Bano Daudani)
-      </p>
-
-      <div class="amp fade">&</div>
-
-      <h1 class="name fade">Ishan Bhurani</h1>
-
-      <p class="small-text fade">
-        (S/O Mr Naushad bhai & Mrs Shahnaz Banu Bhurani)
-      </p>
-
-      <div class="divider"></div>
-
-      <p class="small-text fade">
-        As they begin their journey with the blessings of love, faith, and barakah.
-      </p>
-
+      <p class="final-family gold fade">The Daudani Family</p>
     </div>
-  </div>
-
-  <img class="seam" src="wlong.PNG" alt="">
-</section>
-
-<!-- BLESSED UNION -->
-
-<section class="section white-satin has-seam union">
-  <img class="flower" src="flower.PNG" alt="">
-
-  <div class="content">
-    <h2 class="script union-title fade">A Blessed Union</h2>
-
-    <p class="arabic typewriter">
-      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً
-    </p>
-
-    <p class="small-text typewriter" style="margin-top:15px">
-      And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.
-    </p>
-
-    <p class="small-text typewriter" style="margin-top:10px">
-      [Surah Ar-Rum: 21]
-    </p>
-  </div>
-
-  <img class="seam" src="wshort.PNG" alt="">
-</section>
-
-<!-- CELEBRATION -->
-
-<section class="section red-satin has-seam celebration">
-  <div class="content">
-
-    <h2 class="script white celebration-title fade">
-      The Celebration Begins
-    </h2>
-
-    <p class="small-text white fade">
-      Counting down to the beautiful day
-    </p>
-
-    <div class="countdown fade" id="countdown">
-      <div class="time-box">
-        <strong id="days">00</strong>
-        <span>Days</span>
-      </div>
-      <div class="time-box">
-        <strong id="hours">00</strong>
-        <span>Hours</span>
-      </div>
-      <div class="time-box">
-        <strong id="minutes">00</strong>
-        <span>Minutes</span>
-      </div>
-      <div class="time-box">
-        <strong id="seconds">00</strong>
-        <span>Seconds</span>
-      </div>
-    </div>
-
-    <p class="small-text white fade">17 December 2026</p>
-  </div>
-
-  <img class="seam" src="rlong.WEBP" alt="">
-</section>
-
-<!-- MEHFIL E ZEHRA -->
-
-<section class="section white-satin has-seam mehfil">
-  <img class="flower" src="flower.PNG" alt="">
-  <img class="character mb" src="mb.PNG" alt="Bride">
-
-  <div class="content">
-    <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
-
-    <p class="event-date typewriter">Inshallah 16 December 2026</p>
-    <p class="event-info typewriter">At 6:30 PM</p>
-    <p class="event-info typewriter">
-      Location: Khoja Masjid Pkhatrivad Palitana
-    </p>
-
-    <a class="map-button" target="_blank" rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&query=Khoja+Masjid+Pkhatrivad+Palitana">
-      View Location ♡
-    </a>
-  </div>
-
-  <img class="seam" src="wlong.PNG" alt="">
-</section>
-
-<!-- HALDI -->
-
-<section class="section red-satin has-seam haldi">
-  <img class="flower" src="flower.PNG" alt="">
-
-  <img class="character hb" src="hb.PNG" alt="">
-  <img class="character board" src="board.PNG" alt="">
-
-  <div class="content">
-    <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
-
-    <p class="event-date typewriter">Inshallah 16 December 2026</p>
-    <p class="event-info typewriter">At 11:00 PM</p>
-    <p class="event-info typewriter">
-      Location: Parimal Society (at Mirha's place)
-    </p>
-  </div>
-
-  <img class="seam" src="wlong.PNG" alt="">
-</section>
-
-<!-- NIKKAH -->
-
-<section class="section white-satin has-seam nikkah">
-  <img class="curtain" src="curtain.PNG" alt="">
-  <div class="petals" id="petals"></div>
-  <img class="character nc" src="nc.PNG" alt="">
-
-  <div class="content">
-    <h2 class="script red event-title fade">Nikkah Ceremony</h2>
-    <h3 class="script red qabool fade">Qabool Hai</h3>
-
-    <p class="event-date typewriter">Inshallah 17 December 2026</p>
-    <p class="event-info typewriter">At 8:00 PM</p>
-    <p class="event-info typewriter">
-      Location: Top 3 Resort Bhavnagar
-    </p>
-
-    <a class="map-button" target="_blank" rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&query=Top+3+Resort+Bhavnagar">
-      View Location ♡
-    </a>
-  </div>
-
-  <img class="seam" src="wlong.PNG" alt="">
-</section>
-
-<!-- GIFTS -->
-
-<section class="section red-satin no-seam gifts">
-  <img class="flower" src="flower.PNG" alt="">
-
-  <div class="content">
-    <h2 class="script white gifts-title fade">Gifts</h2>
-
-    <p class="gift-message typewriter">
-      No gift is better than your blessings.
-    </p>
-
-    <p class="gift-message typewriter" style="margin-top:12px">
-      Your heartfelt duas and loving presence are all we cherish as we begin this new journey under the blessed shade and teachings of the Ahlulbayt.
-    </p>
-
-    <p class="arabic typewriter" style="margin-top:20px">
-      بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
-    </p>
-
-    <p class="arabic typewriter">
-      وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-    </p>
-
-    <p class="gift-message typewriter" style="margin-top:15px">
-      We can't wait to celebrate with you!
-    </p>
-
-    <div class="divider"></div>
-
-    <p class="small-text gold typewriter">
-      Special invites: Mirha Fatema & Kiyan Ali
-    </p>
-
-    <p class="family white typewriter">With love and duas</p>
-
-    <p class="final-family gold fade">The Daudani Family</p>
-  </div>
-</section>
+  </section>
 
 </main>
 
@@ -862,12 +896,10 @@ body.locked {
 const opening = document.getElementById("opening");
 const envelope = document.getElementById("envelope");
 const frontVideo = document.getElementById("frontVideo");
-const transitionPNG = document.getElementById("frontTransition");
 const site = document.getElementById("site");
 
 let started = false;
-let finished = false;
-let transitionStarted = false;
+let frontStarted = false;
 
 function unlockWebsite() {
   document.body.classList.remove("locked");
@@ -878,49 +910,31 @@ function unlockWebsite() {
   document.documentElement.style.height = "auto";
 }
 
-function showWebsite() {
-  if (finished) return;
-  finished = true;
+async function startFrontVideo() {
+  if (frontStarted) return;
+  frontStarted = true;
 
-  site.classList.add("revealed");
-
-  opening.style.display = "none";
   envelope.pause();
   envelope.style.display = "none";
-  frontVideo.pause();
-  frontVideo.style.display = "none";
 
-  transitionPNG.classList.add("show");
+  /* Website appears with front video as its first section */
+  site.classList.add("revealed");
+  opening.style.display = "none";
 
   unlockWebsite();
-
   window.scrollTo(0, 0);
 
-  setTimeout(() => {
-    transitionPNG.classList.remove("show");
-  }, 1100);
-}
-
-function startFrontVideo() {
-  if (finished) return;
-
-  envelope.pause();
-  envelope.style.display = "none";
-
-  frontVideo.style.display = "block";
-  frontVideo.style.opacity = "1";
   frontVideo.currentTime = 0;
 
-  const playPromise = frontVideo.play();
-
-  if (playPromise !== undefined) {
-    playPromise.catch(error => {
-      console.error("front.MOV playback error:", error);
-      showWebsite();
-    });
+  try {
+    await frontVideo.play();
+  } catch (error) {
+    console.error("front.MOV playback error:", error);
+    /* Video element remains visible even if autoplay fails */
   }
 }
 
+/* Tap opening image to begin */
 opening.addEventListener("click", async () => {
   if (started) return;
   started = true;
@@ -936,44 +950,27 @@ opening.addEventListener("click", async () => {
   }
 });
 
+/* When envelope finishes, start front video */
 envelope.addEventListener("ended", startFrontVideo);
 
-frontVideo.addEventListener("playing", () => {
-  site.classList.add("revealed");
-});
-
-frontVideo.addEventListener("timeupdate", () => {
-  if (!Number.isFinite(frontVideo.duration)) return;
-
-  const remaining = frontVideo.duration - frontVideo.currentTime;
-
-  if (remaining <= 1.5 && !transitionStarted) {
-    transitionStarted = true;
-    transitionPNG.classList.add("show");
-  }
-});
-
-frontVideo.addEventListener("ended", showWebsite);
-
-/* If a browser misses the ended event, use the final playback state. */
-frontVideo.addEventListener("pause", () => {
-  if (
-    frontVideo.currentTime > 0 &&
-    Number.isFinite(frontVideo.duration) &&
-    frontVideo.duration - frontVideo.currentTime < 0.3
-  ) {
-    showWebsite();
-  }
-});
-
-/* VIDEO ERROR FALLBACK */
-
+/* If envelope cannot load, continue to front video */
 envelope.addEventListener("error", () => {
-  if (started && !finished) startFrontVideo();
+  if (started) startFrontVideo();
 });
 
+/*
+  IMPORTANT:
+  front.MOV is NOT hidden when it ends.
+  Its last frame stays visible in the front video section.
+  The visitor can scroll down to see the invitation.
+*/
+frontVideo.addEventListener("ended", () => {
+  frontVideo.pause();
+});
+
+/* If front video fails to load, keep its section visible */
 frontVideo.addEventListener("error", () => {
-  if (started && !finished) showWebsite();
+  console.error("front.MOV could not be loaded.");
 });
 
 
