@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,11 +88,12 @@ body.locked {
 
 .front-stage {
   position:relative;
+  z-index:150;
   width:100%;
   height:100svh;
   min-height:100vh;
   background:#000;
-  overflow:hidden;
+  overflow:visible;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -101,22 +101,27 @@ body.locked {
 
 #frontVideo {
   display:block;
+  position:relative;
+  z-index:1;
   width:100%;
   height:100%;
   object-fit:contain;
   background:#000;
 }
 
-/* PNG ONLY AT THE END OF FRONT VIDEO */
+/* PNG OVERLAY AT BOTTOM OF FRONT VIDEO */
 
 #frontTransition {
   position:absolute;
-  inset:0;
-  z-index:20;
+  z-index:200;
+  left:0;
+  bottom:-95px;
+  display:block;
   width:100%;
-  height:100%;
+  height:auto;
+  max-width:none;
   object-fit:contain;
-  background:#000;
+  background:transparent;
   opacity:0;
   pointer-events:none;
   transition:opacity 1.2s ease;
@@ -130,6 +135,7 @@ body.locked {
 
 .section {
   position:relative;
+  z-index:1;
   width:100%;
   min-height:0;
   padding:85px 20px;
@@ -164,7 +170,7 @@ body.locked {
   object-fit:contain;
 }
 
-/* WSHORT SEAM - MOVE UP */
+/* WSHORT SEAM */
 
 .union .seam {
   bottom:28px;
@@ -437,7 +443,7 @@ body.locked {
 
 .mehfil .flower {
   left:-35px;
-  top:-35px;
+  top:-55px;
   width:clamp(220px,42vw,320px);
 }
 
@@ -455,14 +461,14 @@ body.locked {
 }
 
 .haldi .hb {
-  left:12px;
-  bottom:12px;
+  left:0;
+  bottom:18px;
   width:clamp(175px,34vw,255px);
 }
 
 .haldi .board {
   right:0;
-  bottom:-45px;
+  bottom:18px;
   width:clamp(190px,37vw,275px);
   animation:none;
 }
@@ -483,11 +489,11 @@ body.locked {
 
 .nikkah .curtain {
   position:absolute;
-  top:-45px;
+  top:-60px;
   left:0;
   width:100%;
   height:auto;
-  max-height:380px;
+  max-height:430px;
   object-fit:contain;
   z-index:5;
   pointer-events:none;
@@ -519,7 +525,7 @@ body.locked {
   top:-65px;
   left:5%;
   right:auto;
-  width:clamp(175px,34vw,260px);
+  width:clamp(240px,48vw,350px);
 }
 
 .gifts .content {
@@ -605,6 +611,15 @@ body.locked {
     padding-right:15px;
   }
 
+  .front-stage {
+    min-height:100svh;
+  }
+
+  #frontTransition {
+    bottom:-65px;
+    width:100%;
+  }
+
   .invite-copy {
     inset:7% 9%;
     gap:1px;
@@ -646,7 +661,7 @@ body.locked {
 
   .mehfil .flower {
     left:-25px;
-    top:-30px;
+    top:-50px;
     width:245px;
   }
 
@@ -657,14 +672,14 @@ body.locked {
 
   .haldi .hb {
     width:180px;
-    left:12px;
-    bottom:12px;
+    left:0;
+    bottom:15px;
   }
 
   .haldi .board {
     width:190px;
     right:0;
-    bottom:-35px;
+    bottom:15px;
   }
 
   .haldi .flower {
@@ -674,8 +689,8 @@ body.locked {
   }
 
   .nikkah .curtain {
-    top:-35px;
-    max-height:300px;
+    top:-45px;
+    max-height:340px;
   }
 
   .nikkah .content {
@@ -692,6 +707,7 @@ body.locked {
     top:-60px;
     left:3%;
     right:auto;
+    width:270px;
   }
 }
 
@@ -729,6 +745,7 @@ body.locked {
       <source src="front.MOV" type="video/quicktime">
     </video>
 
+    <!-- PNG OVERLAYS THE BOTTOM OF THE VIDEO -->
     <img id="frontTransition" src="png.PNG" alt="">
   </section>
 
@@ -1001,12 +1018,11 @@ async function startFrontVideo() {
 
   frontVideo.currentTime = 0;
 
-  /* IMPORTANT: PNG is hidden while front.MOV starts */
+  /* PNG hidden while front.MOV plays */
   frontTransition.classList.remove("show");
 
   try {
     await frontVideo.play();
-
   } catch (error) {
     console.error("front.MOV playback error:", error);
   }
@@ -1036,13 +1052,14 @@ envelope.addEventListener("error", () => {
   if (started) startFrontVideo();
 });
 
-/* PNG appears ONLY when front.MOV reaches its end */
+/* PNG appears at the bottom when front.MOV ends */
 frontVideo.addEventListener("ended", () => {
   frontTransition.classList.add("show");
   frontVideo.pause();
 });
 
-/* Front video last frame remains visible underneath PNG.
+/* Front video stays on its final frame.
+   PNG overlays its bottom edge and overlaps the next section.
    Visitor can scroll down to see the invitation. */
 
 frontVideo.addEventListener("error", () => {
