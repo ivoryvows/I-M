@@ -15,11 +15,7 @@
   --gold:#d6b16c;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 html {
   background:#fffaf2;
@@ -42,93 +38,138 @@ body.locked {
   touch-action:none;
 }
 
-/* OPENING IMAGE */
-
-#opening {
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  background:#000;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  cursor:pointer;
-}
-
-#opening img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-/* ENVELOPE VIDEO */
-
-#envelope {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  background:#000;
-  display:none;
-  z-index:1001;
-}
-
-/* WEBSITE */
+/* FIRST SCREEN */
 
 #site {
   display:none;
   width:100%;
 }
 
-#site.revealed {
-  display:block;
-}
+#site.revealed { display:block; }
 
-/* FRONT VIDEO SECTION */
+/* REALISTIC DOUBLE DOORS */
 
-.front-stage {
-  position:relative;
+#doorScreen {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
   width:100%;
   height:100svh;
-  min-height:100vh;
-  background:#000;
   overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  background:#160008;
+  perspective:1800px;
+  cursor:pointer;
 }
 
-#frontVideo {
-  display:block;
+.door {
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 3s cubic-bezier(.72,0,.18,1);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+}
+
+#leftDoor {
+  left:0;
+  transform-origin:left center;
+}
+
+#rightDoor {
+  right:0;
+  transform-origin:right center;
+}
+
+#doorScreen.open #leftDoor {
+  transform:rotateY(-110deg);
+}
+
+#doorScreen.open #rightDoor {
+  transform:rotateY(110deg);
+}
+
+#doorScreen.closed {
+  display:none;
+}
+
+/* FIRST REVEAL */
+
+.first-screen {
+  position:relative;
+  width:100%;
+  min-height:100svh;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:visible;
+  background:#fffaf2;
+}
+
+.first-background {
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
-  object-fit:contain;
-  background:#000;
+  object-fit:cover;
+  z-index:0;
 }
 
-/* PNG OVERLAY - VIDEO KE UPAR, THODA NICHE */
+.first-content {
+  position:relative;
+  z-index:5;
+  width:min(90%,650px);
+  padding:35px 15px 100px;
+  text-align:center;
+  color:var(--red);
+}
 
-#frontTransition {
+.first-bismillah {
+  font-family:serif;
+  font-size:clamp(34px,8vw,55px);
+  direction:rtl;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+.first-blessing {
+  font-size:clamp(19px,4.5vw,25px);
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+.first-names {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(58px,12vw,85px);
+  line-height:1.2;
+  margin:5px 0;
+}
+
+.first-amp {
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  margin:0;
+}
+
+.first-message {
+  font-size:clamp(19px,4.5vw,24px);
+  line-height:1.6;
+  margin-top:18px;
+}
+
+.first-seam {
   position:absolute;
-  z-index:30;
-  left:0;
-  bottom:-3%;
-  top:auto;
-  width:100%;
+  left:-5%;
+  bottom:0;
+  width:110%;
   height:auto;
-  max-height:45%;
-  object-fit:contain;
-  object-position:center bottom;
-  background:transparent;
-  opacity:0;
+  z-index:20;
+  transform:translateY(50%);
   pointer-events:none;
-  transform:translateY(3%);
-  transition:opacity 1.2s ease;
-}
-
-#frontTransition.show {
-  opacity:1;
 }
 
 /* SECTIONS */
@@ -169,9 +210,7 @@ body.locked {
   object-fit:contain;
 }
 
-.union .seam {
-  bottom:28px;
-}
+.union .seam { bottom:28px; }
 
 /* CONTENT */
 
@@ -199,17 +238,9 @@ body.locked {
   line-height:1.5;
 }
 
-.white {
-  color:#fffaf3;
-}
-
-.red {
-  color:var(--red);
-}
-
-.gold {
-  color:var(--gold);
-}
+.white { color:#fffaf3; }
+.red { color:var(--red); }
+.gold { color:var(--gold); }
 
 .arabic {
   font-family:serif;
@@ -249,9 +280,7 @@ body.locked {
 
 .invite-copy p,
 .invite-copy h1,
-.invite-copy div {
-  color:var(--red);
-}
+.invite-copy div { color:var(--red); }
 
 .invite-copy .small-text {
   font-size:clamp(18px,4.3vw,25px);
@@ -478,16 +507,17 @@ body.locked {
   width:clamp(240px,45vw,330px);
 }
 
-/* NIKKAH */
+/* NIKKAH - COMPACT SECTION */
 
 .nikkah {
-  padding-top:120px;
-  padding-bottom:180px;
+  padding-top:45px;
+  padding-bottom:100px;
+  min-height:0;
 }
 
 .nikkah .curtain {
   position:absolute;
-  top:-85px;
+  top:-115px;
   left:-5%;
   width:110%;
   height:auto;
@@ -498,13 +528,21 @@ body.locked {
 }
 
 .nikkah .content {
-  margin-top:100px;
+  margin-top:35px;
+}
+
+.nikkah .event-title {
+  margin-bottom:8px;
 }
 
 .qabool {
   font-size:clamp(37px,8vw,52px);
-  margin:12px 0;
+  margin:8px 0;
 }
+
+.nikkah .event-date { margin:7px 0; }
+.nikkah .event-info { line-height:1.4; }
+.nikkah .map-button { margin-top:12px; }
 
 .nikkah .nc {
   right:0;
@@ -519,9 +557,7 @@ body.locked {
   padding-bottom:90px;
 }
 
-.gifts .content {
-  padding-top:35px;
-}
+.gifts .content { padding-top:35px; }
 
 .gifts-title {
   font-size:clamp(50px,11vw,75px);
@@ -602,6 +638,13 @@ body.locked {
     padding-right:15px;
   }
 
+  .first-content { padding:25px 12px 85px; }
+
+  .first-seam {
+    left:-8%;
+    width:116%;
+  }
+
   .invite-copy {
     inset:7% 9%;
     gap:1px;
@@ -616,9 +659,7 @@ body.locked {
     font-size:clamp(21px,5.4vw,27px);
   }
 
-  .name {
-    font-size:clamp(37px,8vw,51px);
-  }
+  .name { font-size:clamp(37px,8vw,51px); }
 
   .seam {
     left:-8%;
@@ -631,9 +672,7 @@ body.locked {
     width:245px;
   }
 
-  .union .seam {
-    bottom:28px;
-  }
+  .union .seam { bottom:28px; }
 
   .mehfil .mb {
     width:160px;
@@ -652,9 +691,7 @@ body.locked {
     min-height:590px;
   }
 
-  .haldi .content {
-    transform:translateY(-22px);
-  }
+  .haldi .content { transform:translateY(-22px); }
 
   .haldi .hb {
     width:210px;
@@ -674,27 +711,24 @@ body.locked {
     width:255px;
   }
 
+  .nikkah {
+    padding-top:30px;
+    padding-bottom:80px;
+  }
+
   .nikkah .curtain {
-    top:-70px;
+    top:-95px;
     left:-5%;
     width:110%;
     max-height:360px;
   }
 
-  .nikkah .content {
-    margin-top:80px;
-  }
+  .nikkah .content { margin-top:25px; }
 
   .nikkah .nc {
     width:195px;
     right:0;
     bottom:0;
-  }
-
-  #frontTransition {
-    max-height:41%;
-    bottom:-3%;
-    transform:translateY(3%);
   }
 }
 
@@ -709,30 +743,49 @@ body.locked {
 
 <body class="locked">
 
-<!-- OPENING IMAGE -->
+<!-- DOUBLE DOOR OPENING -->
 
-<div id="opening">
-  <img src="pic.jpg" alt="Tap to open invitation">
+<div id="doorScreen" aria-label="Tap to open the wedding invitation">
+  <img id="leftDoor" class="door" src="left.jpg" alt="">
+  <img id="rightDoor" class="door" src="right.jpg" alt="">
 </div>
-
-<!-- ENVELOPE VIDEO -->
-
-<video id="envelope" playsinline webkit-playsinline preload="auto">
-  <source src="env.MOV" type="video/quicktime">
-</video>
 
 <!-- WEBSITE -->
 
 <main id="site">
 
-  <!-- FRONT VIDEO -->
+  <!-- FIRST SCREEN -->
 
-  <section class="front-stage" id="frontStage">
-    <video id="frontVideo" playsinline webkit-playsinline preload="auto">
-      <source src="front.MOV" type="video/quicktime">
-    </video>
+  <section class="first-screen">
 
-    <img id="frontTransition" src="png.PNG" alt="">
+    <img class="first-background" src="first.PNG" alt="">
+
+    <div class="first-content">
+
+      <p class="first-bismillah typewriter">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+
+      <p class="first-blessing typewriter">
+        With the blessings of the 14 Masoomeen
+      </p>
+
+      <h1 class="first-names typewriter">Muqadasa</h1>
+
+      <p class="first-amp typewriter">&</p>
+
+      <h1 class="first-names typewriter">Ishan</h1>
+
+      <p class="first-message typewriter">
+        Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
+
+        May Allah bless their union with endless mercy, barakah and happiness, and keep their hearts united in His love.
+      </p>
+
+    </div>
+
+    <img class="first-seam" src="rshort.PNG" alt="">
+
   </section>
 
   <!-- INVITATION -->
@@ -967,86 +1020,39 @@ body.locked {
 </main>
 
 <script>
-/* VIDEO SEQUENCE */
 
-const opening = document.getElementById("opening");
-const envelope = document.getElementById("envelope");
-const frontVideo = document.getElementById("frontVideo");
-const frontTransition = document.getElementById("frontTransition");
+/* DOUBLE DOOR OPENING */
+
+const doorScreen = document.getElementById("doorScreen");
 const site = document.getElementById("site");
 
-let started = false;
-let frontStarted = false;
+let doorOpened = false;
 
-function unlockWebsite() {
-  document.body.classList.remove("locked");
-  document.body.style.overflowY = "auto";
-  document.body.style.overflowX = "hidden";
-  document.body.style.height = "auto";
-  document.documentElement.style.overflowY = "auto";
-  document.documentElement.style.height = "auto";
-}
+doorScreen.addEventListener("click", () => {
+  if (doorOpened) return;
 
-async function startFrontVideo() {
-  if (frontStarted) return;
-  frontStarted = true;
+  doorOpened = true;
 
-  envelope.pause();
-  envelope.style.display = "none";
+  doorScreen.classList.add("open");
 
-  site.classList.add("revealed");
-  opening.style.display = "none";
+  setTimeout(() => {
+    doorScreen.classList.add("closed");
+    site.classList.add("revealed");
 
-  unlockWebsite();
-  window.scrollTo(0, 0);
+    document.body.classList.remove("locked");
+    document.body.style.overflowY = "auto";
+    document.body.style.overflowX = "hidden";
+    document.body.style.height = "auto";
+    document.documentElement.style.overflowY = "auto";
+    document.documentElement.style.height = "auto";
 
-  frontVideo.currentTime = 0;
-  frontTransition.classList.remove("show");
+    window.scrollTo(0, 0);
 
-  try {
-    await frontVideo.play();
-  } catch (error) {
-    console.error("front.MOV playback error:", error);
-  }
-}
+    const firstSection = document.querySelector(".first-screen");
+    firstSection.classList.add("seen");
+    startTyping(firstSection);
 
-/* Tap opening image to begin */
-
-opening.addEventListener("click", async () => {
-  if (started) return;
-  started = true;
-
-  opening.style.display = "none";
-  envelope.style.display = "block";
-
-  try {
-    await envelope.play();
-  } catch (error) {
-    console.error("env.MOV playback error:", error);
-    startFrontVideo();
-  }
-});
-
-/* When envelope finishes, start front video */
-
-envelope.addEventListener("ended", startFrontVideo);
-
-/* If envelope cannot load, continue to front video */
-
-envelope.addEventListener("error", () => {
-  if (started) startFrontVideo();
-});
-
-/* PNG appears at the bottom when front.MOV ends.
-   Video stays visible on its final frame. */
-
-frontVideo.addEventListener("ended", () => {
-  frontTransition.classList.add("show");
-  frontVideo.pause();
-});
-
-frontVideo.addEventListener("error", () => {
-  console.error("front.MOV could not be loaded.");
+  }, 3000);
 });
 
 
@@ -1094,11 +1100,11 @@ function startTyping(section) {
         line.textContent += original.charAt(i);
         i++;
 
-        setTimeout(type, 22);
+        setTimeout(type, 35);
       }
 
       type();
-    }, index * 700);
+    }, index * 900);
   });
 }
 
@@ -1173,6 +1179,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
 </script>
 
 </body>
