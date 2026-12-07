@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#59001b">
 <title>Mukadasa & Ishan | Wedding Invitation</title>
+
+<!-- FIRST IMAGE PRELOAD: blank screen avoid karne ke liye -->
+<link rel="preload" as="image" href="first.PNG">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -42,14 +44,15 @@ body.locked {
   touch-action:none;
 }
 
-/* WEBSITE - FIRST SCREEN IS ALREADY BEHIND DOORS */
+/* WEBSITE - ALREADY VISIBLE BEHIND DOORS */
 
 #site {
   display:block;
   width:100%;
+  position:relative;
 }
 
-/* REALISTIC DOUBLE DOORS */
+/* DOUBLE DOORS */
 
 #doorScreen {
   position:fixed;
@@ -107,6 +110,7 @@ body.locked {
 .first-screen {
   position:relative;
   isolation:isolate;
+  z-index:2;
   width:100%;
   min-height:100vh;
   min-height:100svh;
@@ -114,18 +118,9 @@ body.locked {
   justify-content:center;
   align-items:center;
   overflow:visible;
-  background:#fffaf2;
-  z-index:1;
-}
 
-.first-background {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  z-index:-1;
+  /* first.PNG directly as background */
+  background:#fffaf2 url("first.PNG") center center/cover no-repeat;
 }
 
 .first-content {
@@ -174,12 +169,15 @@ body.locked {
   white-space:pre-wrap;
 }
 
+/* RLONG OVERLAY: FIRST SCREEN KE BOTTOM PAR */
+
 .first-seam {
   position:absolute;
   left:-5%;
   bottom:0;
   width:110%;
   height:auto;
+  max-width:none;
   z-index:100;
   transform:translateY(50%);
   pointer-events:none;
@@ -683,6 +681,11 @@ body.locked {
     object-fit:contain;
   }
 
+  .first-screen {
+    background-position:center center;
+    background-size:cover;
+  }
+
   .first-content {
     width:84%;
     padding:20px 8px 75px;
@@ -847,15 +850,13 @@ body.locked {
   <img id="rightDoor" class="door" src="right.jpg" alt="">
 </div>
 
-<!-- WEBSITE - ALREADY LOADED BEHIND DOORS -->
+<!-- WEBSITE -->
 
 <main id="site">
 
   <!-- FIRST SCREEN -->
 
   <section class="first-screen">
-
-    <img class="first-background" src="first.PNG" alt="">
 
     <div class="first-content">
 
@@ -881,7 +882,8 @@ body.locked {
 
     </div>
 
-    <img class="first-seam" src="rshort.PNG" alt="">
+    <!-- RLONG OVERLAY -->
+    <img class="first-seam" src="rlong.WEBP" alt="">
 
   </section>
 
@@ -1118,7 +1120,7 @@ body.locked {
 
 <script>
 
-/* DOORS OPEN - WEBSITE IS ALREADY LOADED BEHIND THEM */
+/* DOORS OPEN */
 
 const doorScreen = document.getElementById("doorScreen");
 
