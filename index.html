@@ -49,6 +49,7 @@ body.locked {
   display:block;
   width:100%;
   position:relative;
+  background:#fffaf2;
 }
 
 /* DOUBLE DOORS */
@@ -62,7 +63,7 @@ body.locked {
   height:100vh;
   height:100svh;
   overflow:hidden;
-  background:#160008;
+  background:transparent;
   perspective:1800px;
   cursor:pointer;
 }
@@ -1116,36 +1117,24 @@ body.locked {
 
 <script>
 
-/* DOORS OPEN - WAIT FOR FIRST IMAGE BEFORE OPENING */
+/* DOORS OPEN - FIRST.PNG IS ALREADY BEHIND THE DOORS */
 
 const doorScreen = document.getElementById("doorScreen");
 const firstSection = document.querySelector(".first-screen");
 
 let doorOpened = false;
 
-doorScreen.addEventListener("click", async () => {
+doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
 
   doorOpened = true;
 
-  const firstImage = new Image();
-  firstImage.src = "first.PNG";
-
-  try {
-    await firstImage.decode();
-  } catch (error) {
-    console.log("First image loading:", error);
-  }
-
-  /* FIRST SCREEN READY BEFORE DOORS OPEN */
-  firstSection.classList.add("seen");
-
-  /* OPEN DOORS */
+  /* OPEN DOORS DIRECTLY */
   doorScreen.classList.add("open");
 
   setTimeout(() => {
 
-    /* REMOVE DOORS */
+    /* REMOVE DOORS - FIRST.PNG IS ALREADY VISIBLE BEHIND */
     doorScreen.classList.add("closed");
 
     /* ENABLE SCROLL */
@@ -1160,6 +1149,7 @@ doorScreen.addEventListener("click", async () => {
     window.scrollTo(0, 0);
 
     /* START FIRST SCREEN TEXT */
+    firstSection.classList.add("seen");
     startTyping(firstSection);
 
   }, 3000);
