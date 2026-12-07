@@ -15,7 +15,11 @@
   --gold:#d6b16c;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 html {
   background:#fffaf2;
@@ -38,14 +42,12 @@ body.locked {
   touch-action:none;
 }
 
-/* FIRST SCREEN */
+/* WEBSITE - FIRST SCREEN IS ALREADY BEHIND DOORS */
 
 #site {
-  display:none;
+  display:block;
   width:100%;
 }
-
-#site.revealed { display:block; }
 
 /* REALISTIC DOUBLE DOORS */
 
@@ -55,6 +57,7 @@ body.locked {
   z-index:2000;
   display:flex;
   width:100%;
+  height:100vh;
   height:100svh;
   overflow:hidden;
   background:#160008;
@@ -67,7 +70,9 @@ body.locked {
   top:0;
   width:50%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
+  object-position:center;
+  background:#160008;
   transition:transform 3s cubic-bezier(.72,0,.18,1);
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
@@ -94,20 +99,23 @@ body.locked {
 
 #doorScreen.closed {
   display:none;
+  pointer-events:none;
 }
 
-/* FIRST REVEAL */
+/* FIRST SCREEN */
 
 .first-screen {
   position:relative;
+  isolation:isolate;
   width:100%;
-  min-height:100svh;
   min-height:100vh;
+  min-height:100svh;
   display:flex;
   justify-content:center;
   align-items:center;
   overflow:visible;
   background:#fffaf2;
+  z-index:1;
 }
 
 .first-background {
@@ -116,49 +124,54 @@ body.locked {
   width:100%;
   height:100%;
   object-fit:cover;
-  z-index:0;
+  object-position:center;
+  z-index:-1;
 }
 
 .first-content {
   position:relative;
   z-index:5;
-  width:min(90%,650px);
-  padding:35px 15px 100px;
+  width:min(78%,560px);
+  padding:20px 10px 85px;
+  margin:auto;
   text-align:center;
   color:var(--red);
 }
 
 .first-bismillah {
   font-family:serif;
-  font-size:clamp(34px,8vw,55px);
+  font-size:clamp(25px,6vw,40px);
   direction:rtl;
   line-height:1.8;
-  margin-bottom:15px;
+  margin-bottom:8px;
 }
 
 .first-blessing {
-  font-size:clamp(19px,4.5vw,25px);
-  line-height:1.5;
-  margin-bottom:18px;
+  font-size:clamp(15px,3.8vw,20px);
+  line-height:1.45;
+  margin-bottom:12px;
 }
 
 .first-names {
   font-family:'Great Vibes',cursive;
-  font-size:clamp(58px,12vw,85px);
-  line-height:1.2;
-  margin:5px 0;
+  font-size:clamp(42px,9vw,65px);
+  line-height:1.1;
+  margin:3px 0;
 }
 
 .first-amp {
   font-family:'Great Vibes',cursive;
-  font-size:48px;
+  font-size:35px;
+  line-height:1;
   margin:0;
 }
 
 .first-message {
-  font-size:clamp(19px,4.5vw,24px);
-  line-height:1.6;
-  margin-top:18px;
+  font-size:clamp(15px,3.7vw,19px);
+  line-height:1.45;
+  margin:12px auto 0;
+  max-width:480px;
+  white-space:pre-wrap;
 }
 
 .first-seam {
@@ -167,7 +180,7 @@ body.locked {
   bottom:0;
   width:110%;
   height:auto;
-  z-index:20;
+  z-index:100;
   transform:translateY(50%);
   pointer-events:none;
 }
@@ -210,7 +223,9 @@ body.locked {
   object-fit:contain;
 }
 
-.union .seam { bottom:28px; }
+.union .seam {
+  bottom:28px;
+}
 
 /* CONTENT */
 
@@ -280,7 +295,9 @@ body.locked {
 
 .invite-copy p,
 .invite-copy h1,
-.invite-copy div { color:var(--red); }
+.invite-copy div {
+  color:var(--red);
+}
 
 .invite-copy .small-text {
   font-size:clamp(18px,4.3vw,25px);
@@ -495,7 +512,7 @@ body.locked {
 
 .haldi .board {
   right:0;
-  bottom:22px;
+  bottom:5px;
   width:clamp(190px,37vw,275px);
   animation:none;
 }
@@ -507,12 +524,14 @@ body.locked {
   width:clamp(240px,45vw,330px);
 }
 
-/* NIKKAH - COMPACT SECTION */
+/* NIKKAH */
 
 .nikkah {
-  padding-top:45px;
-  padding-bottom:100px;
+  padding-top:65px;
+  padding-bottom:125px;
   min-height:0;
+  background-size:115% auto;
+  background-position:center center;
 }
 
 .nikkah .curtain {
@@ -528,7 +547,10 @@ body.locked {
 }
 
 .nikkah .content {
-  margin-top:35px;
+  margin-top:65px;
+  margin-bottom:20px;
+  padding-bottom:35px;
+  z-index:8;
 }
 
 .nikkah .event-title {
@@ -540,14 +562,28 @@ body.locked {
   margin:8px 0;
 }
 
-.nikkah .event-date { margin:7px 0; }
-.nikkah .event-info { line-height:1.4; }
-.nikkah .map-button { margin-top:12px; }
+.nikkah .event-date {
+  margin:7px 0;
+}
+
+.nikkah .event-info {
+  line-height:1.4;
+}
+
+.nikkah .map-button {
+  margin-top:18px;
+  position:relative;
+  z-index:12;
+}
 
 .nikkah .nc {
+  position:absolute;
   right:0;
   bottom:0;
   width:clamp(190px,38vw,280px);
+  z-index:10;
+  pointer-events:none;
+  animation:float 3.5s ease-in-out infinite;
 }
 
 /* GIFTS */
@@ -557,7 +593,9 @@ body.locked {
   padding-bottom:90px;
 }
 
-.gifts .content { padding-top:35px; }
+.gifts .content {
+  padding-top:35px;
+}
 
 .gifts-title {
   font-size:clamp(50px,11vw,75px);
@@ -633,12 +671,46 @@ body.locked {
 /* MOBILE */
 
 @media(max-width:600px) {
+
   .section {
     padding-left:15px;
     padding-right:15px;
   }
 
-  .first-content { padding:25px 12px 85px; }
+  .door {
+    width:50%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  .first-content {
+    width:84%;
+    padding:20px 8px 75px;
+  }
+
+  .first-bismillah {
+    font-size:clamp(23px,6vw,32px);
+    margin-bottom:6px;
+  }
+
+  .first-blessing {
+    font-size:clamp(14px,3.8vw,17px);
+    margin-bottom:9px;
+  }
+
+  .first-names {
+    font-size:clamp(40px,10vw,55px);
+  }
+
+  .first-amp {
+    font-size:30px;
+  }
+
+  .first-message {
+    font-size:clamp(14px,3.7vw,17px);
+    line-height:1.4;
+    margin-top:9px;
+  }
 
   .first-seam {
     left:-8%;
@@ -659,7 +731,9 @@ body.locked {
     font-size:clamp(21px,5.4vw,27px);
   }
 
-  .name { font-size:clamp(37px,8vw,51px); }
+  .name {
+    font-size:clamp(37px,8vw,51px);
+  }
 
   .seam {
     left:-8%;
@@ -672,7 +746,9 @@ body.locked {
     width:245px;
   }
 
-  .union .seam { bottom:28px; }
+  .union .seam {
+    bottom:28px;
+  }
 
   .mehfil .mb {
     width:160px;
@@ -691,7 +767,9 @@ body.locked {
     min-height:590px;
   }
 
-  .haldi .content { transform:translateY(-22px); }
+  .haldi .content {
+    transform:translateY(-22px);
+  }
 
   .haldi .hb {
     width:210px;
@@ -702,7 +780,7 @@ body.locked {
   .haldi .board {
     width:190px;
     right:0;
-    bottom:18px;
+    bottom:3px;
   }
 
   .haldi .flower {
@@ -712,8 +790,10 @@ body.locked {
   }
 
   .nikkah {
-    padding-top:30px;
-    padding-bottom:80px;
+    padding-top:50px;
+    padding-bottom:110px;
+    background-size:125% auto;
+    background-position:center center;
   }
 
   .nikkah .curtain {
@@ -723,12 +803,29 @@ body.locked {
     max-height:360px;
   }
 
-  .nikkah .content { margin-top:25px; }
+  .nikkah .content {
+    margin-top:55px;
+    margin-bottom:35px;
+    padding-bottom:45px;
+  }
+
+  .nikkah .event-title {
+    margin-bottom:8px;
+  }
+
+  .nikkah .event-date {
+    margin:8px 0;
+  }
+
+  .nikkah .map-button {
+    margin-top:18px;
+  }
 
   .nikkah .nc {
     width:195px;
     right:0;
     bottom:0;
+    z-index:10;
   }
 }
 
@@ -745,12 +842,12 @@ body.locked {
 
 <!-- DOUBLE DOOR OPENING -->
 
-<div id="doorScreen" aria-label="Tap to open the wedding invitation">
+<div id="doorScreen" aria-label="Tap anywhere to open the doors">
   <img id="leftDoor" class="door" src="left.jpg" alt="">
   <img id="rightDoor" class="door" src="right.jpg" alt="">
 </div>
 
-<!-- WEBSITE -->
+<!-- WEBSITE - ALREADY LOADED BEHIND DOORS -->
 
 <main id="site">
 
@@ -1021,10 +1118,9 @@ body.locked {
 
 <script>
 
-/* DOUBLE DOOR OPENING */
+/* DOORS OPEN - WEBSITE IS ALREADY LOADED BEHIND THEM */
 
 const doorScreen = document.getElementById("doorScreen");
-const site = document.getElementById("site");
 
 let doorOpened = false;
 
@@ -1032,12 +1128,10 @@ doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
 
   doorOpened = true;
-
   doorScreen.classList.add("open");
 
   setTimeout(() => {
     doorScreen.classList.add("closed");
-    site.classList.add("revealed");
 
     document.body.classList.remove("locked");
     document.body.style.overflowY = "auto";
