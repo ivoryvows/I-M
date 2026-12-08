@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -559,22 +560,20 @@ body.roller-pinned {
 
 @keyframes petalFall { to { transform:translate(45px,110svh) rotate(650deg); } }
 
-/* ROLLER WRAPPER AND PINNING */
+/* ROLLER WRAPPER AND PINNING - FIXED */
 
-/* EXTRA EMPTY SPACE REMOVED */
 .roller-wrapper {
   position:relative;
   width:100%;
   height:100vh;
-  height:100svh;
+  height:max(100svh,520px);
 }
 
 .roller-section {
   position:relative;
   top:auto;
   z-index:10;
-  height:100vh;
-  height:100svh;
+  height:100%;
   min-height:520px;
   width:100%;
   overflow:visible;
@@ -1502,7 +1501,7 @@ function moveRoller(amount) {
 }
 
 
-/* ROLLER PAGE LOCK */
+/* ROLLER PAGE LOCK - FIXED */
 
 let rollerLocked = false;
 let savedScrollY = 0;
@@ -1513,13 +1512,17 @@ function pinRoller() {
   if (rollerLocked || progress >= 1) return;
 
   rollerLocked = true;
-  savedScrollY = rollerWrapper.offsetTop;
+
+  /* Save exact current page position */
+  savedScrollY = window.scrollY;
 
   document.body.classList.add("roller-pinned");
   document.body.style.top = `-${savedScrollY}px`;
 }
 
-function unpinRoller() {
+/* Unlock and continue to the next section */
+
+function unpinRoller(completed = false) {
   if (!rollerLocked) return;
 
   rollerLocked = false;
@@ -1527,39 +1530,47 @@ function unpinRoller() {
   document.body.classList.remove("roller-pinned");
   document.body.style.top = "";
 
-  window.scrollTo(0,savedScrollY);
+  const destination = completed
+    ? savedScrollY + rollerWrapper.offsetHeight
+    : savedScrollY;
+
+  window.scrollTo({
+    top: destination,
+    left: 0,
+    behavior: "instant"
+  });
 }
 
 function rollerIsAtScreen() {
-  const rect = rollerSection.getBoundingClientRect();
-  return rect.top <= 2 && rect.bottom >= window.innerHeight-2;
+  const rect = rollerWrapper.getBoundingClientRect();
+  const viewportHeight = document.documentElement.clientHeight;
+
+  return rect.top <= 2 &&
+         rect.bottom >= viewportHeight - 2;
 }
 
-/* Detect when the roller reaches the top of the screen */
-window.addEventListener("scroll",() => {
+/* Detect roller reaching the top */
+
+window.addEventListener("scroll", () => {
   if (pinning || rollerLocked || !rollerReady || progress >= 1) return;
 
-  const rect = rollerWrapper.getBoundingClientRect();
-
-  if (rect.top <= 1 && rect.bottom >= window.innerHeight-1) {
+  if (rollerIsAtScreen()) {
     pinning = true;
     pinRoller();
     pinning = false;
   }
-},{passive:true});
+}, { passive:true });
 
 
-/* DESKTOP SCROLL */
+/* DESKTOP MOUSE WHEEL */
 
-window.addEventListener("wheel",e => {
+window.addEventListener("wheel", e => {
   if (!rollerReady) return;
 
   if (!rollerLocked) {
     if (progress >= 1) return;
 
-    const rect = rollerWrapper.getBoundingClientRect();
-
-    if (rect.top <= 2 && rect.bottom >= window.innerHeight-2) {
+    if (rollerIsAtScreen()) {
       pinRoller();
     } else {
       return;
@@ -1570,40 +1581,55 @@ window.addEventListener("wheel",e => {
 
   e.preventDefault();
 
-  if (e.deltaY > 0) {
-    moveRoller(e.deltaY/850);
-  } else if (e.deltaY < 0) {
-    moveRoller(e.deltaY/850);
+  moveRoller(e.deltaY / 850);
+
+  /* Fully opened: unlock and continue to UNION */
+  if (progress >= 1) {
+    progress = 1;
+    updateRoller();
+    unpinRoller(true);
   }
 
-  if (progress >= 1) {
-    unpinRoller();
-  } else if (progress <= 0 && e.deltaY < 0) {
-    unpinRoller();
+  /* Scrolling upward: close roller and return above */
+  else if (progress <= 0 && e.deltaY < 0) {
+    progress = 0;
+    updateRoller();
+    unpinRoller(false);
   }
-},{passive:false});
+
+}, { passive:false });
 
 
 /* MOBILE TOUCH */
 
-window.addEventListener("touchstart",e => {
+window.addEventListener("touchstart", e => {
   if (!e.touches.length) return;
-  lastTouchY = e.touches[0].clientY;
-},{passive:true});
 
-window.addEventListener("touchmove",e => {
+  lastTouchY = e.touches[0].clientY;
+
+}, { passive:true });
+
+
+window.addEventListener("touchmove", e => {
   if (!rollerReady || !e.touches.length) return;
 
   const currentY = e.touches[0].clientY;
-  const movement = lastTouchY-currentY;
+  const movement = lastTouchY - currentY;
+
   lastTouchY = currentY;
 
   if (!rollerLocked) {
     if (progress >= 1) return;
 
+    const viewportHeight = document.documentElement.clientHeight;
     const rect = rollerWrapper.getBoundingClientRect();
 
-    if (rect.top <= 2 && rect.bottom >= window.innerHeight-2 && movement > 0) {
+    const atRoller =
+      rect.top <= 2 &&
+      rect.bottom >= viewportHeight - 2;
+
+    /* Only lock when swiping upward to open */
+    if (atRoller && movement > 0) {
       pinRoller();
     } else {
       return;
@@ -1614,18 +1640,28 @@ window.addEventListener("touchmove",e => {
 
   e.preventDefault();
 
-  moveRoller(movement/650);
+  moveRoller(movement / 650);
 
+  /* Fully opened: unlock and continue to UNION */
   if (progress >= 1) {
-    unpinRoller();
-  } else if (progress <= 0 && movement < 0) {
-    unpinRoller();
+    progress = 1;
+    updateRoller();
+    unpinRoller(true);
   }
-},{passive:false});
 
-window.addEventListener("touchend",() => {
+  /* Swipe downward to close and return */
+  else if (progress <= 0 && movement < 0) {
+    progress = 0;
+    updateRoller();
+    unpinRoller(false);
+  }
+
+}, { passive:false });
+
+
+window.addEventListener("touchend", () => {
   lastTouchY = 0;
-},{passive:true});
+}, { passive:true });
 
 
 /* RESIZE */
