@@ -19,11 +19,7 @@
   --beige:#dfc49a;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 html {
   background:#fffaf2;
@@ -44,6 +40,14 @@ body.locked {
   overflow:hidden;
   height:100%;
   touch-action:none;
+}
+
+body.roller-pinned {
+  position:fixed;
+  width:100%;
+  overflow:hidden;
+  left:0;
+  right:0;
 }
 
 #site {
@@ -83,23 +87,11 @@ body.locked {
   will-change:transform;
 }
 
-#leftDoor {
-  left:0;
-  transform-origin:left center;
-}
+#leftDoor { left:0; transform-origin:left center; }
+#rightDoor { right:0; transform-origin:right center; }
 
-#rightDoor {
-  right:0;
-  transform-origin:right center;
-}
-
-#doorScreen.open #leftDoor {
-  transform:rotateY(-110deg);
-}
-
-#doorScreen.open #rightDoor {
-  transform:rotateY(110deg);
-}
+#doorScreen.open #leftDoor { transform:rotateY(-110deg); }
+#doorScreen.open #rightDoor { transform:rotateY(110deg); }
 
 #doorScreen.closed {
   display:none;
@@ -134,10 +126,7 @@ body.locked {
   transition:opacity .2s ease,visibility .2s ease;
 }
 
-.first-content.ready {
-  opacity:1;
-  visibility:visible;
-}
+.first-content.ready { opacity:1; visibility:visible; }
 
 .first-bismillah {
   font-family:serif;
@@ -166,18 +155,12 @@ body.locked {
 
 .first-names.show-name {
   visibility:visible;
-  animation:nameFadeIn 1.8s ease forwards;
+  animation:nameFadeIn 3.5s ease forwards;
 }
 
 @keyframes nameFadeIn {
-  0% {
-    opacity:0;
-    transform:translateY(12px);
-  }
-  100% {
-    opacity:1;
-    transform:translateY(0);
-  }
+  0% { opacity:0; transform:translateY(12px); }
+  100% { opacity:1; transform:translateY(0); }
 }
 
 .first-amp {
@@ -244,9 +227,7 @@ body.locked {
   object-fit:contain;
 }
 
-.union .seam {
-  bottom:28px;
-}
+.union .seam { bottom:28px; }
 
 .content {
   position:relative;
@@ -256,21 +237,9 @@ body.locked {
   margin:auto;
 }
 
-.script {
-  font-family:'Great Vibes',cursive;
-  font-weight:400;
-  line-height:1.2;
-}
-
-.heading {
-  font-family:'Playfair Display',serif;
-  font-weight:600;
-}
-
-.small-text {
-  font-size:clamp(17px,4vw,21px);
-  line-height:1.5;
-}
+.script { font-family:'Great Vibes',cursive; font-weight:400; line-height:1.2; }
+.heading { font-family:'Playfair Display',serif; font-weight:600; }
+.small-text { font-size:clamp(17px,4vw,21px); line-height:1.5; }
 
 .white { color:#fffaf3; }
 .red { color:var(--red); }
@@ -289,10 +258,7 @@ body.locked {
   transition:opacity 1s ease,transform 1s ease;
 }
 
-.seen .fade {
-  opacity:1;
-  transform:translateY(0);
-}
+.seen .fade { opacity:1; transform:translateY(0); }
 
 /* TYPEWRITER */
 
@@ -343,10 +309,7 @@ body.locked {
   animation:float 3.5s ease-in-out infinite;
 }
 
-.union {
-  padding-top:90px;
-  padding-bottom:90px;
-}
+.union { padding-top:90px; padding-bottom:90px; }
 
 .union-title {
   font-size:clamp(48px,11vw,72px);
@@ -418,14 +381,9 @@ body.locked {
   font-size:18px;
 }
 
-.red-satin .map-button {
-  background:#fffaf3;
-  color:var(--red);
-}
+.red-satin .map-button { background:#fffaf3; color:var(--red); }
 
-.mehfil {
-  padding-bottom:175px;
-}
+.mehfil { padding-bottom:175px; }
 
 .mehfil .mb {
   right:8px;
@@ -504,22 +462,15 @@ body.locked {
   z-index:8;
 }
 
-.nikkah .event-title {
-  margin-bottom:8px;
-}
+.nikkah .event-title { margin-bottom:8px; }
 
 .qabool {
   font-size:clamp(37px,8vw,52px);
   margin:8px 0;
 }
 
-.nikkah .event-date {
-  margin:7px 0;
-}
-
-.nikkah .event-info {
-  line-height:1.4;
-}
+.nikkah .event-date { margin:7px 0; }
+.nikkah .event-info { line-height:1.4; }
 
 .nikkah .map-button {
   margin-top:18px;
@@ -537,14 +488,8 @@ body.locked {
   animation:float 3.5s ease-in-out infinite;
 }
 
-.gifts {
-  padding-top:115px;
-  padding-bottom:90px;
-}
-
-.gifts .content {
-  padding-top:35px;
-}
+.gifts { padding-top:115px; padding-bottom:90px; }
+.gifts .content { padding-top:35px; }
 
 .gifts-title {
   font-size:clamp(50px,11vw,75px);
@@ -556,10 +501,7 @@ body.locked {
   line-height:1.6;
 }
 
-.family {
-  font-size:22px;
-  margin-top:20px;
-}
+.family { font-size:22px; margin-top:20px; }
 
 .final-family {
   font-family:'Great Vibes',cursive;
@@ -595,9 +537,7 @@ body.locked {
   animation:snowFall linear infinite;
 }
 
-@keyframes snowFall {
-  to { transform:translate(30px,110svh); }
-}
+@keyframes snowFall { to { transform:translate(30px,110svh); } }
 
 .petals {
   position:absolute;
@@ -618,20 +558,20 @@ body.locked {
   animation:petalFall linear infinite;
 }
 
-@keyframes petalFall {
-  to { transform:translate(45px,110svh) rotate(650deg); }
+@keyframes petalFall { to { transform:translate(45px,110svh) rotate(650deg); } }
+
+/* ROLLER WRAPPER AND PINNING */
+
+.roller-wrapper {
+  position:relative;
+  width:100%;
+  height:200vh;
+  height:200svh;
 }
 
-/* ROLLER INVITATION */
-
-/*
-  Sticky roller stays in place while opening.
-  It returns to normal flow after reaching 100%.
-*/
-
 .roller-section {
-  position:sticky;
-  top:0;
+  position:relative;
+  top:auto;
   z-index:10;
   height:100vh;
   height:100svh;
@@ -646,7 +586,6 @@ body.locked {
 
 .roller-section.roller-complete {
   position:relative;
-  top:auto;
 }
 
 .roller-stage {
@@ -668,9 +607,7 @@ body.locked {
   display:block;
 }
 
-.roller-bottom {
-  z-index:6;
-}
+.roller-bottom { z-index:6; }
 
 .paper-window {
   position:absolute;
@@ -852,9 +789,7 @@ body.locked {
   text-shadow:0 1px 4px rgba(0,0,0,.35);
 }
 
-.roller-hint.hide {
-  opacity:0;
-}
+.roller-hint.hide { opacity:0; }
 
 .roller-seam-bottom,
 .roller-next-seam {
@@ -880,11 +815,7 @@ body.locked {
 /* MOBILE */
 
 @media(max-width:600px) {
-
-  .section {
-    padding-left:15px;
-    padding-right:15px;
-  }
+  .section { padding-left:15px; padding-right:15px; }
 
   .door {
     width:50vw;
@@ -912,13 +843,8 @@ body.locked {
     margin-bottom:9px;
   }
 
-  .first-names {
-    font-size:clamp(40px,10vw,55px);
-  }
-
-  .first-amp {
-    font-size:30px;
-  }
+  .first-names { font-size:clamp(40px,10vw,55px); }
+  .first-amp { font-size:30px; }
 
   .first-message {
     font-size:clamp(14px,3.7vw,17px);
@@ -926,47 +852,22 @@ body.locked {
     margin-top:9px;
   }
 
-  .first-seam {
-    left:-8%;
-    width:116%;
-  }
+  .first-seam { left:-8%; width:116%; }
 
-  .roller-section {
-    min-height:520px;
-  }
+  .roller-section { min-height:520px; }
 
-  .roller-section .name {
-    font-size:clamp(24px,6vw,32px);
-  }
+  .roller-section .name { font-size:clamp(24px,6vw,32px); }
+  .roller-section .arabic { font-size:clamp(16px,4.5vw,21px); }
+  .roller-section .closing { font-size:clamp(9px,2.5vw,11.5px); }
 
-  .roller-section .arabic {
-    font-size:clamp(16px,4.5vw,21px);
-  }
-
-  .roller-section .closing {
-    font-size:clamp(9px,2.5vw,11.5px);
-  }
-
-  .seam {
-    left:-8%;
-    width:116%;
-  }
+  .seam { left:-8%; width:116%; }
 
   .roller-seam-bottom,
-  .roller-next-seam {
-    left:-8%;
-    width:116%;
-  }
+  .roller-next-seam { left:-8%; width:116%; }
 
-  .union .flower {
-    left:-15px;
-    top:-45px;
-    width:245px;
-  }
+  .union .flower { left:-15px; top:-45px; width:245px; }
 
-  .union .seam {
-    bottom:28px;
-  }
+  .union .seam { bottom:28px; }
 
   .mehfil .mb {
     width:160px;
@@ -985,9 +886,7 @@ body.locked {
     min-height:590px;
   }
 
-  .haldi .content {
-    transform:translateY(-22px);
-  }
+  .haldi .content { transform:translateY(-22px); }
 
   .haldi .hb {
     width:210px;
@@ -1027,17 +926,9 @@ body.locked {
     padding-bottom:45px;
   }
 
-  .nikkah .event-title {
-    margin-bottom:8px;
-  }
-
-  .nikkah .event-date {
-    margin:8px 0;
-  }
-
-  .nikkah .map-button {
-    margin-top:18px;
-  }
+  .nikkah .event-title { margin-bottom:8px; }
+  .nikkah .event-date { margin:8px 0; }
+  .nikkah .map-button { margin-top:18px; }
 
   .nikkah .nc {
     width:195px;
@@ -1048,24 +939,15 @@ body.locked {
 }
 
 @media(max-width:380px) {
-
   .invitation-content {
     padding-left:6%;
     padding-right:6%;
     gap:1px;
   }
 
-  .roller-section .name {
-    font-size:24px;
-  }
-
-  .bride-parents {
-    font-size:9px;
-  }
-
-  .groom-parents {
-    font-size:8.5px;
-  }
+  .roller-section .name { font-size:24px; }
+  .bride-parents { font-size:9px; }
+  .groom-parents { font-size:8.5px; }
 
   .roller-section .closing {
     font-size:9px;
@@ -1092,243 +974,157 @@ body.locked {
 <main id="site">
 
   <!-- FIRST SCREEN -->
-
   <section class="first-screen">
-
     <div class="first-content">
-
       <p class="first-bismillah typewriter">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-
       <p class="first-blessing typewriter">With the blessings of the 14 Masoomeen</p>
-
       <h1 class="first-names name-one">Muqadasa</h1>
-
       <p class="first-amp typewriter">&amp;</p>
-
       <h1 class="first-names name-two">Ishan</h1>
-
       <p class="first-message typewriter">
 Are tying a knot, beginning a beautiful journey of love, faith and togetherness.
 
 May Allah bless their union with endless mercy, barakah and happiness, and keep their hearts united in His love.
       </p>
-
     </div>
-
     <img class="first-seam" src="rlong.WEBP" alt="">
-
   </section>
 
   <!-- ROLLER INVITATION -->
+  <div class="roller-wrapper" id="rollerWrapper">
+    <section class="section red-satin roller-section" id="rollerSection">
+      <div class="roller-stage" id="rollerStage">
+        <canvas id="top" class="roller-top"></canvas>
 
-  <section class="section red-satin roller-section" id="rollerSection">
+        <div class="paper-window" id="paperWindow">
+          <canvas id="paper" class="paper"></canvas>
 
-    <div class="roller-stage" id="rollerStage">
+          <div class="invitation-content" id="invitationContent">
+            <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
 
-      <canvas id="top" class="roller-top"></canvas>
+            <div class="writing arabic" data-from="0.10" data-to="0.17">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+            <div class="writing translation" data-from="0.18" data-to="0.23">And We created you in pairs.</div>
+            <div class="writing blessing" data-from="0.24" data-to="0.29">With the blessings of Masoomeen</div>
+            <div class="writing invite" data-from="0.30" data-to="0.37">We graciously invite you to grace the Nikah ceremony</div>
+            <div class="writing uniting" data-from="0.38" data-to="0.42">uniting</div>
+            <div class="writing name" data-from="0.43" data-to="0.50">Mukadasa Daudani</div>
+            <div class="writing bride-parents" data-from="0.51" data-to="0.56">(D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)</div>
+            <div class="writing ampersand" data-from="0.57" data-to="0.61">&amp;</div>
+            <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
+            <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
 
-      <div class="paper-window" id="paperWindow">
+            <div class="closing-divider"></div>
 
-        <canvas id="paper" class="paper"></canvas>
-
-        <div class="invitation-content" id="invitationContent">
-
-          <img src="logo.PNG" id="logoMark" class="logo-mark" alt="Logo">
-
-          <div class="writing arabic" data-from="0.10" data-to="0.17">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
-
-          <div class="writing translation" data-from="0.18" data-to="0.23">And We created you in pairs.</div>
-
-          <div class="writing blessing" data-from="0.24" data-to="0.29">With the blessings of Masoomeen</div>
-
-          <div class="writing invite" data-from="0.30" data-to="0.37">We graciously invite you to grace the Nikah ceremony</div>
-
-          <div class="writing uniting" data-from="0.38" data-to="0.42">uniting</div>
-
-          <div class="writing name" data-from="0.43" data-to="0.50">Mukadasa Daudani</div>
-
-          <div class="writing bride-parents" data-from="0.51" data-to="0.56">(D/O Mr Mohsin Ali &amp; Mrs Masuma Bano Daudani)</div>
-
-          <div class="writing ampersand" data-from="0.57" data-to="0.61">&amp;</div>
-
-          <div class="writing name" data-from="0.62" data-to="0.69">Ishan Bhurani</div>
-
-          <div class="writing groom-parents" data-from="0.70" data-to="0.75">(S/O Mr Naushad bhai &amp; Mrs Shahnaz Banu Bhurani)</div>
-
-          <div class="closing-divider"></div>
-
-          <div class="writing closing"
-               data-from="0.81"
-               data-to="0.89"
-               data-text="As they begin their journey with the blessings of&#10;love, faith, and barakah."></div>
-
+            <div class="writing closing"
+                 data-from="0.81"
+                 data-to="0.89"
+                 data-text="As they begin their journey with the blessings of&#10;love, faith, and barakah."></div>
+          </div>
         </div>
+
+        <canvas id="bottom" class="roller-bottom"></canvas>
+        <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
       </div>
 
-      <canvas id="bottom" class="roller-bottom"></canvas>
-
-      <div class="roller-hint" id="rollerHint">SCROLL TO OPEN</div>
-
-    </div>
-
-    <img class="roller-seam-bottom" src="rlong.WEBP" alt="">
-
-  </section>
+      <img class="roller-seam-bottom" src="rlong.WEBP" alt="">
+    </section>
+  </div>
 
   <!-- UNION -->
-
   <section class="section white-satin union" id="union">
-
     <img class="roller-next-seam" src="rlong.WEBP" alt="">
-
     <img class="flower" src="flower.PNG" alt="">
 
     <div class="content">
-
       <h2 class="script union-title fade">A Blessed Union</h2>
-
       <p class="arabic typewriter">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً</p>
-
       <p class="small-text typewriter" style="margin-top:15px">
 And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.
       </p>
-
       <p class="small-text typewriter" style="margin-top:10px">[Surah Ar-Rum: 21]</p>
-
     </div>
 
     <img class="seam" src="wshort.PNG" alt="">
-
   </section>
 
   <!-- CELEBRATION -->
-
   <section class="section red-satin celebration">
-
     <div class="content">
-
       <h2 class="script white celebration-title fade">The Celebration Begins</h2>
-
       <p class="small-text white fade">Counting down to the beautiful day</p>
 
       <div class="countdown fade" id="countdown">
-
         <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
-
         <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
-
         <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
-
         <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
-
       </div>
 
       <p class="small-text white fade">17 December 2026</p>
-
     </div>
-
     <img class="seam" src="rlong.WEBP" alt="">
-
   </section>
 
   <!-- MEHFIL -->
-
   <section class="section white-satin mehfil">
-
     <img class="flower" src="flower.PNG" alt="">
-
     <img class="character mb" src="mb.PNG" alt="Bride">
 
     <div class="content">
-
       <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
-
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
-
       <p class="event-info typewriter">At 6:30 PM</p>
-
       <p class="event-info typewriter">Location: Khoja Masjid Pkhatrivad Palitana</p>
 
-      <a class="map-button"
-         target="_blank"
-         rel="noopener"
+      <a class="map-button" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&amp;query=Khoja+Masjid+Pkhatrivad+Palitana">
-         View Location ♡
+        View Location ♡
       </a>
-
     </div>
 
     <img class="seam" src="wlong.PNG" alt="">
-
   </section>
 
   <!-- HALDI -->
-
   <section class="section red-satin haldi">
-
     <img class="flower" src="flower.PNG" alt="">
-
     <img class="character hb" src="hb.PNG" alt="">
-
     <img class="character board" src="board.PNG" alt="">
 
     <div class="content">
-
       <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
-
       <p class="event-date typewriter">Inshallah 16 December 2026</p>
-
       <p class="event-info typewriter">At 11:00 PM</p>
-
       <p class="event-info typewriter">Location: Parimal Society (at Mirha's place)</p>
-
     </div>
-
   </section>
 
   <!-- NIKKAH -->
-
   <section class="section white-satin nikkah">
-
     <img class="curtain" src="curtain.PNG" alt="">
-
     <div class="petals" id="petals"></div>
-
     <img class="character nc" src="nc.PNG" alt="">
 
     <div class="content">
-
       <h2 class="script red event-title fade">Nikkah Ceremony</h2>
-
       <h3 class="script red qabool fade">Qabool Hai</h3>
-
       <p class="event-date typewriter">Inshallah 17 December 2026</p>
-
       <p class="event-info typewriter">At 8:00 PM</p>
-
       <p class="event-info typewriter">Location: Top 3 Resort Bhavnagar</p>
 
-      <a class="map-button"
-         target="_blank"
-         rel="noopener"
+      <a class="map-button" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&amp;query=Top+3+Resort+Bhavnagar">
-         View Location ♡
+        View Location ♡
       </a>
-
     </div>
 
     <img class="seam" src="wlong.PNG" alt="">
-
   </section>
 
   <!-- GIFTS -->
-
   <section class="section red-satin gifts">
-
     <div class="content">
-
       <h2 class="script white gifts-title fade">Gifts</h2>
-
       <p class="gift-message typewriter">No gift is better than your blessings.</p>
 
       <p class="gift-message typewriter" style="margin-top:12px">
@@ -1336,7 +1132,6 @@ Your heartfelt duas and loving presence are all we cherish as we begin this new 
       </p>
 
       <p class="arabic typewriter" style="margin-top:20px">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
-
       <p class="arabic typewriter">وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
 
       <p class="gift-message typewriter" style="margin-top:15px">
@@ -1344,31 +1139,22 @@ We can't wait to celebrate with you!
       </p>
 
       <div class="divider"></div>
-
       <p class="small-text gold typewriter">Special invites: Mirha Fatema &amp; Kiyan Ali</p>
-
       <p class="family white typewriter">With love and duas</p>
-
       <p class="final-family gold fade">The Daudani Family</p>
-
     </div>
-
   </section>
 
 </main>
 
 <script>
-
-/* =================================
-   DOUBLE DOORS
-================================= */
+/* DOUBLE DOORS */
 
 const doorScreen = document.getElementById("doorScreen");
 const firstSection = document.querySelector(".first-screen");
+const firstContent = firstSection.querySelector(".first-content");
 
 let doorOpened = false;
-
-const firstContent = firstSection.querySelector(".first-content");
 
 firstContent.querySelectorAll(".typewriter").forEach(line => {
   line.dataset.original = line.textContent;
@@ -1381,59 +1167,40 @@ firstContent.querySelectorAll(".first-names").forEach(name => {
 });
 
 doorScreen.addEventListener("click", () => {
-
   if (doorOpened) return;
-
   doorOpened = true;
-
   doorScreen.classList.add("open");
 
   setTimeout(() => {
-
     doorScreen.classList.add("closed");
 
     document.body.classList.remove("locked");
-
     document.body.style.overflowY = "auto";
     document.body.style.overflowX = "hidden";
     document.body.style.height = "auto";
-
     document.documentElement.style.overflowY = "auto";
     document.documentElement.style.height = "auto";
 
     window.scrollTo(0,0);
-
     firstSection.classList.add("seen");
-
     firstContent.classList.add("ready");
-
     startTyping(firstSection);
-
   },3000);
-
 });
 
 
-/* =================================
-   SECTION REVEALS
-================================= */
+/* SECTION REVEALS */
 
 const observer = new IntersectionObserver(entries => {
-
   entries.forEach(entry => {
-
     if (!entry.isIntersecting) return;
 
     const section = entry.target;
-
     if (section.classList.contains("seen")) return;
 
     section.classList.add("seen");
-
     startTyping(section);
-
   });
-
 },{threshold:0.12});
 
 document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
@@ -1441,285 +1208,190 @@ document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
 });
 
 
-/* =================================
-   TYPEWRITER
-================================= */
+/* TYPEWRITER */
 
 function typeLine(line) {
-
   return new Promise(resolve => {
-
     if (line.dataset.typed === "true") {
       resolve();
       return;
     }
 
     line.dataset.typed = "true";
-
     const original = line.dataset.original ?? line.textContent;
-
     line.textContent = "";
 
     const full = document.createElement("span");
-
     full.className = "typewriter-full";
-
     full.textContent = original;
 
     const live = document.createElement("span");
-
     live.className = "typewriter-live";
 
     line.appendChild(full);
     line.appendChild(live);
 
     const characters = Array.from(original);
-
     let i = 0;
 
     function type() {
-
       if (i >= characters.length) {
         resolve();
         return;
       }
 
       live.textContent += characters[i++];
-
       setTimeout(type,15);
-
     }
 
     type();
-
   });
-
 }
 
 const typingSections = new WeakSet();
 
 async function startTyping(section) {
-
   if (typingSections.has(section)) return;
-
   typingSections.add(section);
 
   const lines = Array.from(section.querySelectorAll(".typewriter"));
 
   if (section.classList.contains("first-screen")) {
-
     const content = section.querySelector(".first-content");
-
     const bismillah = content.querySelector(".first-bismillah");
-
     const blessing = content.querySelector(".first-blessing");
-
     const nameOne = content.querySelector(".name-one");
-
     const ampersand = content.querySelector(".first-amp");
-
     const nameTwo = content.querySelector(".name-two");
-
     const message = content.querySelector(".first-message");
 
     await typeLine(bismillah);
-
     await typeLine(blessing);
 
     nameOne.textContent = nameOne.dataset.original;
-
     nameOne.classList.add("show-name");
 
-    await new Promise(resolve => setTimeout(resolve,900));
+    await new Promise(resolve => setTimeout(resolve,1800));
 
     await typeLine(ampersand);
 
     nameTwo.textContent = nameTwo.dataset.original;
-
     nameTwo.classList.add("show-name");
 
-    await new Promise(resolve => setTimeout(resolve,900));
-
+    await new Promise(resolve => setTimeout(resolve,1800));
     await typeLine(message);
-
     return;
-
   }
 
   for (const line of lines) {
     await typeLine(line);
   }
-
 }
 
 
-/* =================================
-   SNOW
-================================= */
+/* SNOW */
 
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
-
   const layer = document.createElement("div");
-
   layer.className = "snow-layer";
-
   section.appendChild(layer);
 
   for (let i=0;i<28;i++) {
-
     const snow = document.createElement("span");
-
     snow.className = "snowflake";
-
     snow.style.left = Math.random()*100+"%";
-
     snow.style.animationDuration = (7+Math.random()*10)+"s";
-
     snow.style.animationDelay = (Math.random()*12)+"s";
-
     snow.style.opacity = (.3+Math.random()*.6);
-
     layer.appendChild(snow);
-
   }
-
 });
 
 
-/* =================================
-   PETALS
-================================= */
+/* PETALS */
 
 const petals = document.getElementById("petals");
 
 for (let i=0;i<24;i++) {
-
   const petal = document.createElement("span");
-
   petal.className = "petal";
-
   petal.style.left = Math.random()*100+"%";
-
   petal.style.animationDuration = (7+Math.random()*8)+"s";
-
   petal.style.animationDelay = (Math.random()*10)+"s";
-
   petals.appendChild(petal);
-
 }
 
 
-/* =================================
-   COUNTDOWN
-================================= */
+/* COUNTDOWN */
 
 const targetDate = new Date(2026,11,17,20,0,0).getTime();
 
 function updateCountdown() {
-
   const diff = targetDate-Date.now();
 
   if (diff<=0) {
-
     document.getElementById("countdown").innerHTML="The beautiful day is here! ♡";
-
     return;
-
   }
 
   const d=Math.floor(diff/(1000*60*60*24));
-
   const h=Math.floor((diff/(1000*60*60))%24);
-
   const m=Math.floor((diff/(1000*60))%60);
-
   const s=Math.floor((diff/1000)%60);
 
   document.getElementById("days").textContent=String(d).padStart(2,"0");
-
   document.getElementById("hours").textContent=String(h).padStart(2,"0");
-
   document.getElementById("minutes").textContent=String(m).padStart(2,"0");
-
   document.getElementById("seconds").textContent=String(s).padStart(2,"0");
-
 }
 
 updateCountdown();
-
 setInterval(updateCountdown,1000);
 
 
-/* =================================
-   ROLLER INVITATION
-================================= */
+/* ROLLER INVITATION */
 
 const roller$ = id => document.getElementById(id);
 
 const rollerStage = roller$("rollerStage");
-
 const rollerSection = roller$("rollerSection");
-
+const rollerWrapper = roller$("rollerWrapper");
 const topCanvas = roller$("top");
-
 const paperCanvas = roller$("paper");
-
 const bottomCanvas = roller$("bottom");
-
 const paperWindow = roller$("paperWindow");
-
 const logoMark = roller$("logoMark");
-
 const rollerHint = roller$("rollerHint");
 
 const fullImage = new Image();
-
 fullImage.src = "full.PNG";
 
 let progress = 0;
-
 let rollerReady = false;
-
 let topHeight = 0;
-
 let paperHeight = 0;
-
 let bottomHeight = 0;
 
 const TOP_END = .22;
-
 const PAPER_START = .22;
-
 const PAPER_END = .82;
-
 const BOTTOM_START = .82;
 
-
 function cropRoller(canvas,start,end) {
-
   const ctx = canvas.getContext("2d");
-
   const W = fullImage.naturalWidth;
-
   const H = fullImage.naturalHeight;
-
   const y = Math.round(H*start);
-
   const h = Math.round(H*end)-y;
 
   canvas.width = W;
-
   canvas.height = h;
-
   ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
-
 }
-
 
 const writings = [...document.querySelectorAll("#invitationContent .writing")];
 
 const writingData = writings.map(el => {
-
   const original = el.dataset.text !== undefined
     ? el.dataset.text
     : el.textContent.trim();
@@ -1727,13 +1399,10 @@ const writingData = writings.map(el => {
   el.innerHTML = "";
 
   const ghost = document.createElement("span");
-
   ghost.className = "ghost";
-
   ghost.textContent = original;
 
   const typed = document.createElement("span");
-
   typed.className = "typed";
 
   el.append(ghost,typed);
@@ -1744,96 +1413,65 @@ const writingData = writings.map(el => {
     from:Number(el.dataset.from),
     to:Number(el.dataset.to)
   };
-
 });
 
-
 function updateTyping() {
-
   writingData.forEach(item => {
-
     let amount = (progress-item.from)/(item.to-item.from);
-
     amount = Math.max(0,Math.min(1,amount));
 
     item.typed.textContent = item.chars
       .slice(0,Math.floor(amount*item.chars.length))
       .join("");
-
   });
-
 }
 
-
 fullImage.onload = () => {
-
   cropRoller(topCanvas,0,TOP_END);
-
   cropRoller(paperCanvas,PAPER_START,PAPER_END);
-
   cropRoller(bottomCanvas,BOTTOM_START,1);
 
   rollerReady = true;
-
   resizeRoller();
-
 };
-
 
 fullImage.onerror = () => {
-
   console.error("full.PNG not found. Check filename and letter case.");
-
 };
 
-
 function resizeRoller() {
-
   if (!rollerReady) return;
 
   const W = rollerStage.clientWidth;
 
   topHeight = topCanvas.height*(W*.96/topCanvas.width);
-
   bottomHeight = bottomCanvas.height*(W*.96/bottomCanvas.width);
-
   paperHeight = paperCanvas.height*(W*.92/paperCanvas.width);
 
   document.getElementById("invitationContent").style.height = paperHeight+"px";
 
   updateRoller();
-
 }
 
-
 function updateRoller() {
-
   if (!rollerReady) return;
 
   const H = rollerStage.clientHeight;
-
   const closedHeight = topHeight+bottomHeight-5;
-
   const closedTop = (H-closedHeight)/2;
-
   const fullHeight = topHeight+paperHeight+bottomHeight-10;
-
   const openTop = Math.max(8,(H-fullHeight)/2);
-
   const currentTop = closedTop+(openTop-closedTop)*progress;
 
   topCanvas.style.top = currentTop+"px";
 
   const paperTop = currentTop+topHeight-4;
-
   paperWindow.style.top = paperTop+"px";
 
   const visibleHeight = paperHeight*progress;
-
   paperWindow.style.height = visibleHeight+"px";
 
   bottomCanvas.style.top = (paperTop+visibleHeight-4)+"px";
-
 
   if (progress>=.025) {
     logoMark.classList.add("show");
@@ -1843,141 +1481,163 @@ function updateRoller() {
 
   updateTyping();
 
-
   if (progress>.015) {
     rollerHint.classList.add("hide");
   } else {
     rollerHint.classList.remove("hide");
   }
 
-
-  /*
-    Once completely open, release sticky positioning.
-    Normal website scrolling can then continue.
-  */
-
   if (progress >= 1) {
-
     rollerSection.classList.add("roller-complete");
-
+    rollerWrapper.classList.add("roller-finished");
   } else {
-
     rollerSection.classList.remove("roller-complete");
-
+    rollerWrapper.classList.remove("roller-finished");
   }
-
 }
-
 
 function moveRoller(amount) {
-
   progress = Math.max(0,Math.min(1,progress+amount));
-
   updateRoller();
-
 }
 
 
-/* =================================
-   ROLLER ENGAGEMENT
-================================= */
+/* ==========================================
+   ROLLER PAGE LOCK
+   Lock the page at roller until it is open.
+========================================== */
 
-function rollerIsEngaged() {
+let rollerLocked = false;
+let savedScrollY = 0;
+let lastTouchY = 0;
+let pinning = false;
 
+function pinRoller() {
+  if (rollerLocked || progress >= 1) return;
+
+  rollerLocked = true;
+  savedScrollY = rollerWrapper.offsetTop;
+
+  document.body.classList.add("roller-pinned");
+  document.body.style.top = `-${savedScrollY}px`;
+}
+
+function unpinRoller() {
+  if (!rollerLocked) return;
+
+  rollerLocked = false;
+
+  document.body.classList.remove("roller-pinned");
+  document.body.style.top = "";
+
+  window.scrollTo(0,savedScrollY);
+}
+
+function rollerIsAtScreen() {
   const rect = rollerSection.getBoundingClientRect();
-
-  return rect.top <= 3 &&
-         rect.bottom >= window.innerHeight-3;
-
+  return rect.top <= 2 && rect.bottom >= window.innerHeight-2;
 }
 
+/* Detect when the roller reaches the top of the screen */
+window.addEventListener("scroll",() => {
+  if (pinning || rollerLocked || !rollerReady || progress >= 1) return;
 
-/* =================================
-   DESKTOP MOUSE SCROLL
-================================= */
+  const rect = rollerWrapper.getBoundingClientRect();
+
+  if (rect.top <= 1 && rect.bottom >= window.innerHeight-1) {
+    pinning = true;
+    pinRoller();
+    pinning = false;
+  }
+},{passive:true});
+
+
+/* DESKTOP SCROLL */
 
 window.addEventListener("wheel",e => {
-
-  if (!rollerReady || !rollerIsEngaged()) return;
-
-  const delta = e.deltaY;
-
-  if (!delta) return;
-
-  const canOpen = delta>0 && progress<1;
-
-  const canClose = delta<0 && progress>0;
-
-  if (canOpen || canClose) {
-
-    e.preventDefault();
-
-    moveRoller(delta/850);
-
-  }
-
-},{passive:false});
-
-
-/* =================================
-   MOBILE TOUCH SCROLL
-================================= */
-
-let rollerTouchLastY = 0;
-
-rollerStage.addEventListener("touchstart",e => {
-
   if (!rollerReady) return;
 
-  rollerTouchLastY = e.touches[0].clientY;
+  if (!rollerLocked) {
+    if (progress >= 1) return;
 
-},{passive:true});
+    const rect = rollerWrapper.getBoundingClientRect();
 
-
-rollerStage.addEventListener("touchmove",e => {
-
-  if (!rollerReady || !rollerIsEngaged()) return;
-
-  const currentY = e.touches[0].clientY;
-
-  const movement = rollerTouchLastY-currentY;
-
-  const canOpen = movement>0 && progress<1;
-
-  const canClose = movement<0 && progress>0;
-
-  if (canOpen || canClose) {
-
-    e.preventDefault();
-
-    moveRoller(movement/650);
-
+    if (rect.top <= 2 && rect.bottom >= window.innerHeight-2) {
+      pinRoller();
+    } else {
+      return;
+    }
   }
 
-  rollerTouchLastY = currentY;
+  if (!rollerLocked) return;
 
+  e.preventDefault();
+
+  if (e.deltaY > 0) {
+    moveRoller(e.deltaY/850);
+  } else if (e.deltaY < 0) {
+    moveRoller(e.deltaY/850);
+  }
+
+  if (progress >= 1) {
+    unpinRoller();
+  } else if (progress <= 0 && e.deltaY < 0) {
+    unpinRoller();
+  }
 },{passive:false});
 
 
-rollerStage.addEventListener("touchend",() => {
+/* MOBILE TOUCH */
 
-  rollerTouchLastY = 0;
+window.addEventListener("touchstart",e => {
+  if (!e.touches.length) return;
+  lastTouchY = e.touches[0].clientY;
+},{passive:true});
 
+window.addEventListener("touchmove",e => {
+  if (!rollerReady || !e.touches.length) return;
+
+  const currentY = e.touches[0].clientY;
+  const movement = lastTouchY-currentY;
+  lastTouchY = currentY;
+
+  if (!rollerLocked) {
+    if (progress >= 1) return;
+
+    const rect = rollerWrapper.getBoundingClientRect();
+
+    if (rect.top <= 2 && rect.bottom >= window.innerHeight-2 && movement > 0) {
+      pinRoller();
+    } else {
+      return;
+    }
+  }
+
+  if (!rollerLocked) return;
+
+  e.preventDefault();
+
+  moveRoller(movement/650);
+
+  if (progress >= 1) {
+    unpinRoller();
+  } else if (progress <= 0 && movement < 0) {
+    unpinRoller();
+  }
+},{passive:false});
+
+window.addEventListener("touchend",() => {
+  lastTouchY = 0;
 },{passive:true});
 
 
-/* =================================
-   VIEWPORT RESIZE
-================================= */
+/* RESIZE */
 
 window.addEventListener("resize",resizeRoller);
 
 window.addEventListener("orientationchange",() => {
-
   setTimeout(resizeRoller,150);
-
 });
-
 </script>
 
 </body>
