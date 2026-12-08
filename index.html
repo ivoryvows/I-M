@@ -560,7 +560,7 @@ body.roller-pinned {
 
 @keyframes petalFall { to { transform:translate(45px,110svh) rotate(650deg); } }
 
-/* ROLLER WRAPPER AND PINNING - FIXED */
+/* ROLLER WRAPPER */
 
 .roller-wrapper {
   position:relative;
@@ -769,7 +769,7 @@ body.roller-pinned {
   white-space:pre-line;
 }
 
-/* BEIGE SCROLL HINT */
+/* SCROLL HINT */
 
 .roller-hint {
   position:absolute;
@@ -1147,7 +1147,9 @@ We can't wait to celebrate with you!
 </main>
 
 <script>
-/* DOUBLE DOORS */
+/* =========================
+   DOUBLE DOORS + FIRST SCREEN
+========================= */
 
 const doorScreen = document.getElementById("doorScreen");
 const firstSection = document.querySelector(".first-screen");
@@ -1168,55 +1170,73 @@ firstContent.querySelectorAll(".first-names").forEach(name => {
 doorScreen.addEventListener("click", () => {
   if (doorOpened) return;
   doorOpened = true;
+
   doorScreen.classList.add("open");
 
   setTimeout(() => {
     doorScreen.classList.add("closed");
 
     document.body.classList.remove("locked");
-    document.body.style.overflowY = "auto";
+
+    document.body.style.overflow = "visible";
     document.body.style.overflowX = "hidden";
+    document.body.style.overflowY = "auto";
     document.body.style.height = "auto";
+
+    document.documentElement.style.overflow = "visible";
+    document.documentElement.style.overflowX = "hidden";
     document.documentElement.style.overflowY = "auto";
     document.documentElement.style.height = "auto";
 
-    window.scrollTo(0,0);
+    window.scrollTo(0, 0);
+
     firstSection.classList.add("seen");
     firstContent.classList.add("ready");
-    startTyping(firstSection);
-  },3000);
+
+    // Start typing immediately when first.PNG is revealed.
+    requestAnimationFrame(() => {
+      startTyping(firstSection);
+    });
+
+  }, 3000);
 });
 
 
-/* SECTION REVEALS */
+/* =========================
+   SECTION REVEALS
+========================= */
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
 
     const section = entry.target;
+
     if (section.classList.contains("seen")) return;
 
     section.classList.add("seen");
     startTyping(section);
   });
-},{threshold:0.12});
+}, { threshold:0.12 });
 
 document.querySelectorAll(".section:not(.roller-section)").forEach(section => {
   observer.observe(section);
 });
 
 
-/* TYPEWRITER */
+/* =========================
+   TYPEWRITER
+========================= */
 
 function typeLine(line) {
   return new Promise(resolve => {
-    if (line.dataset.typed === "true") {
+    if (!line || line.dataset.typed === "true") {
       resolve();
       return;
     }
 
     line.dataset.typed = "true";
+
     const original = line.dataset.original ?? line.textContent;
     line.textContent = "";
 
@@ -1240,7 +1260,7 @@ function typeLine(line) {
       }
 
       live.textContent += characters[i++];
-      setTimeout(type,15);
+      setTimeout(type, 8);
     }
 
     type();
@@ -1250,13 +1270,15 @@ function typeLine(line) {
 const typingSections = new WeakSet();
 
 async function startTyping(section) {
-  if (typingSections.has(section)) return;
+  if (!section || typingSections.has(section)) return;
+
   typingSections.add(section);
 
   const lines = Array.from(section.querySelectorAll(".typewriter"));
 
   if (section.classList.contains("first-screen")) {
     const content = section.querySelector(".first-content");
+
     const bismillah = content.querySelector(".first-bismillah");
     const blessing = content.querySelector(".first-blessing");
     const nameOne = content.querySelector(".name-one");
@@ -1270,14 +1292,15 @@ async function startTyping(section) {
     nameOne.textContent = nameOne.dataset.original;
     nameOne.classList.add("show-name");
 
-    await new Promise(resolve => setTimeout(resolve,1800));
+    await new Promise(resolve => setTimeout(resolve, 400));
 
     await typeLine(ampersand);
 
     nameTwo.textContent = nameTwo.dataset.original;
     nameTwo.classList.add("show-name");
 
-    await new Promise(resolve => setTimeout(resolve,1800));
+    await new Promise(resolve => setTimeout(resolve, 400));
+
     await typeLine(message);
     return;
   }
@@ -1288,67 +1311,82 @@ async function startTyping(section) {
 }
 
 
-/* SNOW */
+/* =========================
+   SNOW
+========================= */
 
 document.querySelectorAll(".section:not(.nikkah):not(.roller-section)").forEach(section => {
+  if (section.querySelector(".snow-layer")) return;
+
   const layer = document.createElement("div");
   layer.className = "snow-layer";
   section.appendChild(layer);
 
-  for (let i=0;i<28;i++) {
+  for (let i = 0; i < 28; i++) {
     const snow = document.createElement("span");
     snow.className = "snowflake";
-    snow.style.left = Math.random()*100+"%";
-    snow.style.animationDuration = (7+Math.random()*10)+"s";
-    snow.style.animationDelay = (Math.random()*12)+"s";
-    snow.style.opacity = (.3+Math.random()*.6);
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.animationDuration = (7 + Math.random() * 10) + "s";
+    snow.style.animationDelay = (Math.random() * 12) + "s";
+    snow.style.opacity = 0.3 + Math.random() * 0.6;
     layer.appendChild(snow);
   }
 });
 
 
-/* PETALS */
+/* =========================
+   PETALS
+========================= */
 
 const petals = document.getElementById("petals");
 
-for (let i=0;i<24;i++) {
-  const petal = document.createElement("span");
-  petal.className = "petal";
-  petal.style.left = Math.random()*100+"%";
-  petal.style.animationDuration = (7+Math.random()*8)+"s";
-  petal.style.animationDelay = (Math.random()*10)+"s";
-  petals.appendChild(petal);
+if (petals) {
+  for (let i = 0; i < 24; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.animationDuration = (7 + Math.random() * 8) + "s";
+    petal.style.animationDelay = (Math.random() * 10) + "s";
+    petals.appendChild(petal);
+  }
 }
 
 
-/* COUNTDOWN */
+/* =========================
+   COUNTDOWN
+========================= */
 
-const targetDate = new Date(2026,11,17,20,0,0).getTime();
+const targetDate = new Date(2026, 11, 17, 20, 0, 0).getTime();
 
 function updateCountdown() {
-  const diff = targetDate-Date.now();
+  const countdown = document.getElementById("countdown");
+  if (!countdown) return;
 
-  if (diff<=0) {
-    document.getElementById("countdown").innerHTML="The beautiful day is here! ♡";
+  const diff = targetDate - Date.now();
+
+  if (diff <= 0) {
+    countdown.innerHTML = "The beautiful day is here! ♡";
     return;
   }
 
-  const d=Math.floor(diff/(1000*60*60*24));
-  const h=Math.floor((diff/(1000*60*60))%24);
-  const m=Math.floor((diff/(1000*60))%60);
-  const s=Math.floor((diff/1000)%60);
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
 
-  document.getElementById("days").textContent=String(d).padStart(2,"0");
-  document.getElementById("hours").textContent=String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+  document.getElementById("days").textContent = String(d).padStart(2, "0");
+  document.getElementById("hours").textContent = String(h).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(s).padStart(2, "0");
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
 
-/* ROLLER INVITATION */
+/* =========================
+   ROLLER INVITATION
+========================= */
 
 const roller$ = id => document.getElementById(id);
 
@@ -1361,34 +1399,43 @@ const bottomCanvas = roller$("bottom");
 const paperWindow = roller$("paperWindow");
 const logoMark = roller$("logoMark");
 const rollerHint = roller$("rollerHint");
+const invitationContent = roller$("invitationContent");
 
 const fullImage = new Image();
 fullImage.src = "full.PNG";
 
 let progress = 0;
 let rollerReady = false;
+
 let topHeight = 0;
 let paperHeight = 0;
 let bottomHeight = 0;
 
-const TOP_END = .22;
-const PAPER_START = .22;
-const PAPER_END = .82;
-const BOTTOM_START = .82;
+const TOP_END = 0.22;
+const PAPER_START = 0.22;
+const PAPER_END = 0.82;
+const BOTTOM_START = 0.82;
 
-function cropRoller(canvas,start,end) {
+
+function cropRoller(canvas, start, end) {
   const ctx = canvas.getContext("2d");
+
   const W = fullImage.naturalWidth;
   const H = fullImage.naturalHeight;
-  const y = Math.round(H*start);
-  const h = Math.round(H*end)-y;
+
+  const y = Math.round(H * start);
+  const h = Math.round(H * end) - y;
 
   canvas.width = W;
   canvas.height = h;
-  ctx.drawImage(fullImage,0,y,W,h,0,0,W,h);
+
+  ctx.drawImage(fullImage, 0, y, W, h, 0, 0, W, h);
 }
 
-const writings = [...document.querySelectorAll("#invitationContent .writing")];
+
+const writings = [
+  ...document.querySelectorAll("#invitationContent .writing")
+];
 
 const writingData = writings.map(el => {
   const original = el.dataset.text !== undefined
@@ -1404,31 +1451,34 @@ const writingData = writings.map(el => {
   const typed = document.createElement("span");
   typed.className = "typed";
 
-  el.append(ghost,typed);
+  el.append(ghost, typed);
 
   return {
     typed,
-    chars:Array.from(original),
-    from:Number(el.dataset.from),
-    to:Number(el.dataset.to)
+    chars: Array.from(original),
+    from: Number(el.dataset.from),
+    to: Number(el.dataset.to)
   };
 });
 
+
 function updateTyping() {
   writingData.forEach(item => {
-    let amount = (progress-item.from)/(item.to-item.from);
-    amount = Math.max(0,Math.min(1,amount));
+    let amount = (progress - item.from) / (item.to - item.from);
+
+    amount = Math.max(0, Math.min(1, amount));
 
     item.typed.textContent = item.chars
-      .slice(0,Math.floor(amount*item.chars.length))
+      .slice(0, Math.floor(amount * item.chars.length))
       .join("");
   });
 }
 
+
 fullImage.onload = () => {
-  cropRoller(topCanvas,0,TOP_END);
-  cropRoller(paperCanvas,PAPER_START,PAPER_END);
-  cropRoller(bottomCanvas,BOTTOM_START,1);
+  cropRoller(topCanvas, 0, TOP_END);
+  cropRoller(paperCanvas, PAPER_START, PAPER_END);
+  cropRoller(bottomCanvas, BOTTOM_START, 1);
 
   rollerReady = true;
   resizeRoller();
@@ -1438,131 +1488,174 @@ fullImage.onerror = () => {
   console.error("full.PNG not found. Check filename and letter case.");
 };
 
+
 function resizeRoller() {
   if (!rollerReady) return;
 
   const W = rollerStage.clientWidth;
 
-  topHeight = topCanvas.height*(W*.96/topCanvas.width);
-  bottomHeight = bottomCanvas.height*(W*.96/bottomCanvas.width);
-  paperHeight = paperCanvas.height*(W*.92/paperCanvas.width);
+  topHeight = topCanvas.height * (W * 0.96 / topCanvas.width);
+  bottomHeight = bottomCanvas.height * (W * 0.96 / bottomCanvas.width);
+  paperHeight = paperCanvas.height * (W * 0.92 / paperCanvas.width);
 
-  document.getElementById("invitationContent").style.height = paperHeight+"px";
+  invitationContent.style.height = paperHeight + "px";
 
   updateRoller();
 }
+
 
 function updateRoller() {
   if (!rollerReady) return;
 
   const H = rollerStage.clientHeight;
-  const closedHeight = topHeight+bottomHeight-5;
-  const closedTop = (H-closedHeight)/2;
-  const fullHeight = topHeight+paperHeight+bottomHeight-10;
-  const openTop = Math.max(8,(H-fullHeight)/2);
-  const currentTop = closedTop+(openTop-closedTop)*progress;
 
-  topCanvas.style.top = currentTop+"px";
+  const closedHeight = topHeight + bottomHeight - 5;
+  const closedTop = (H - closedHeight) / 2;
 
-  const paperTop = currentTop+topHeight-4;
-  paperWindow.style.top = paperTop+"px";
+  const fullHeight = topHeight + paperHeight + bottomHeight - 10;
+  const openTop = Math.max(8, (H - fullHeight) / 2);
 
-  const visibleHeight = paperHeight*progress;
-  paperWindow.style.height = visibleHeight+"px";
+  const currentTop = closedTop + (openTop - closedTop) * progress;
 
-  bottomCanvas.style.top = (paperTop+visibleHeight-4)+"px";
+  topCanvas.style.top = currentTop + "px";
 
-  if (progress>=.025) {
-    logoMark.classList.add("show");
-  } else {
-    logoMark.classList.remove("show");
-  }
+  const paperTop = currentTop + topHeight - 4;
+
+  paperWindow.style.top = paperTop + "px";
+
+  const visibleHeight = paperHeight * progress;
+
+  paperWindow.style.height = visibleHeight + "px";
+
+  bottomCanvas.style.top = (paperTop + visibleHeight - 4) + "px";
+
+  logoMark.classList.toggle("show", progress >= 0.025);
 
   updateTyping();
 
-  if (progress>.015) {
-    rollerHint.classList.add("hide");
-  } else {
-    rollerHint.classList.remove("hide");
-  }
+  rollerHint.classList.toggle("hide", progress > 0.015);
 
-  if (progress >= 1) {
-    rollerSection.classList.add("roller-complete");
-    rollerWrapper.classList.add("roller-finished");
-  } else {
-    rollerSection.classList.remove("roller-complete");
-    rollerWrapper.classList.remove("roller-finished");
-  }
+  rollerSection.classList.toggle("roller-complete", progress >= 1);
+  rollerWrapper.classList.toggle("roller-finished", progress >= 1);
 }
 
+
 function moveRoller(amount) {
-  progress = Math.max(0,Math.min(1,progress+amount));
+  progress = Math.max(0, Math.min(1, progress + amount));
   updateRoller();
 }
 
 
-/* ROLLER PAGE LOCK - FIXED */
+/* =========================
+   ROLLER PAGE LOCK
+   LOCK ON ARRIVAL
+   UNLOCK AT SAME POSITION
+========================= */
 
 let rollerLocked = false;
 let savedScrollY = 0;
 let lastTouchY = 0;
-let pinning = false;
+let lastPageScrollY = window.scrollY;
+let lockPending = false;
+
+
+/*
+  The wrapper's document position is used rather than the current
+  scroll position. This keeps the roller exactly at the viewport top.
+*/
+
+function getRollerDocumentTop() {
+  return window.scrollY + rollerWrapper.getBoundingClientRect().top;
+}
+
+
+function rollerIsAtScreen() {
+  const rect = rollerWrapper.getBoundingClientRect();
+
+  return rect.top <= 12 &&
+         rect.bottom >= 100;
+}
+
 
 function pinRoller() {
-  if (rollerLocked || progress >= 1) return;
+  if (rollerLocked || progress >= 1 || !rollerReady) return;
 
   rollerLocked = true;
 
-  /* Save exact current page position */
-  savedScrollY = window.scrollY;
+  // Save the exact document position of the roller.
+  savedScrollY = getRollerDocumentTop();
 
   document.body.classList.add("roller-pinned");
   document.body.style.top = `-${savedScrollY}px`;
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+  document.body.style.overflow = "hidden";
 }
 
-/* Unlock and continue to the next section */
 
-function unpinRoller(completed = false) {
+function unpinRoller() {
   if (!rollerLocked) return;
 
   rollerLocked = false;
 
   document.body.classList.remove("roller-pinned");
+
   document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  document.body.style.overflow = "";
 
-  const destination = completed
-    ? savedScrollY + rollerWrapper.offsetHeight
-    : savedScrollY;
+  // Restore the exact same position. No jump to the next section.
+  window.scrollTo(0, savedScrollY);
 
-  window.scrollTo({
-    top: destination,
-    left: 0,
-    behavior: "instant"
-  });
+  lastPageScrollY = savedScrollY;
 }
 
-function rollerIsAtScreen() {
-  const rect = rollerWrapper.getBoundingClientRect();
-  const viewportHeight = document.documentElement.clientHeight;
 
-  return rect.top <= 2 &&
-         rect.bottom >= viewportHeight - 2;
-}
-
-/* Detect roller reaching the top */
+/*
+  Lock as soon as the page scrolls down and the roller reaches
+  the top of the screen. It does not wait for another swipe.
+*/
 
 window.addEventListener("scroll", () => {
-  if (pinning || rollerLocked || !rollerReady || progress >= 1) return;
+  const currentY = window.scrollY;
+  const scrollingDown = currentY >= lastPageScrollY;
+
+  lastPageScrollY = currentY;
+
+  if (
+    !rollerReady ||
+    rollerLocked ||
+    progress >= 1 ||
+    lockPending ||
+    !scrollingDown
+  ) {
+    return;
+  }
 
   if (rollerIsAtScreen()) {
-    pinning = true;
-    pinRoller();
-    pinning = false;
+    lockPending = true;
+
+    requestAnimationFrame(() => {
+      lockPending = false;
+
+      if (
+        !rollerLocked &&
+        progress < 1 &&
+        rollerIsAtScreen()
+      ) {
+        pinRoller();
+      }
+    });
   }
 }, { passive:true });
 
 
-/* DESKTOP MOUSE WHEEL */
+/* =========================
+   DESKTOP MOUSE WHEEL
+========================= */
 
 window.addEventListener("wheel", e => {
   if (!rollerReady) return;
@@ -1570,7 +1663,10 @@ window.addEventListener("wheel", e => {
   if (!rollerLocked) {
     if (progress >= 1) return;
 
-    if (rollerIsAtScreen()) {
+    const rect = rollerWrapper.getBoundingClientRect();
+
+    // Catch the wheel event as the roller reaches the top.
+    if (e.deltaY > 0 && rect.top <= 12 && rect.bottom >= 100) {
       pinRoller();
     } else {
       return;
@@ -1583,30 +1679,31 @@ window.addEventListener("wheel", e => {
 
   moveRoller(e.deltaY / 850);
 
-  /* Fully opened: unlock and continue to UNION */
+  // Fully open: unlock at the same position.
   if (progress >= 1) {
     progress = 1;
     updateRoller();
-    unpinRoller(true);
+    unpinRoller();
   }
 
-  /* Scrolling upward: close roller and return above */
+  // Scroll upward to close the roller and unlock above it.
   else if (progress <= 0 && e.deltaY < 0) {
     progress = 0;
     updateRoller();
-    unpinRoller(false);
+    unpinRoller();
   }
 
 }, { passive:false });
 
 
-/* MOBILE TOUCH */
+/* =========================
+   MOBILE TOUCH
+========================= */
 
 window.addEventListener("touchstart", e => {
   if (!e.touches.length) return;
 
   lastTouchY = e.touches[0].clientY;
-
 }, { passive:true });
 
 
@@ -1621,15 +1718,10 @@ window.addEventListener("touchmove", e => {
   if (!rollerLocked) {
     if (progress >= 1) return;
 
-    const viewportHeight = document.documentElement.clientHeight;
     const rect = rollerWrapper.getBoundingClientRect();
 
-    const atRoller =
-      rect.top <= 2 &&
-      rect.bottom >= viewportHeight - 2;
-
-    /* Only lock when swiping upward to open */
-    if (atRoller && movement > 0) {
+    // Swipe up to open as soon as the roller reaches the screen top.
+    if (movement > 0 && rect.top <= 12 && rect.bottom >= 100) {
       pinRoller();
     } else {
       return;
@@ -1642,18 +1734,20 @@ window.addEventListener("touchmove", e => {
 
   moveRoller(movement / 650);
 
-  /* Fully opened: unlock and continue to UNION */
+  // Fully open: unlock at the exact same position.
   if (progress >= 1) {
     progress = 1;
     updateRoller();
-    unpinRoller(true);
+    unpinRoller();
+    lastTouchY = 0;
   }
 
-  /* Swipe downward to close and return */
+  // Swipe down to close and unlock above.
   else if (progress <= 0 && movement < 0) {
     progress = 0;
     updateRoller();
-    unpinRoller(false);
+    unpinRoller();
+    lastTouchY = 0;
   }
 
 }, { passive:false });
@@ -1664,12 +1758,14 @@ window.addEventListener("touchend", () => {
 }, { passive:true });
 
 
-/* RESIZE */
+/* =========================
+   RESIZE
+========================= */
 
-window.addEventListener("resize",resizeRoller);
+window.addEventListener("resize", resizeRoller);
 
-window.addEventListener("orientationchange",() => {
-  setTimeout(resizeRoller,150);
+window.addEventListener("orientationchange", () => {
+  setTimeout(resizeRoller, 150);
 });
 </script>
 
