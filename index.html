@@ -1059,7 +1059,7 @@ And of His signs is that He created for you from yourselves mates that you may f
         <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
       </div>
 
-      <p class="small-text white fade">17 December 2026</p>
+      <p class="small-text white fade">01 January 2027</p>
     </div>
     <img class="seam" src="rlong.WEBP" alt="">
   </section>
@@ -1073,10 +1073,10 @@ And of His signs is that He created for you from yourselves mates that you may f
       <h2 class="script red event-title fade">Mehfil-e-Zehra</h2>
       <p class="event-date typewriter">Inshallah 29 December 2026</p>
       <p class="event-info typewriter">At 6:30 PM</p>
-      <p class="event-info typewriter">Location: Mehfil e Shah e Khurasan</p>
+      <p class="event-info typewriter">Location: Mehfil-e-Shah-e-Khurasan, Karachi</p>
 
       <a class="map-button" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&amp;query=Khoja+Masjid+Pkhatrivad+Palitana">
+         href="https://www.google.com/maps/search/?api=1&amp;query=Mehfil+e+Shah+e+Khurasan+Karachi">
         View Location ♡
       </a>
     </div>
@@ -1094,7 +1094,12 @@ And of His signs is that He created for you from yourselves mates that you may f
       <h2 class="script white event-title fade">Mukadasa Ki Haldi</h2>
       <p class="event-date typewriter">Inshallah 30 December 2026</p>
       <p class="event-info typewriter">At 8:00 PM</p>
-      <p class="event-info typewriter">Location: The Corum Banquet</p>
+      <p class="event-info typewriter">Location: The Corum Banquet, Karachi</p>
+
+      <a class="map-button" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&amp;query=The+Corum+Banquet+Karachi">
+        View Location ♡
+      </a>
     </div>
   </section>
 
@@ -1107,13 +1112,12 @@ And of His signs is that He created for you from yourselves mates that you may f
     <div class="content">
       <h2 class="script red event-title fade">Nikkah Ceremony</h2>
       <h3 class="script red qabool fade">Qabool Hai</h3>
-      <p class="event-date typewriter">Inshallah 17 
-  01 January 2027</p>
+      <p class="event-date typewriter">Inshallah 01 January 2027</p>
       <p class="event-info typewriter">At 8:00 PM</p>
-      <p class="event-info typewriter">Location: Majestic Banquet</p>
+      <p class="event-info typewriter">Location: Majestic Banquet, Karachi</p>
 
       <a class="map-button" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&amp;query=Top+3+Resort+Bhavnagar">
+         href="https://www.google.com/maps/search/?api=1&amp;query=Majestic+Banquet+Karachi">
         View Location ♡
       </a>
     </div>
@@ -1193,7 +1197,6 @@ doorScreen.addEventListener("click", () => {
     firstSection.classList.add("seen");
     firstContent.classList.add("ready");
 
-    // Start typing immediately when first.PNG is revealed.
     requestAnimationFrame(() => {
       startTyping(firstSection);
     });
@@ -1354,9 +1357,10 @@ if (petals) {
 
 /* =========================
    COUNTDOWN
+   01 JANUARY 2027 - 8 PM
 ========================= */
 
-const targetDate = new Date(2026, 11, 17, 20, 0, 0).getTime();
+const targetDate = new Date(2027, 0, 1, 20, 0, 0).getTime();
 
 function updateCountdown() {
   const countdown = document.getElementById("countdown");
@@ -1548,8 +1552,6 @@ function moveRoller(amount) {
 
 /* =========================
    ROLLER PAGE LOCK
-   LOCK ON ARRIVAL
-   UNLOCK AT SAME POSITION
 ========================= */
 
 let rollerLocked = false;
@@ -1558,11 +1560,6 @@ let lastTouchY = 0;
 let lastPageScrollY = window.scrollY;
 let lockPending = false;
 
-
-/*
-  The wrapper's document position is used rather than the current
-  scroll position. This keeps the roller exactly at the viewport top.
-*/
 
 function getRollerDocumentTop() {
   return window.scrollY + rollerWrapper.getBoundingClientRect().top;
@@ -1582,7 +1579,6 @@ function pinRoller() {
 
   rollerLocked = true;
 
-  // Save the exact document position of the roller.
   savedScrollY = getRollerDocumentTop();
 
   document.body.classList.add("roller-pinned");
@@ -1607,17 +1603,13 @@ function unpinRoller() {
   document.body.style.width = "";
   document.body.style.overflow = "";
 
-  // Restore the exact same position. No jump to the next section.
   window.scrollTo(0, savedScrollY);
 
   lastPageScrollY = savedScrollY;
 }
 
 
-/*
-  Lock as soon as the page scrolls down and the roller reaches
-  the top of the screen. It does not wait for another swipe.
-*/
+/* LOCK WHEN ROLLER REACHES TOP */
 
 window.addEventListener("scroll", () => {
   const currentY = window.scrollY;
@@ -1653,9 +1645,7 @@ window.addEventListener("scroll", () => {
 }, { passive:true });
 
 
-/* =========================
-   DESKTOP MOUSE WHEEL
-========================= */
+/* DESKTOP MOUSE WHEEL */
 
 window.addEventListener("wheel", e => {
   if (!rollerReady) return;
@@ -1665,7 +1655,6 @@ window.addEventListener("wheel", e => {
 
     const rect = rollerWrapper.getBoundingClientRect();
 
-    // Catch the wheel event as the roller reaches the top.
     if (e.deltaY > 0 && rect.top <= 12 && rect.bottom >= 100) {
       pinRoller();
     } else {
@@ -1679,14 +1668,12 @@ window.addEventListener("wheel", e => {
 
   moveRoller(e.deltaY / 850);
 
-  // Fully open: unlock at the same position.
   if (progress >= 1) {
     progress = 1;
     updateRoller();
     unpinRoller();
   }
 
-  // Scroll upward to close the roller and unlock above it.
   else if (progress <= 0 && e.deltaY < 0) {
     progress = 0;
     updateRoller();
@@ -1696,9 +1683,7 @@ window.addEventListener("wheel", e => {
 }, { passive:false });
 
 
-/* =========================
-   MOBILE TOUCH
-========================= */
+/* MOBILE TOUCH */
 
 window.addEventListener("touchstart", e => {
   if (!e.touches.length) return;
@@ -1720,7 +1705,6 @@ window.addEventListener("touchmove", e => {
 
     const rect = rollerWrapper.getBoundingClientRect();
 
-    // Swipe up to open as soon as the roller reaches the screen top.
     if (movement > 0 && rect.top <= 12 && rect.bottom >= 100) {
       pinRoller();
     } else {
@@ -1734,7 +1718,6 @@ window.addEventListener("touchmove", e => {
 
   moveRoller(movement / 650);
 
-  // Fully open: unlock at the exact same position.
   if (progress >= 1) {
     progress = 1;
     updateRoller();
@@ -1742,7 +1725,6 @@ window.addEventListener("touchmove", e => {
     lastTouchY = 0;
   }
 
-  // Swipe down to close and unlock above.
   else if (progress <= 0 && movement < 0) {
     progress = 0;
     updateRoller();
@@ -1758,9 +1740,7 @@ window.addEventListener("touchend", () => {
 }, { passive:true });
 
 
-/* =========================
-   RESIZE
-========================= */
+/* RESIZE */
 
 window.addEventListener("resize", resizeRoller);
 
